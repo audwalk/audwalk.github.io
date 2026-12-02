@@ -178,9 +178,31 @@
     .interview .person { width: auto; }
     .interview h4 { margin-top: 24px; }
 
-    /* Heuristic evaluation pages */
-    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 32px 0; }
-    .gallery img { border-radius: 6px; border: 1px solid var(--line); cursor: zoom-in; }
+    /* Heuristic evaluation carousel */
+    .carousel { position: relative; margin: 32px 0 0; padding: 0 56px; }
+    .track {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; scrollbar-width: none; border-radius: 6px;
+    }
+    .track::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 100%; scroll-snap-align: center; display: grid; place-items: center; }
+    .slide img { max-height: 520px; width: auto; margin: 0 auto; cursor: zoom-in; }
+    .arrow {
+      position: absolute; top: calc(50% - 22px); transform: translateY(-50%);
+      width: 44px; height: 44px; display: grid; place-items: center;
+      background: none; border: 0; cursor: pointer; border-radius: 50%;
+    }
+    .arrow svg { width: 30px; height: 30px; fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow:hover { background: var(--tint); }
+    .arrow[disabled] { opacity: 0.3; cursor: default; background: none; }
+    .arrow-prev { left: 0; } .arrow-next { right: 0; }
+    .carousel-dots { display: flex; justify-content: center; gap: 4px; margin-top: 16px; }
+    .carousel-dots button {
+      width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .carousel-dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #F3D3C4; }
+    .carousel-dots button[aria-current="true"]::before { background: var(--accent); }
 
     /* Itinerary: booth photo + front and back */
     .itinerary { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; margin: 32px 0; }
@@ -201,6 +223,12 @@
     /* Final phone screens */
     .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 8px 0 40px; }
     .phones img { cursor: zoom-in; }
+
+
+    /* Image credits: "Title | Name", right-aligned */
+    .credit { display: block; text-align: right; font-size: 15px; color: var(--text); margin-top: 10px; }
+    .credit strong { font-weight: 700; }
+    figure.shot figcaption.credit { max-width: none; color: var(--text); }
 
     /* Numbered lists */
     .insights { list-style: none; counter-reset: n; max-width: var(--read); }
@@ -315,7 +343,9 @@
       .finding { grid-template-columns: 1fr; gap: 24px; }
       .interview { grid-template-columns: 1fr; gap: 16px; }
       .interview .person { width: 160px; }
-      .gallery, .itinerary { grid-template-columns: 1fr; }
+      .itinerary { grid-template-columns: 1fr; }
+      .carousel { padding: 0 36px; }
+      .arrow { width: 36px; height: 36px; }
       .stat { grid-template-columns: 1fr; gap: 14px; }
       .phones { grid-template-columns: 1fr 1fr; }
       .people .person { width: calc(50% - 16px); }
@@ -447,6 +477,8 @@
               <img loading="lazy" src="images/ciclavia/competitive-analysis.png"
                    data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a1f5c268352b07519eed_Screen%20Shot%202023-01-06%20at%202.34.09%20PM.png"
                    alt="Comparison of mapping tools evaluated for CicLAvia, including Google Maps and Proxi">
+            
+              <figcaption class="credit"><strong>Competitive Analysis</strong> | Audra Walker</figcaption>
             </figure>
             <h4>Key insights</h4>
             <ol class="insights">
@@ -461,6 +493,8 @@
               <img loading="lazy" src="images/ciclavia/team-insights.jpg"
                    data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8ba3b4f9964f64946c0c3_interactive-map_detail_image_1.jpeg"
                    alt="Affinity map of the team's research insights grouped into categories">
+            
+              <figcaption class="credit"><strong>Research Insights</strong> | Team Effort</figcaption>
             </figure>
             <h4>Key insights</h4>
             <ol class="insights">
@@ -470,17 +504,37 @@
             </ol>
 
             <h3>Current site heuristic evaluation</h3>
-            <p class="prose">Annotated pages from our evaluation of CicLAvia's current website. Click any page to see it larger.</p>
-            <div class="gallery">
-              <img loading="lazy" src="images/ciclavia/heuristic-1.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a89e93c6ffd6eb0a7f11_heursitic-evaluation-1-01.png" alt="Heuristic evaluation, page 1: annotated CicLAvia homepage">
-              <img loading="lazy" src="images/ciclavia/heuristic-2.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a93493c6ff37d40a8ba6_heursitic-evaluation-2-01.png" alt="Heuristic evaluation, page 2">
-              <img loading="lazy" src="images/ciclavia/heuristic-3.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a99acfc08462cb4d9e6a_heursitic-evaluation-3-01.png" alt="Heuristic evaluation, page 3">
-              <img loading="lazy" src="images/ciclavia/heuristic-4.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a9ef49ee629d175c7170_heursitic-evaluation-4-01.png" alt="Heuristic evaluation, page 4">
-              <img loading="lazy" src="images/ciclavia/heuristic-5.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8aadc0f5b783ee9451692_heursitic-evaluation-5-01.png" alt="Heuristic evaluation, page 5">
-              <img loading="lazy" src="images/ciclavia/heuristic-6.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8ab429d6c2c411f15109c_heursitic-evaluation-6-01.png" alt="Heuristic evaluation, page 6">
-              <img loading="lazy" src="images/ciclavia/heuristic-7.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8abeaa4b3929c9f0bf948_heursitic-evaluation-7-01.png" alt="Heuristic evaluation, page 7">
-              <img loading="lazy" src="images/ciclavia/heuristic-8.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8ac5c0f5b78bdef454317_heuristic-evaultion-8-01.png" alt="Heuristic evaluation, page 8">
+            <p class="prose">Annotated pages from our evaluation of CicLAvia's current website. Use the arrows to flip through, or click a page to see it larger.</p>
+            <div class="carousel" aria-roledescription="carousel" aria-label="Heuristic evaluation pages">
+              <div class="track" tabindex="0">
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 8"><img src="images/ciclavia/heuristic-1.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a89e93c6ffd6eb0a7f11_heursitic-evaluation-1-01.png" alt="Heuristic evaluation, page 1: annotated CicLAvia homepage"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 8"><img loading="lazy" src="images/ciclavia/heuristic-2.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a93493c6ff37d40a8ba6_heursitic-evaluation-2-01.png" alt="Heuristic evaluation, page 2"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 8"><img loading="lazy" src="images/ciclavia/heuristic-3.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a99acfc08462cb4d9e6a_heursitic-evaluation-3-01.png" alt="Heuristic evaluation, page 3"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 8"><img loading="lazy" src="images/ciclavia/heuristic-4.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a9ef49ee629d175c7170_heursitic-evaluation-4-01.png" alt="Heuristic evaluation, page 4"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 8"><img loading="lazy" src="images/ciclavia/heuristic-5.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8aadc0f5b783ee9451692_heursitic-evaluation-5-01.png" alt="Heuristic evaluation, page 5"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 8"><img loading="lazy" src="images/ciclavia/heuristic-6.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8ab429d6c2c411f15109c_heursitic-evaluation-6-01.png" alt="Heuristic evaluation, page 6"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="7 of 8"><img loading="lazy" src="images/ciclavia/heuristic-7.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8abeaa4b3929c9f0bf948_heursitic-evaluation-7-01.png" alt="Heuristic evaluation, page 7"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="8 of 8"><img loading="lazy" src="images/ciclavia/heuristic-8.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8ac5c0f5b78bdef454317_heuristic-evaultion-8-01.png" alt="Heuristic evaluation, page 8"></div>
+              </div>
+              <button type="button" class="arrow arrow-prev" aria-label="Previous page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+              </button>
+              <button type="button" class="arrow arrow-next" aria-label="Next page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+              </button>
+              <div class="carousel-dots">
+                <button type="button" aria-label="Show page 1" aria-current="true"></button>
+                <button type="button" aria-label="Show page 2"></button>
+                <button type="button" aria-label="Show page 3"></button>
+                <button type="button" aria-label="Show page 4"></button>
+                <button type="button" aria-label="Show page 5"></button>
+                <button type="button" aria-label="Show page 6"></button>
+                <button type="button" aria-label="Show page 7"></button>
+                <button type="button" aria-label="Show page 8"></button>
+              </div>
+              <p class="visually-hidden" aria-live="polite">Page 1 of 8</p>
             </div>
+            <p class="credit"><strong>Heuristic Evaluation</strong> | Audra Walker</p>
             <h4>Key insights</h4>
             <ol class="insights">
               <li>The navigation is overwhelming.</li>
@@ -504,6 +558,7 @@
                   <li>They have a hard time defining where they want to be.</li>
                   <li>Julie felt people seeing CicLAvia as a bike event was a good thing, and they shouldn't move away from that.</li>
                 </ol>
+                <p class="credit"><strong>Interviewers</strong> | Audra Walker &amp; Masha Volodkina</p>
               </div>
             </div>
 
@@ -521,6 +576,7 @@
                   <li>Donate buttons on the site go unnoticed.</li>
                   <li>The mobile experience needs to come first, because people are looking at the website while they're out at the event.</li>
                 </ol>
+                <p class="credit"><strong>Interviewers</strong> | Jonathan San Agustin &amp; Jake Strassberg</p>
               </div>
             </div>
 
@@ -538,6 +594,7 @@
                   <li>Meisha finds the platform their website is on, NationBuilder, very hard to work with.</li>
                   <li>Meisha emphasized that we need to consider how small the CicLAvia team is.</li>
                 </ol>
+                <p class="credit"><strong>Interviewers</strong> | Audra Walker &amp; Jonathan San Agustin</p>
               </div>
             </div>
 
@@ -555,6 +612,7 @@
                   <li>Rachel asked us to focus our attention away from the website because of their plans to completely overhaul it.</li>
                   <li>They are looking for ways to help participants find local businesses along CicLAvia's route.</li>
                 </ol>
+                <p class="credit"><strong>Interviewers</strong> | Yena Kim &amp; Masha Volodkina</p>
               </div>
             </div>
           </section>
@@ -646,10 +704,12 @@
                    data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c1df7a6a006218cd0203e1_Screen%20Shot%202023-01-13%20at%2011.57.15%20AM.png"
                    alt="The Watts Hub detail listing what's happening at the hub">
             </div>
+            <p class="credit"><strong>Prototype UI</strong> | Team Effort</p>
             <div class="video">
               <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/i4GTGN5Sl0U?rel=0" title="Video: CicLAvia interactive map walkthrough"
                       allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
+            <p class="credit"><strong>Prototype Video</strong> | Yena Kim</p>
 
             <h4>What we heard from users</h4>
             <ol class="insights">
@@ -725,10 +785,39 @@
     }, { rootMargin: "-40% 0px -55% 0px" });
     document.querySelectorAll(".chapter").forEach(s => spy.observe(s));
 
+
+    // Heuristic evaluation carousel
+    document.querySelectorAll(".carousel").forEach(c => {
+      const track = c.querySelector(".track");
+      const slides = [...track.children];
+      const dots = [...c.querySelectorAll(".carousel-dots button")];
+      const prev = c.querySelector(".arrow-prev"), next = c.querySelector(".arrow-next");
+      const status = c.querySelector("[aria-live]");
+      let current = 0;
+      const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: "smooth" }); };
+      const update = () => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i === current && dots[i].hasAttribute("aria-current")) return;
+        current = i;
+        dots.forEach((d, k) => k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"));
+        prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+        status.textContent = `Page ${i + 1} of ${slides.length}`;
+      };
+      prev.addEventListener("click", () => go(current - 1));
+      next.addEventListener("click", () => go(current + 1));
+      dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+      track.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
+      });
+      track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+      prev.disabled = true;
+    });
+
     // Click a screenshot to see it bigger
     const viewer = document.querySelector("dialog.viewer");
     const big = viewer.querySelector("img");
-    document.querySelectorAll("figure.shot img, .finding > img, .gallery img, .phones img").forEach(img => {
+    document.querySelectorAll("figure.shot img, .finding > img, .slide img, .phones img").forEach(img => {
       img.tabIndex = 0;
       img.setAttribute("role", "button");
       img.setAttribute("aria-label", "Enlarge image: " + img.alt);
