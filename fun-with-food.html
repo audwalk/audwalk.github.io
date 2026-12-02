@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun with Food | Audra Walker</title>
+  <meta name="description" content="A UX case study: a mobile app that delivers food bank groceries to single mothers in Los Angeles, with recipes and cooking games for their kids.">
+
+  <meta property="og:title" content="Fun with Food | Audra Walker">
+  <meta property="og:description" content="Helping single mothers in LA cook healthy meals for their families. A 16-week UX case study.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://audwalk.github.io/fun-with-food.html">
+  <meta property="og:image" content="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63066cde6a58261d44c97885_a49ea7ee-c84b-4153-8260-89de685ab7d4_rw_1920.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 96 94H4z' fill='%23E98A67'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    // If an image isn't in your repo's images folder yet, load it from your old site instead
+    addEventListener("error", e => {
+      const img = e.target;
+      if (img.tagName === "IMG" && img.dataset.cdn && img.src !== img.dataset.cdn) img.src = img.dataset.cdn;
+    }, true);
+  </script>
+
+  <style>
+    /* =========================================================
+       Tokens
+       ========================================================= */
+    :root {
+      --text: #333333;
+      --muted: #666666;          /* 5.7:1 on white */
+      --accent: #E68961;         /* logo orange: section titles, list numbers, lines */
+      --blue: #3855DF;           /* Blueprint blue, matches the dots in the images */
+      --accent-text: #B4502A;    /* orange for text: passes contrast (5.1:1) */
+      --tint: #FDF1EB;           /* soft orange background */
+      --line: #EDE6E2;
+      --max: 1180px;
+      --read: 700px;             /* comfortable reading width */
+    }
+
+    /* =========================================================
+       Base
+       ========================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      font-family: "Montserrat", sans-serif;
+      color: var(--text);
+      background: #fff;
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+    :focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      background: var(--text); color: #fff; padding: 10px 16px; text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
+
+    /* =========================================================
+       Header (same as home)
+       ========================================================= */
+    header.site { position: sticky; top: 0; z-index: 20; background: #fff; transition: box-shadow 0.25s; }
+    header.site .container {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 48px; padding-bottom: 20px; transition: padding 0.25s;
+    }
+    .logo img { width: clamp(180px, 30vw, 380px); transition: width 0.25s; }
+    header.site nav { display: flex; gap: 40px; }
+    header.site nav a { font-size: 18px; text-transform: uppercase; color: #222; padding: 10px 0; text-decoration: none; }
+    header.site nav a:hover { opacity: 0.6; }
+    header.site.scrolled { box-shadow: 0 1px 0 var(--line); }
+    header.site.scrolled .container { padding-top: 16px; padding-bottom: 16px; }
+    header.site.scrolled .logo img { width: 150px; }
+
+    /* =========================================================
+       Intro
+       ========================================================= */
+    .back { display: inline-block; margin-top: 56px; font-size: 16px; color: var(--muted); text-decoration: none; padding: 6px 0; }
+    .back:hover { color: var(--text); }
+
+    .intro h1 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-top: 16px;
+    }
+    .intro .question {
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 34em;
+      margin-top: 20px;
+    }
+    .hero-img { margin-top: 48px; border-radius: 6px; }
+
+    /* Hero: app animation beside the wallet */
+    .hero-pair { display: grid; grid-template-columns: 1fr 3fr; gap: 48px; align-items: center; margin-top: 48px; }
+    .hero-pair img { margin: 0 auto; max-height: 520px; width: auto; }
+
+    /* Hero video */
+    .hero-video { margin: 48px 0 0; }
+    .intro > .credit { margin-top: 10px; }
+
+    /* Persona / interviewee names and their quotes */
+    h4.meet { font-size: 20px; margin-top: 8px; }
+    blockquote.pull {
+      margin: 24px 0 0; padding-left: 20px; border-left: 3px solid var(--accent);
+      font-style: italic; color: var(--muted);
+    }
+
+    /* Testing: tall video beside the findings */
+    .split { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 48px; align-items: start; }
+    .video.tall { aspect-ratio: 9 / 16; margin: 0; }
+    .findings strong { display: block; font-size: 19px; line-height: 1.4; }
+    .findings p { margin-top: 6px; }
+
+    /* Facts */
+    .facts {
+      display: flex; justify-content: space-between; gap: 24px 32px;
+      padding: 32px 0; margin-top: 40px;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .facts dt { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .facts dd { font-size: 17px; margin-top: 4px; }
+
+    /* At a glance: the whole story in 30 seconds */
+    .glance {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+      margin-top: 56px; padding: 40px; border-radius: 6px;
+      background: var(--tint);
+    }
+    .glance h2 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-text); margin-bottom: 10px; }
+    .glance p { font-size: 17px; line-height: 1.6; }
+
+    /* =========================================================
+       Body layout: sticky contents on the left, story on the right
+       ========================================================= */
+    .layout {
+      display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 64px;
+      margin-top: 96px;
+    }
+    .toc { position: sticky; top: 120px; align-self: start; }
+    .toc p { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 12px; }
+    .toc ol { list-style: none; border-left: 2px solid var(--line); }
+    .toc a {
+      display: block; padding: 7px 0 7px 16px; margin-left: -2px;
+      font-size: 16px; text-decoration: none; color: var(--muted);
+      border-left: 2px solid transparent;
+    }
+    .toc a:hover { color: var(--text); }
+    .toc a.active { color: var(--text); font-weight: 700; border-left-color: var(--accent); }
+
+    /* Sections */
+    .chapter { padding-bottom: 88px; }
+    .chapter + .chapter { padding-top: 88px; border-top: 1px solid var(--line); }
+    .chapter > h2 {
+      font-size: clamp(30px, 3.4vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    h3 { font-size: 24px; font-weight: 700; line-height: 1.3; margin: 64px 0 14px; }
+    .chapter > h2 + h3 { margin-top: 0; }
+    h4 { font-size: 18px; font-weight: 700; margin: 36px 0 12px; }
+    .prose { max-width: var(--read); }
+    .prose p + p { margin-top: 1.1em; }
+
+    /* Figures with captions */
+    figure.shot { margin: 40px 0; }
+    figure.shot img { margin: 0 auto; border-radius: 6px; cursor: zoom-in; }
+    figure.shot figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); max-width: var(--read); }
+    figure.shot.narrow img { max-width: 420px; width: 100%; }
+
+    /* Legend for the blue dot in the participants image */
+    .legend { display: flex; align-items: center; gap: 12px; margin: 24px 0 -16px; font-size: 16px; font-weight: 700; }
+    .legend .dot { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); }
+
+
+    /* Three people in a row */
+    .people .person { width: 200px; }
+
+    /* Interview: person on the left, notes on the right */
+    .interview { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 36px 0; align-items: start; }
+    .interview + .interview { border-top: 1px solid var(--line); }
+    .interview .person { width: auto; }
+    .interview h4 { margin-top: 24px; }
+
+    /* Heuristic evaluation pages */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 32px 0; }
+    .gallery img { border-radius: 6px; border: 1px solid var(--line); cursor: zoom-in; }
+
+    /* Itinerary: booth photo + front and back */
+    .itinerary { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; margin: 32px 0; }
+    .itinerary figure.shot { margin: 0; }
+    .itinerary > div { display: grid; gap: 20px; }
+    .itinerary figcaption { margin-top: 6px; }
+
+    /* Survey results: one dot per participant, filled = said yes */
+    .survey { display: grid; gap: 40px; max-width: var(--read); margin: 32px 0 8px; }
+    .stat { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+    .dots { display: grid; grid-template-columns: repeat(9, 14px); gap: 6px; }
+    .dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--accent); }
+    .dots i.on { background: var(--accent); }
+    .stat p { font-size: 16px; line-height: 1.5; }
+    .stat strong { display: block; font-size: 36px; line-height: 1.1; margin-bottom: 6px; }
+    .stat strong span { font-size: 20px; font-weight: 500; color: var(--muted); }
+
+    /* Final phone screens */
+    .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 8px 0 40px; }
+    .phones img { cursor: zoom-in; }
+
+
+    /* Image credits: "Title | Name", right-aligned */
+    .credit { display: block; text-align: right; font-size: 15px; color: var(--text); margin-top: 10px; }
+    .credit strong { font-weight: 700; }
+    figure.shot figcaption.credit { max-width: none; color: var(--text); }
+
+    /* Numbered lists */
+    .insights { list-style: none; counter-reset: n; max-width: var(--read); }
+    .insights li {
+      counter-increment: n;
+      display: grid; grid-template-columns: 36px 1fr;
+      padding: 12px 0;
+    }
+    .insights li + li { border-top: 1px solid var(--line); }
+    .insights li::before { content: counter(n, decimal-leading-zero); font-weight: 700; color: var(--accent); }
+
+    /* People */
+    .people { display: flex; flex-wrap: wrap; gap: 32px; margin: 28px 0 8px; }
+    .person { width: 200px; }
+    .person img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+    .person strong { display: block; margin-top: 12px; font-size: 16px; line-height: 1.4; }
+    .person span { font-size: 15px; color: var(--muted); }
+
+    /* Links and buttons */
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 36px; }
+    .btn {
+      display: inline-block; border: 1px solid var(--text);
+      padding: 12px 32px; font-size: 16px; font-weight: 500; text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--text); color: #fff; }
+    .text-link { font-size: 16px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+    .text-link:hover { text-decoration-thickness: 2px; }
+
+    /* Video */
+    .video { position: relative; aspect-ratio: 16 / 9; margin: 36px 0; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 6px; }
+
+    /* Testing findings: image + quote */
+    .finding {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+      padding: 40px 0;
+    }
+    .finding + .finding { border-top: 1px solid var(--line); }
+    .finding > img { border-radius: 6px; cursor: zoom-in; }
+    .finding .point { font-size: 21px; font-weight: 700; line-height: 1.45; }
+    .finding blockquote {
+      margin-top: 20px; padding-left: 20px;
+      border-left: 3px solid var(--accent);
+      font-size: 16px; font-style: italic; line-height: 1.65; color: var(--muted);
+    }
+    .finding .who { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-left: 23px; font-size: 15px; color: var(--muted); }
+    .finding .who img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+
+    /* Scoped solutions */
+    .solutions { display: grid; gap: 8px; }
+
+    /* Outcome callout */
+    .outcome { background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 28px 32px; margin-top: 8px; }
+    .outcome .lead { font-size: 18px; font-weight: 400; line-height: 1.7; }
+
+    /* Next project */
+    .next {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding: 40px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .next span { font-size: 15px; color: var(--muted); }
+    .next strong { display: block; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; }
+    .next:hover strong { color: var(--accent-text); }
+
+    /* =========================================================
+       Contact (same as home)
+       ========================================================= */
+    .contact { padding: 140px 0 60px; }
+    .contact h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+    .contact a { display: block; width: fit-content; font-size: clamp(20px, 2vw, 24px); font-weight: 300; line-height: 2; text-decoration: none; }
+    .contact a:hover { opacity: 0.6; }
+    footer .container { text-align: right; padding-top: 60px; padding-bottom: 40px; font-size: 20px; }
+
+    /* =========================================================
+       Image viewer (click any screenshot to enlarge)
+       ========================================================= */
+    dialog.viewer { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; margin: auto; }
+    dialog.viewer::backdrop { background: rgba(20, 20, 20, 0.88); }
+    dialog.viewer img { max-width: 96vw; max-height: 88vh; width: auto; border-radius: 4px; }
+    dialog.viewer button {
+      display: block; margin: 12px auto 0; padding: 10px 24px;
+      font: 500 15px "Montserrat", sans-serif; color: #fff; background: transparent;
+      border: 1px solid #fff; cursor: pointer;
+    }
+
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+    /* =========================================================
+       Tablet and mobile
+       ========================================================= */
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: 1fr; margin-top: 64px; }
+      .toc { display: none; }
+    }
+    @media (max-width: 768px) {
+      body { font-size: 17px; }
+      .container { padding: 0 24px; }
+      header.site .container { padding-top: 32px; }
+      header.site nav { gap: 24px; }
+      header.site nav a { font-size: 15px; }
+      .logo img { width: 130px; }
+      header.site.scrolled .logo img { width: 110px; }
+      .back { margin-top: 32px; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; }
+      .glance { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+      .chapter { padding-bottom: 56px; }
+      .chapter + .chapter { padding-top: 56px; }
+      .finding { grid-template-columns: 1fr; gap: 24px; }
+      .interview { grid-template-columns: 1fr; gap: 16px; }
+      .interview .person { width: 160px; }
+      .gallery, .itinerary { grid-template-columns: 1fr; }
+      .hero-pair { grid-template-columns: 1fr 2fr; gap: 20px; }
+      .stat { grid-template-columns: 1fr; gap: 14px; }
+      .phones { grid-template-columns: 1fr 1fr; }
+      .people .person { width: calc(50% - 16px); }
+      .person { width: calc(50% - 16px); }
+      .outcome { padding: 28px; }
+      .contact { padding-top: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Audra Walker, home">
+        <img src="images/logo.png" alt="" width="500" height="135"
+             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png">
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="https://www.audrawalker.com/me">About Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <!-- ===== INTRO ===== -->
+      <section class="intro">
+        <a class="back" href="index.html#work">← All work</a>
+        <h1>Fun with Food</h1>
+        <p class="question">How might we encourage single mothers in Los Angeles to cook healthy meals for their families?</p>
+
+        <div class="video hero-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/HwyTPVlP4nY?rel=0" title="Video: Fun with Food vision video"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="credit"><strong>Vision Video</strong> | Yena Kim &nbsp;&nbsp; <strong>Illustrations</strong> | Audra Walker</p>
+
+        <dl class="facts">
+          <div><dt>Year</dt><dd>2020</dd></div>
+          <div><dt>Length</dt><dd>16 weeks</dd></div>
+          <div><dt>Role</dt><dd>UX research, UX/UI design, graphic design</dd></div>
+          <div><dt>Team</dt><dd>Julia Wetterdal, Masha Volodkina,<br>Yena Kim</dd></div>
+        </dl>
+
+        <div class="glance">
+          <div>
+            <h2>Problem</h2>
+            <p>1 in 4 people in LA County face food insecurity. Single mothers are hit hardest, and are short on time, money and cooking know-how.</p>
+          </div>
+          <div>
+            <h2>Solution</h2>
+            <p>An app that delivers free weekly groceries from LA food banks, with recipes for every skill level and cooking games that get kids involved.</p>
+          </div>
+          <div>
+            <h2>Testing showed</h2>
+            <p>The app's purpose had to be clear up front, navigation needed to be simpler, and the games had to truly captivate kids.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BODY ===== -->
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#discover">Discover</a></li>
+            <li><a href="#ideate">Ideate &amp; test</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+
+        <div>
+          <!-- Overview -->
+          <section class="chapter" id="overview" aria-labelledby="overview-h">
+            <h2 id="overview-h">Overview</h2>
+            <div class="prose">
+              <p>An impactful mobile app that helps food-insecure families by delivering weekly groceries from LA food banks, accompanied by recipes and games based on those groceries.</p>
+
+              <h3>Problem</h3>
+              <p>The Los Angeles Food Bank estimates that 1 in 4 people in Los Angeles County experience food insecurity.</p>
+              <p>The pandemic has dramatically increased food insecurity and strained an already stressed supply. Loss of employment and income continue to increase demand for charitable food delivery and meal offerings.</p>
+              <p>There are resources for people experiencing food insecurity, but there are not enough. Many people do not know what is available to them, and if they do, it can be confusing to apply and know if they qualify.</p>
+
+              <h3>Insights</h3>
+              <p>During our research we discovered that single mothers need our help. The poverty rate for single-mother families in 2019 was 31%, compared to 5% for married-couple families, and almost one third (28.7%) of single-mother families were food insecure. Through our interviews with single mothers, we found that getting their children to eat healthy foods was one of the biggest obstacles, along with a lack of cooking knowledge and time. One of our users found a way to get her son to at least try vegetables by involving him in the cooking process. We knew we needed to find a way to save single mothers time and money and teach them how to cook healthy foods, all while involving the children in an engaging way.</p>
+
+              <h3>Solution</h3>
+              <p>Fun with Food is a mobile app for low-income families that delivers weekly pantry-provided foods with recipes and games based on the groceries. The app lets users set food preferences and preferred delivery times. These features save busy parents time and money, creating more opportunities for quality family time. With options to sort recipes by difficulty, number of ingredients, and cooking time, parents can learn how to cook at their own level, while children learn to cook alongside their parents safely through the app's companion cooking games.</p>
+            </div>
+            <div class="actions">
+              <a class="btn" href="https://www.figma.com/proto/kWt4WTTvlalkbS85JyMYLi/Fun-With-Food?node-id=9%3A3179&amp;scaling=scale-down&amp;page-id=0%3A1&amp;starting-point-node-id=9%3A3179" target="_blank" rel="noopener">View prototype<span class="visually-hidden"> (opens Figma)</span></a>
+              <a class="text-link" href="#results">Skip to the final solution</a>
+            </div>
+          </section>
+
+          <!-- Discover -->
+          <section class="chapter" id="discover" aria-labelledby="discover-h">
+            <h2 id="discover-h">Discover</h2>
+
+            <h3>Research</h3>
+            <div class="prose">
+              <p>The first step was learning more about the people. Who are the families that deal with food insecurity?</p>
+              <p>There is no single face of food insecurity, and families all over Los Angeles are struggling. However, the research showed that single-mother-led families are the most prevalent.</p>
+            </div>
+            <figure class="shot">
+              <img loading="lazy" src="images/fun-with-food/research.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/6303cbb7a052c17804bda1a2_0ae38dc8-1b2f-4b93-ae1d-17ae904b9faa_rw_1920.png"
+                   alt="Research statistics on food insecurity among single-parent families in Los Angeles">
+            </figure>
+            <p class="prose">Of the 28.7% of single mothers who are food insecure, only 11.7% use food pantries. Why are these parents in need not using the resources available to them?</p>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>The majority of single-parent families are headed by women.</li>
+              <li>Female-headed households are significantly more likely to be food insecure than male-headed households (32% to 22%).</li>
+              <li>Only a small number of food-insecure single mothers are using the free resources available.</li>
+            </ol>
+
+            <h3>User persona</h3>
+            <h4 class="meet">Meet Maria</h4>
+            <div class="prose">
+              <p>Maria, a hardworking single mother of two, Alyssa and Connor, struggles to provide nutritious meals for her family despite working full-time as a grocery store employee and receiving food stamps from CalFresh. Limited by her lack of time and transportation, her meals often consist of takeout and frozen foods.</p>
+              <blockquote class="pull">“I know the amount of take out food I feed my children can’t be good, but I can’t find the time or money to grocery shop for healthier foods.”</blockquote>
+            </div>
+            <figure class="shot">
+              <img loading="lazy" src="images/fun-with-food/persona-maria.jpg"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/6303cd6a3ed24c4ce1076531_7826971c-9d7d-4e13-9155-2d7526e54b3f_rw_1920.jpg"
+                   alt="User persona card for Maria, a single mother of two">
+              <figcaption class="credit"><strong>User Persona</strong> | Audra Walker</figcaption>
+            </figure>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>A lack of transportation makes it difficult for people to access food resources.</li>
+              <li>When time is short, takeout and frozen food are common alternatives.</li>
+              <li>For a mother working full-time, finding the time to prepare meals or search for resources can be a significant challenge.</li>
+            </ol>
+
+            <h3>Interviews</h3>
+            <h4 class="meet">Meet Scarlett</h4>
+            <div class="prose">
+              <p>As a single mother of one, Scarlett juggles two jobs, working full-time as a server and part-time as a sales associate. Despite her love for cooking, she often struggles to get her son, Elliot, to try new foods. She found a solution by involving him in choosing vegetables at the market. By giving him the opportunity to pick out a vegetable he likes, she found that Elliot was more willing to try new foods.</p>
+              <blockquote class="pull">“I definitely feel like I never have enough time with my kid, but I understand that it's my responsibility to be able to financially support myself and my son.”</blockquote>
+            </div>
+            <figure class="shot">
+              <img loading="lazy" src="images/fun-with-food/interview-scarlett.jpg"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/6303cf1930065915688d4479_45a19e4b-2380-4cd7-89f8-8e19d6755481_rw_1920.jpg"
+                   alt="Interview summary for Scarlett, a single mother of one">
+              <figcaption class="credit"><strong>User Interview</strong> | Audra Walker</figcaption>
+            </figure>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>To support herself and her son, Scarlett works two jobs.</li>
+              <li>To encourage her son to eat more vegetables, Scarlett involves him in the cooking process.</li>
+              <li>Scarlett shared that while reapplying for food stamps is not overly complex, the lengthy wait for an interview can make it challenging to maintain a nutritious diet.</li>
+            </ol>
+
+            <h4 class="meet">Meet Lee</h4>
+            <div class="prose">
+              <p>Lee juggles her responsibilities as both a florist in a family-run business and a nurturing parent to her children, Rylee and Hayes. Despite her busy schedule, Lee prioritizes the health and well-being of her family. Initially, she found it challenging to introduce Rylee to new and healthy foods, but with time and effort she gained confidence in her cooking skills through meal kit services. Now, she is able to confidently prepare meals without them.</p>
+              <blockquote class="pull">“Recipes are something that’s made cooking a lot easier. Hayes’ dad and I used to get Blue Apron meal kits, I learned a lot of skills.”</blockquote>
+            </div>
+            <figure class="shot">
+              <img loading="lazy" src="images/fun-with-food/interview-lee.jpg"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/6303cff5ce8ccc0f25dc993a_0347f252-2986-488d-8ed5-1cfa3a00a4bf_rw_1920.jpg"
+                   alt="Interview summary for Lee, a parent of two">
+              <figcaption class="credit"><strong>User Interview</strong> | Audra Walker</figcaption>
+            </figure>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>During her marriage, Lee had the financial means to use Blue Apron's meal kits. These kits not only taught her how to cook, but also helped her gain greater confidence in the kitchen.</li>
+              <li>Lee used a creative approach to expand Hayes' palate: she encourages him to at least lick new foods he doesn't want to try. This has made him more willing to try new foods.</li>
+              <li>To save time, Lee preorders her groceries.</li>
+            </ol>
+          </section>
+
+          <!-- Ideate & test -->
+          <section class="chapter" id="ideate" aria-labelledby="ideate-h">
+            <h2 id="ideate-h">Ideate &amp; test</h2>
+
+            <h3>Wireframes</h3>
+            <p class="prose">Our discoveries led us to an idea: an app based around all three of our users' needs. It saves time and money by delivering free groceries, offers recipes using those grocery items, and includes cooking games based on the recipes to involve children.</p>
+            <figure class="shot">
+              <img loading="lazy" src="images/fun-with-food/wireframes.jpg"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/6303d31aac19c80e3fc821ba_e1a9b969-3bba-4a5f-9012-a6101c07f698_rw_1920.jpg"
+                   alt="Low-fidelity paper wireframes of the Fun with Food app">
+              <figcaption class="credit"><strong>Low Fidelity Wireframes</strong> | Audra Walker</figcaption>
+            </figure>
+
+            <h3>Testing</h3>
+            <div class="split">
+              <div>
+                <div class="video tall">
+                  <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/1zeLso1yafg?rel=0" title="Video: Fun with Food paper prototype test"
+                          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <p class="credit"><strong>Prototyping Video</strong> | Yena Kim</p>
+              </div>
+              <ol class="insights findings">
+                <li><div><strong>Keeping the children entertained proved difficult.</strong>
+                  <p>Due to Covid-19, all of our user tests were done through Zoom. It was hard enough to keep a child's attention over Zoom, but asking for feedback on a game that was not fully developed and responsive was very difficult. We realized the game would need to be captivating for kids.</p></div></li>
+                <li><div><strong>The purpose of the app wasn't clear.</strong>
+                  <p>Immediately after opening the prototype, users were asked a series of questions ranging from food preferences to family information without any context. Users had no idea what they were signing up for, and commented on not being able to skip the signup to see what the app was about.</p></div></li>
+                <li><div><strong>Users were getting lost in the app.</strong>
+                  <p>We gave our users multiple scenarios, one being “Where would you go to find reviews on the taco recipe?” A few of our users were unsure where they were in the app. Once they found the reviews, they didn't know how to get back to where they started. The icons were also unclear: we used a spoon and fork to represent recipes, but that didn't translate to everyone.</p></div></li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- Results -->
+          <section class="chapter" id="results" aria-labelledby="results-h">
+            <h2 id="results-h">Results</h2>
+
+            <h3>Prototype</h3>
+            <figure class="shot">
+              <img loading="lazy" src="images/fun-with-food.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63066cde6a58261d44c97885_a49ea7ee-c84b-4153-8260-89de685ab7d4_rw_1920.png"
+                   alt="High-fidelity screens of the Fun with Food app">
+              <figcaption class="credit"><strong>UI Design</strong> | Team Effort</figcaption>
+            </figure>
+            <div class="actions">
+              <a class="btn" href="https://www.figma.com/proto/kWt4WTTvlalkbS85JyMYLi/Fun-With-Food?node-id=9%3A3179&amp;scaling=scale-down&amp;page-id=0%3A1&amp;starting-point-node-id=9%3A3179" target="_blank" rel="noopener">View prototype<span class="visually-hidden"> (opens Figma)</span></a>
+            </div>
+
+            <h3>Game design</h3>
+            <div class="video">
+              <iframe loading="lazy" src="https://player.vimeo.com/video/742779377?h=f62b16ab0b&amp;dnt=1" title="Video: Fun with Food cooking game"
+                      allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p class="credit"><strong>Game Design</strong> | Masha Volodkina</p>
+            <p class="prose" style="margin-top: 20px;">Making the game entertaining and interactive was a major aspect. It took resourcefulness to make a game in Figma, an application for prototyping, not game design.</p>
+          </section>
+
+          <!-- Reflection -->
+          <section class="chapter" id="reflection" aria-labelledby="reflection-h">
+            <h2 id="reflection-h">Reflection</h2>
+            <div class="outcome prose">
+              <p class="lead">This project was a real eye-opener for me when it comes to the widespread issue of food insecurity in Los Angeles. It's truly heartbreaking to see so many people struggling to put food on the table for themselves and their families, and it's become all too common in our city.</p>
+            </div>
+            <div class="prose" style="margin-top: 28px;">
+              <p>Narrowing down our target audience was tough, and it held us back from getting more one-on-one time with them. In retrospect, I think the project would have been even more impactful if we had interviewed more single mothers dealing with food insecurity. Finding willing participants who fit our target audience was a challenge, but I'm so grateful for the mothers who shared their experiences with us. Without their insights, this project wouldn't have been possible.</p>
+              <p>My team and I were also faced with the added challenge of working remotely due to the pandemic, but we were able to make it work, and I couldn't be more proud of the work we've done.</p>
+              <p>Now, looking back, I realize that our solutions were based on just two users and one persona. Though we did our research, I know that to truly understand what could help food-insecure families, we need to speak to more people. I would love to continue working on this project and gather more insights and testimonies from single mothers. It's the only way we can truly understand what needs to be done to help these families feel more secure.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <a class="next" href="sharing-is-caring.html">
+        <div><span>Next project</span><strong>Sharing is Caring</strong></div>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact">
+      <div class="container">
+        <h2>Let's Connect</h2>
+        <a href="mailto:audramwalker@gmail.com?subject=Let's%20Connect">Gmail</a>
+        <a href="https://www.linkedin.com/in/audra-walker/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© Audra <span id="year">2026</span></div>
+  </footer>
+
+  <!-- Image viewer -->
+  <dialog class="viewer" aria-label="Enlarged image">
+    <img src="" alt="">
+    <button type="button">Close</button>
+  </dialog>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Compact header on scroll
+    const header = document.querySelector("header.site");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 20);
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Highlight the current section in "On this page"
+    const links = [...document.querySelectorAll(".toc a")];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll(".chapter").forEach(s => spy.observe(s));
+
+    // Click a screenshot to see it bigger
+    const viewer = document.querySelector("dialog.viewer");
+    const big = viewer.querySelector("img");
+    document.querySelectorAll("figure.shot img, .finding > img, .gallery img, .phones img").forEach(img => {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Enlarge image: " + img.alt);
+      const open = () => { big.src = img.currentSrc || img.src; big.alt = img.alt; viewer.showModal(); };
+      img.addEventListener("click", open);
+      img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+    viewer.querySelector("button").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+  </script>
+</body>
+</html>
