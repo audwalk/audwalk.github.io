@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharing is Caring | Audra Walker</title>
+  <meta name="description" content="A UX case study with Blueprint: using storytelling, illustration and encouraging copy to help mental health clients see their measurement-based care progress.">
+
+  <meta property="og:title" content="Sharing is Caring | Audra Walker">
+  <meta property="og:description" content="Storytelling through measurement-based care. A 16-week UX case study with Blueprint.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://audwalk.github.io/sharing-is-caring.html">
+  <meta property="og:image" content="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e3e360e6f09d7c6a2539e_blueprint_hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 96 94H4z' fill='%23E98A67'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    // If an image isn't in your repo's images folder yet, load it from your old site instead
+    addEventListener("error", e => {
+      const img = e.target;
+      if (img.tagName === "IMG" && img.dataset.cdn && img.src !== img.dataset.cdn) img.src = img.dataset.cdn;
+    }, true);
+  </script>
+
+  <style>
+    /* ---------- Base ---------- */
+    :root {
+      --text: #333333;
+      --accent: #F58357;
+      --line: #F3D3C4;
+      --max: 1100px;
+      --read: 760px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      font-family: "Montserrat", sans-serif;
+      color: var(--text);
+      background: #fff;
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+    :focus-visible { outline: 3px solid #333; outline-offset: 4px; }
+
+    /* ---------- Header (same as home) ---------- */
+    header { position: sticky; top: 0; z-index: 10; background: #fff; transition: box-shadow 0.25s; }
+    header .container {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 48px; padding-bottom: 20px; transition: padding 0.25s;
+    }
+    .logo img { width: clamp(180px, 30vw, 380px); transition: width 0.25s; }
+    nav { display: flex; gap: 40px; }
+    nav a { font-size: 18px; text-transform: uppercase; color: #222; padding: 10px 0; text-decoration: none; }
+    nav a:hover { opacity: 0.6; }
+    header.scrolled { box-shadow: 0 1px 0 #eee; }
+    header.scrolled .container { padding-top: 16px; padding-bottom: 16px; }
+    header.scrolled .logo img { width: 150px; }
+
+    /* ---------- Hero ---------- */
+    .question {
+      font-size: clamp(24px, 3vw, 36px);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.35;
+      max-width: 26em;
+      padding-top: 80px;
+    }
+    .hero-img { margin: 56px auto 0; }
+
+    .title-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: start; padding-top: 72px;
+    }
+    .title-row h1 {
+      color: var(--accent);
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+    .title-row p { font-size: 20px; }
+
+    .facts {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+      list-style: none; padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .facts dt { font-weight: 700; font-size: 15px; text-transform: uppercase; }
+    .facts dd { font-size: 18px; }
+
+    /* ---------- Sections ---------- */
+    .section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .section > h2 {
+      color: var(--accent);
+      font-size: 30px; font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+    h3 { font-size: 20px; font-weight: 700; text-transform: uppercase; margin: 56px 0 14px; }
+    .section > h2 + h3 { margin-top: 0; }
+    h4 { font-size: 16px; font-weight: 700; text-transform: uppercase; margin: 40px 0 16px; }
+    .prose { max-width: var(--read); }
+    .prose p + p { margin-top: 1em; }
+    .figure { margin: 40px auto; }
+    .figure img { margin: 0 auto; border-radius: 4px; }
+
+    /* Numbered insight lists */
+    .insights { list-style: none; counter-reset: n; max-width: 900px; }
+    .insights li {
+      counter-increment: n;
+      display: grid; grid-template-columns: 56px 1fr;
+      padding: 14px 0;
+      font-size: 18px;
+    }
+    .insights li::before { content: counter(n, decimal-leading-zero); font-weight: 700; color: var(--accent); }
+
+    /* People */
+    .people { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: space-around; gap: 40px; margin: 24px 0 8px; text-align: center; }
+    .people img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+    .people strong { display: block; margin-top: 12px; font-size: 16px; }
+    .people span { font-size: 15px; font-style: italic; }
+
+    /* Links and buttons */
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; margin-top: 40px; }
+    .btn {
+      display: inline-block; border: 1px solid var(--text);
+      padding: 10px 36px; font-size: 16px; text-transform: uppercase; text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--text); color: #fff; }
+    .text-link {
+      font-size: 16px; text-decoration: underline;
+      text-underline-offset: 6px; text-decoration-thickness: 1px;
+    }
+    .text-link:hover { text-decoration-thickness: 2px; }
+
+    /* Video */
+    .video { position: relative; aspect-ratio: 16 / 9; max-width: 900px; margin: 40px auto; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 4px; }
+
+    /* Testing insights: image left, quote right */
+    .finding {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      padding: 40px 0;
+    }
+    .finding blockquote { margin-top: 20px; font-style: italic; }
+    .finding figcaption { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 16px; font-size: 15px; }
+    .finding figcaption img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+
+    /* Scoped solutions */
+    .solutions { display: grid; gap: 24px; margin-top: 16px; }
+    .solutions h4 { text-align: center; }
+
+    /* ---------- Contact (same as home) ---------- */
+    .contact { padding: 160px 0 60px; }
+    .contact h2 { font-size: clamp(56px, 9vw, 100px); font-weight: 700; line-height: 1; margin-bottom: 40px; }
+    .contact a { display: block; width: fit-content; font-size: clamp(32px, 4.5vw, 50px); font-weight: 300; line-height: 2; text-decoration: none; }
+    .contact a:hover { opacity: 0.6; }
+    footer .container { text-align: right; padding-top: 60px; padding-bottom: 40px; font-size: 20px; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 768px) {
+      body { font-size: 17px; }
+      .container { padding: 0 24px; }
+      header .container { padding-top: 32px; }
+      nav { gap: 24px; }
+      nav a { font-size: 15px; }
+      .logo img { width: 130px; }
+      header.scrolled .logo img { width: 110px; }
+      .question { padding-top: 40px; }
+      .title-row, .finding { grid-template-columns: 1fr; gap: 24px; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .section { padding: 48px 0; }
+      .people { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .insights li { grid-template-columns: 44px 1fr; font-size: 17px; }
+      .contact { padding-top: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Audra Walker, home">
+        <img src="images/logo.png" alt="" width="500" height="135"
+             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png">
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="https://www.audrawalker.com/me">About Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <div class="container">
+      <p class="question">Can storytelling help people seeking mental health support report and receive their mental healthcare progress?</p>
+      <img class="hero-img" width="1600" height="900"
+         src="images/sharing-is-caring/hero.jpg"
+         data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e3e360e6f09d7c6a2539e_blueprint_hero.jpg"
+         alt="Three phone screens from the redesigned Blueprint app: an illustrated lifestyle check-in, an encouraging pop-up, and client analytics">
+
+      <div class="title-row">
+        <h1>Sharing is Caring: Storytelling through measurement-based care</h1>
+        <p>In partnership with the mental health start-up Blueprint, I discovered ways to make their platform a more empathetic and insightful experience for their clients. I explored storytelling through illustrations, encouraging copy, and progress graphs.</p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Year</dt><dd>2023</dd></div>
+        <div><dt>Length</dt><dd>16-week project</dd></div>
+        <div><dt>Role</dt><dd>UX, UI, Researcher, Illustrator</dd></div>
+        <div><dt>Team</dt><dd>Blueprint</dd></div>
+      </dl>
+
+      <!-- ===== OVERVIEW ===== -->
+      <section class="section" aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <div class="prose">
+          <h3>Problem</h3>
+          <p>Blueprint is a platform for clinicians to assign and track their clients' measurement-based care. In their current experience, clients are not given access to their own progress. Progress reporting comes directly from the clinician. Moving forward, Blueprint wants to be more transparent with their clients about their progress but is unsure how to do that empathetically and appropriately. Through client feedback, I learned that along with information about their progress, clients also want to experience more storytelling on Blueprint’s platform.</p>
+
+          <h3>Insights</h3>
+          <p>I looked at self-help apps during my competitive analysis. Since these apps don't have clinicians to report client progress, they must report data that is empathetic, easy to interpret, and encouraging for users to continue their progress. These apps utilize gamification, illustrations, colors, and unique check-ins.</p>
+          <p>Another valuable insight that helped in forming the solution came from interviews with clinicians. I learned that clinicians are hesitant to give clients access to their progress because they fear clients will see an assessment score as a diagnosis. Reporting client progress during sessions lets clinicians explain what scores mean, answer any questions a client has, and offer skills to cope.</p>
+
+          <h3>Solution</h3>
+          <p>Blueprint’s new experience uses illustrations during clients’ daily check-ins. These illustrations create a more positive and fun environment while also helping clients better depict how they're feeling. Illustrations are also used in weekly pop-ups that report analytics in an encouraging and supportive way. Based on my conversations with clinicians, I implemented a disclaimer before clients can access their progress graphs. This disclaimer emphasizes that the client’s scores are not a diagnosis, and offers tools to better understand what scores mean and how to interpret them. Lastly, I designed a check-in streak and progress graphs. The graphs are clear and colorful, and work to tell the story of the client’s progress.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://www.figma.com/proto/qSSU5qai25UJDmnfhJf0qp/Audra's-Capstone-Project?page-id=54%3A898&amp;type=design&amp;node-id=56-882&amp;viewport=668%2C466%2C0.25&amp;scaling=scale-down&amp;starting-point-node-id=56%3A882" target="_blank" rel="noopener">View prototype</a>
+          <a class="text-link" href="#solution">See final solution</a>
+        </div>
+      </section>
+
+      <!-- ===== DISCOVER ===== -->
+      <section class="section" aria-labelledby="discover">
+        <h2 id="discover">Discover</h2>
+
+        <h3>Meet the stakeholders</h3>
+        <div class="people">
+          <div>
+            <img loading="lazy" src="images/sharing-is-caring/danny-freed.jpg"
+                 data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647cf169bf9c1d6f9d1256e9_thumb_Danny-Freed.jpg" alt="Danny Freed">
+            <strong>Danny Freed</strong><span>Founder and CEO</span>
+          </div>
+          <div>
+            <img loading="lazy" src="images/sharing-is-caring/eric-troyer.jpg"
+                 data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647cf12ff187c518208cfd9a_iVdDfort_400x400.jpg" alt="Eric Troyer">
+            <strong>Eric Troyer</strong><span>Head of Product Design</span>
+          </div>
+        </div>
+        <h4>Key insights</h4>
+        <ol class="insights">
+          <li>Blueprint's current experience doesn't inform clients about their progress or assessment scores.</li>
+          <li>Blueprint wants to be more transparent about progress with clients but is unsure how to.</li>
+          <li>Clients have asked for more storytelling on the app.</li>
+        </ol>
+
+        <h3>Self-help app competitive analysis</h3>
+        <p class="prose">Blueprint's direct competitors require invites from clinicians to access their platform. I shifted my focus to self-help apps, which were equally insightful in a different way. Because there are no clinicians reporting to clients, these apps must report data that is easy to understand and encouraging for users to continue their progress.</p>
+        <div class="figure">
+          <img loading="lazy" src="images/sharing-is-caring/competitive-analysis.jpg"
+               data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647cf679d6223532425435cd_CA_blueprint_overview_apps2.jpg"
+               alt="Screens from four self-help apps: Headspace, Bloom, How We Feel and Timefully">
+        </div>
+        <h4>Key insights</h4>
+        <ol class="insights">
+          <li>All of these apps utilized gamification, colors, and illustrations, especially during check-in flows.</li>
+          <li>Boring check-ins and stats behind paywalls were the biggest pain points.</li>
+          <li>Unique check-ins made a big difference. On How We Feel, users can check in with a photo or a voice note rather than just typing out notes about the day.</li>
+        </ol>
+
+        <h3>Clinician interviews</h3>
+        <p class="prose">To learn more about how clinicians feel about clients having access to their own progress, I met with Mona and Russell, who are licensed therapists and run Blueprint's clinical team.</p>
+        <div class="people">
+          <div>
+            <img loading="lazy" src="images/sharing-is-caring/mona-barman.jpg"
+                 data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647cf90b20dd96af7c2da93b_1569531578236.jpg" alt="Mona Barman">
+            <strong>Mona Barman</strong><span>MBC Clinical Psychologist</span>
+          </div>
+          <div>
+            <img loading="lazy" src="images/sharing-is-caring/russell-dubois.jpg"
+                 data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647cf916df963a10c465ae4e_1661269503968.jpg" alt="Russell Dubois">
+            <strong>Russell Dubois</strong><span>MBC Clinical Psychologist</span>
+          </div>
+        </div>
+        <h4>Key insights</h4>
+        <ol class="insights">
+          <li>Clinicians are scared that clients will see their assessment score as a diagnosis.</li>
+          <li>Clients might assume that the road to recovery should be linear, and be discouraged if it's not.</li>
+          <li>Clinicians want to be there for clients when they see their assessment scores to answer questions and offer skills to cope.</li>
+        </ol>
+      </section>
+
+      <!-- ===== IDEATE ===== -->
+      <section class="section" aria-labelledby="ideate">
+        <h2 id="ideate">Ideate</h2>
+
+        <h3>First sketches</h3>
+        <p class="prose">Based on the insights from the competitive analysis and interviews, I sketched a new experience on Blueprint.</p>
+        <div class="video">
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/0KIeDLq90ko" title="Lo-fi Blueprint user flow sketches"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <h4>Key features</h4>
+        <ol class="insights">
+          <li>I added illustrations to make the check-in experience more fun.</li>
+          <li>Clients can check in with a photo, voice note, video, or typed-out notes.</li>
+          <li>Assessment graphs start with a disclaimer, informing clients their scores are not a diagnosis.</li>
+          <li>I designed a feature where clinicians can respond to their clients' check-ins.</li>
+        </ol>
+
+        <h3>Client interviews &amp; testing</h3>
+        <p class="prose">To test this prototype, I made a public post on Instagram asking for anyone who has experience with therapy to reach out, and I interviewed 10 people who did. I started off with an open interview, getting to know them and their experience with therapy. <strong>The blue dot signifies if they have experience with measurement-based care.</strong> Then, I conducted a cognitive walkthrough with my prototype.</p>
+        <div class="figure">
+          <img loading="lazy" src="images/sharing-is-caring/client-interviews.jpg"
+               data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e3f2dbdc2e48a7a47cf57_client_interviews2.jpg"
+               alt="Photos of the 10 interview participants with how long each has been in therapy; a blue dot marks those with measurement-based care experience">
+        </div>
+
+        <h4>Testing insights</h4>
+
+        <figure class="finding">
+          <img loading="lazy" src="images/sharing-is-caring/insight-illustrations.jpg"
+               data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e40ed402624705b82bab6_illustations_insight.jpg"
+               alt="Illustrated check-in figures expressing different moods">
+          <div>
+            <p>01. Everyone appreciates illustrations, especially when they can help users visualize their emotions.</p>
+            <blockquote>“There is something about having the negative illustrations feel positive, kind of hyperbolic, and in a fun way, that helps the process not be as negative.”</blockquote>
+            <figcaption>Corrine
+              <img loading="lazy" src="images/sharing-is-caring/corrine.png" alt=""
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/64e52f04d19fb362660bc943_corinee_thumbnail.png">
+            </figcaption>
+          </div>
+        </figure>
+
+        <figure class="finding">
+          <img loading="lazy" src="images/sharing-is-caring/check-in-preference.jpg"
+               data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e3ed1bed6105f3c7aec99_client_check-in_prefrence2.jpg"
+               alt="Participants grouped by their preferred check-in method: typed notes, voice note, photo or video">
+          <div>
+            <p>02. There was no majority way people preferred to check in.</p>
+            <blockquote>“When I've had a bad day, I want to talk about it, so I would definitely record a voice note. I have a hard time keeping up with daily journaling because I never feel up to writing.”</blockquote>
+            <figcaption>Andi
+              <img loading="lazy" src="images/sharing-is-caring/andi.png" alt=""
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/64e53045d781cb33a1647414_andi_thumbnail.png">
+            </figcaption>
+          </div>
+        </figure>
+
+        <figure class="finding">
+          <img loading="lazy" src="images/sharing-is-caring/clinician-response.png"
+               data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647d2071c78e3460594555b3_Frame%2015.png"
+               alt="Sketched check-in analysis screen showing a video message from the client's clinician">
+          <div>
+            <p>03. Steff has experience with a measurement-based care app in the past, and she really appreciated the feature where clinicians could respond to their clients' check-ins.</p>
+            <blockquote>“I'd say my biggest issue with my last app was that it was something my therapist was tracking but there wasn't a direct way for us to communicate through the app. I like this, I think it makes the therapist equally as accountable.”</blockquote>
+            <figcaption>Steff
+              <img loading="lazy" src="images/sharing-is-caring/steff.png" alt=""
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/64e530b6b27f0dc4c53a85e5_steff_thumbnail.png">
+            </figcaption>
+          </div>
+        </figure>
+
+        <h3>Considering the scope</h3>
+        <p class="prose">During a weekly standup with Blueprint's design team, we ordered my proposed solutions by priority and achievability. While this rich check-in experience with voice note, photo, and video options is very meaningful, it's not within the scope of a 16-week project. I shifted my focus to my other proposed solutions:</p>
+        <div class="solutions">
+          <div>
+            <h4>01. Illustrated check-in experience</h4>
+            <img loading="lazy" src="images/sharing-is-caring/solution-1.jpg"
+                 data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e2dacbb0d2631b83a978d_solution1.jpg"
+                 alt="Illustrated figures for the 'How are you feeling?' check-in slider, from low to high mood">
+          </div>
+          <div>
+            <h4>02. Encouraging pop-ups</h4>
+            <img loading="lazy" src="images/sharing-is-caring/solution-2.jpg"
+                 data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e2e3ec749d97fee26d158_SOLUTION2.jpg"
+                 alt="Weekly pop-ups celebrating mood improvements with illustrations">
+          </div>
+          <div>
+            <h4>03. Check-in streak</h4>
+            <img loading="lazy" src="images/sharing-is-caring/solution-3.png"
+                 data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e2e9b1ae396ab1c2df836_SOLUTION3.png"
+                 alt="Check-in streak tracker design">
+          </div>
+          <div>
+            <h4>04. Progress graphs &amp; disclaimers</h4>
+            <img loading="lazy" src="images/sharing-is-caring/solution-4.jpg"
+                 data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e2fe8eaa59e753d9236a6_SOLUTION4.jpg"
+                 alt="Progress graph screens with a disclaimer that scores are not a diagnosis">
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SOLUTION ===== -->
+      <section class="section" id="solution" aria-labelledby="solution-title">
+        <h2 id="solution-title">Solution</h2>
+        <div class="video">
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/nlWdjkaa21Q" title="Final Blueprint prototype walkthrough"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="figure">
+          <img loading="lazy" src="images/sharing-is-caring/final-solution.png"
+               data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e339ef467bae647c429d5_solution.png"
+               alt="Final high-fidelity screens of the Blueprint client experience">
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://www.figma.com/proto/qSSU5qai25UJDmnfhJf0qp/Audra's-Capstone-Project?page-id=54%3A898&amp;type=design&amp;node-id=56-882&amp;viewport=668%2C466%2C0.25&amp;scaling=scale-down&amp;starting-point-node-id=56%3A882" target="_blank" rel="noopener">View prototype</a>
+        </div>
+
+        <h4>Key insights</h4>
+        <ol class="insights">
+          <li>Based on client feedback, I added descriptions to the sliders. I went with horizontal sliders, rather than the previous vertical sliders on the app, to improve usability.</li>
+          <li>To help clients understand their assessment scores, I added a link for clients to learn more about their scores and how to interpret them.</li>
+          <li>Based on my findings in my competitive analysis, I designed a check-in streak to bring in some gamification and create more accountability for clients.</li>
+        </ol>
+
+        <h3>Outcome</h3>
+        <div class="prose">
+          <p>Blueprint's team was super excited about this project's findings and solutions, especially that the designs were backed by user testing insights. The engineering team is working to ship these solutions in the next quarter!</p>
+          <p>This project was a big milestone for me. I left my comfort zone by reaching out to Blueprint and asking if I could collaborate with them for this project. It was scary knowing that my choices would impact people, especially in such a tender environment as their mental health. This fear pushed me to work harder to understand the people I was designing for, to make sure that my work was beneficial to them, and wouldn't harm or hinder them. This is a skill I will take with me on all my future projects.</p>
+          <p>This project showed me how complex and meaningful UX design is in healthcare and mental wellness.</p>
+        </div>
+
+        <h3>What's next?</h3>
+        <ol class="insights">
+          <li>Designing a rich check-in experience, with voice note, photo and video options during check-ins.</li>
+          <li>Improving upon and adding to the illustrations in the app to make the design more cohesive.</li>
+          <li>Integrating haptic touch into the check-in to make it more of an immersive experience.</li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact">
+      <div class="container">
+        <h2>Let's Connect</h2>
+        <a href="mailto:audramwalker@gmail.com?subject=Let's%20Connect">Gmail</a>
+        <a href="https://www.linkedin.com/in/audra-walker/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© Audra <span id="year">2026</span></div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const header = document.querySelector("header");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 20);
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
