@@ -108,7 +108,7 @@
 
     /* Facts */
     .facts {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 32px;
+      display: flex; justify-content: space-between; gap: 24px 32px;
       padding: 32px 0; margin-top: 40px;
       border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     }
@@ -274,7 +274,7 @@
       .logo img { width: 130px; }
       header.site.scrolled .logo img { width: 110px; }
       .back { margin-top: 32px; }
-      .facts { grid-template-columns: 1fr 1fr; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; }
       .glance { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
       .chapter { padding-bottom: 56px; }
       .chapter + .chapter { padding-top: 56px; }
