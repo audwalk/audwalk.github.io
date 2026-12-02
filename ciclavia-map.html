@@ -188,8 +188,15 @@
     .itinerary > div { display: grid; gap: 20px; }
     .itinerary figcaption { margin-top: 6px; }
 
-    /* Survey results */
-    .survey { display: grid; gap: 8px; max-width: var(--read); margin: 32px 0; }
+    /* Survey results: one dot per participant, filled = said yes */
+    .survey { display: grid; gap: 40px; max-width: var(--read); margin: 32px 0 8px; }
+    .stat { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+    .dots { display: grid; grid-template-columns: repeat(9, 14px); gap: 6px; }
+    .dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--accent); }
+    .dots i.on { background: var(--accent); }
+    .stat p { font-size: 16px; line-height: 1.5; }
+    .stat strong { display: block; font-size: 36px; line-height: 1.1; margin-bottom: 6px; }
+    .stat strong span { font-size: 20px; font-weight: 500; color: var(--muted); }
 
     /* Final phone screens */
     .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 8px 0 40px; }
@@ -264,8 +271,8 @@
        Contact (same as home)
        ========================================================= */
     .contact { padding: 140px 0 60px; }
-    .contact h2 { font-size: clamp(56px, 9vw, 100px); font-weight: 700; line-height: 1; margin-bottom: 40px; }
-    .contact a { display: block; width: fit-content; font-size: clamp(32px, 4.5vw, 50px); font-weight: 300; line-height: 2; text-decoration: none; }
+    .contact h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+    .contact a { display: block; width: fit-content; font-size: clamp(20px, 2vw, 24px); font-weight: 300; line-height: 2; text-decoration: none; }
     .contact a:hover { opacity: 0.6; }
     footer .container { text-align: right; padding-top: 60px; padding-bottom: 40px; font-size: 20px; }
 
@@ -309,6 +316,7 @@
       .interview { grid-template-columns: 1fr; gap: 16px; }
       .interview .person { width: 160px; }
       .gallery, .itinerary { grid-template-columns: 1fr; }
+      .stat { grid-template-columns: 1fr; gap: 14px; }
       .phones { grid-template-columns: 1fr 1fr; }
       .people .person { width: calc(50% - 16px); }
       .person { width: calc(50% - 16px); }
@@ -339,7 +347,7 @@
       <!-- ===== INTRO ===== -->
       <section class="intro">
         <a class="back" href="index.html#work">← All work</a>
-        <h1>CicLAvia's<br> Interactive Map</h1>
+        <h1>CicLAvia's Interactive Map</h1>
         <p class="question">How might we help event-goers easily access route guides and information in digital spaces that promote city exploration?</p>
 
         <img class="hero-img" width="1600" height="900"
@@ -590,10 +598,22 @@
             <h3>Survey</h3>
             <p class="prose">We surveyed 43 CicLAvia participants.</p>
             <div class="survey">
-              <img loading="lazy" src="images/ciclavia/survey-1.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bf4c1ec4b6a173aafaa7d8_survery1-01.png" alt="24 of 43 participants have been to CicLAvia before">
-              <img loading="lazy" src="images/ciclavia/survey-2.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bf4cb17288804b794066be_survery2-01.png" alt="35 of 43 participants have visited CicLAvia's website before">
-              <img loading="lazy" src="images/ciclavia/survey-3.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bf4dd00071398303962a56_survery3-01.png" alt="34 of 43 participants have never seen CicLAvia's current interactive route map">
-              <img loading="lazy" src="images/ciclavia/survey-4.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bf4e8c3fac7c6d62a50501_survery4-01.png" alt="30 of 43 participants said they would like to use an interactive route map">
+              <div class="stat">
+                <div class="dots" role="img" aria-label="24 of 43 dots filled"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p><strong>24<span>/43</span></strong>of the participants have been to CicLAvia before.</p>
+              </div>
+              <div class="stat">
+                <div class="dots" role="img" aria-label="35 of 43 dots filled"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p><strong>35<span>/43</span></strong>of the participants have visited CicLAvia's website before.</p>
+              </div>
+              <div class="stat">
+                <div class="dots" role="img" aria-label="34 of 43 dots filled"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p><strong>34<span>/43</span></strong>of the participants have never seen CicLAvia's current interactive route map.</p>
+              </div>
+              <div class="stat">
+                <div class="dots" role="img" aria-label="30 of 43 dots filled"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p><strong>30<span>/43</span></strong>of the participants said they would like to use an interactive route map.</p>
+              </div>
             </div>
             <h4>Key insights</h4>
             <ol class="insights">
@@ -708,7 +728,7 @@
     // Click a screenshot to see it bigger
     const viewer = document.querySelector("dialog.viewer");
     const big = viewer.querySelector("img");
-    document.querySelectorAll("figure.shot img, .finding > img, .gallery img, .phones img, .survey img").forEach(img => {
+    document.querySelectorAll("figure.shot img, .finding > img, .gallery img, .phones img").forEach(img => {
       img.tabIndex = 0;
       img.setAttribute("role", "button");
       img.setAttribute("aria-label", "Enlarge image: " + img.alt);
