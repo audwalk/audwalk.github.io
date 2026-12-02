@@ -1,1 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audra Walker — UX Designer</title>
+  <meta name="description" content="Audra Walker is a multidisciplinary designer focused on UX design and research.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
 
+  <style>
+    /* ---------- Base ---------- */
+    :root {
+      --text: #333333;
+      --muted: rgba(119, 119, 119, 0.6);
+      --max: 1100px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Montserrat", sans-serif;
+      color: var(--text);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+
+    /* ---------- Header ---------- */
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-top: 20px;
+    }
+    .logo img { width: clamp(200px, 40vw, 500px); }
+    nav { display: flex; gap: 40px; padding-top: 30px; }
+    nav a { font-size: 18px; text-transform: uppercase; color: #222; }
+    nav a:hover { opacity: 0.6; }
+
+    /* ---------- Intro ---------- */
+    .intro { padding: 120px 0 140px; }
+    .intro .hello {
+      display: inline-block;
+      font-size: clamp(44px, 7vw, 80px);
+      font-weight: 300;
+      line-height: 1.2;
+    }
+    .intro h2 {
+      font-size: clamp(30px, 5vw, 60px);
+      font-weight: 300;
+      line-height: 1.17;
+    }
+
+    /* ---------- Projects ---------- */
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 80px 0;
+    }
+    .project h3 {
+      font-size: clamp(34px, 4.5vw, 50px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .project .subtitle { font-size: 20px; margin: 8px 0 12px; }
+    .project .tags {
+      list-style: none;
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 30px;
+      color: var(--muted);
+    }
+    .project .desc {
+      font-size: clamp(19px, 2vw, 25px);
+      line-height: 1.4;
+      margin: 36px 0 32px;
+    }
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--text);
+      padding: 10px 36px;
+      font-size: 18px;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--text); color: #fff; }
+    .project .thumb { display: flex; justify-content: center; }
+    .project .thumb img { max-height: 460px; width: auto; }
+
+    /* ---------- Contact ---------- */
+    .contact { padding: 160px 0 60px; }
+    .contact h1 {
+      font-size: clamp(56px, 9vw, 100px);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 40px;
+    }
+    .contact a {
+      display: block;
+      width: fit-content;
+      font-size: clamp(32px, 4.5vw, 50px);
+      font-weight: 300;
+      line-height: 2;
+    }
+    .contact a:hover { opacity: 0.6; }
+
+    footer .container { text-align: right; padding-top: 60px; padding-bottom: 40px; font-size: 20px; }
+
+    /* ---------- Fade-in on scroll ---------- */
+    .fade { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade.visible { opacity: 1; transform: none; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+      header .container { flex-direction: column; gap: 10px; }
+      nav { padding-top: 0; gap: 24px; }
+      .intro { padding: 60px 0 40px; }
+      .project { grid-template-columns: 1fr; gap: 32px; padding: 50px 0; }
+      .project .thumb { order: -1; }          /* image above text on phones */
+      .project .thumb img { max-height: 360px; }
+      .contact { padding-top: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container">
+      <a href="/" class="logo">
+        <img src="images/logo.png" alt="Audra"
+             onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png'">
+      </a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="https://www.audrawalker.com/me">About Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== INTRO ===== -->
+  <section class="intro">
+    <div class="container">
+      <a href="https://www.audrawalker.com/me" class="hello">I'm Audra</a>
+      <h2>A multidisciplinary designer with a focus in UX design and research, who listens to unheard voices to design human-centered solutions for change.</h2>
+    </div>
+  </section>
+
+  <!-- ===== WORK ===== -->
+  <main id="work" class="container">
+
+    <!-- Project 1 -->
+    <article class="project fade">
+      <div>
+        <h3><a href="https://www.audrawalker.com/sharing-is-caring">Sharing is Caring</a></h3>
+        <p class="subtitle">Mental Wellness App Design | 2023</p>
+        <ul class="tags"><li>Social Innovation</li><li>Product Design</li><li>UX/UI Research &amp; Design</li></ul>
+        <p class="desc">An engaging and empathic way for measurement-based care clients to report their mental state and track their progress.</p>
+        <a class="btn" href="https://www.audrawalker.com/sharing-is-caring">Case Study</a>
+      </div>
+      <div class="thumb">
+        <img src="images/sharing-is-caring.jpg" alt="Sharing is Caring app on a phone"
+             onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e448df7a4008650a96996_thumbnail_blueprint2.jpg'">
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project fade">
+      <div>
+        <h3><a href="https://www.audrawalker.com/ciclavia-map">CicLAvia's Map</a></h3>
+        <p class="subtitle">Interactive Map Design | 2022</p>
+        <ul class="tags"><li>Social Innovation</li><li>Product Design</li><li>UX/UI Research &amp; Design</li></ul>
+        <p class="desc">A digital map for city explorers to discover local businesses, shops, and points of interest along CicLAvia’s route, with filter options and detailed information about each location.</p>
+        <a class="btn" href="https://www.audrawalker.com/ciclavia-map">Case Study</a>
+      </div>
+      <div class="thumb">
+        <img src="images/ciclavia-map.png" alt="CicLAvia map on a phone"
+             onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c1de38f449c606e990ee43_Screen%20Shot%202023-01-13%20at%2011.40.41%20AM.png'">
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="project fade">
+      <div>
+        <h3><a href="https://www.audrawalker.com/sidereal-connector">Sidereal Connector</a></h3>
+        <p class="subtitle">Meow Wolf Gift Shop Product | 2022</p>
+        <ul class="tags"><li>Application Design</li><li>Product Design</li><li>UX/UI Research &amp; Design</li></ul>
+        <p class="desc">An interactive and modular wallet pairs to a mobile interface, giving Convergence Station visitors a chance to unlock content by solving puzzles and cryptic cues.</p>
+        <a class="btn" href="https://www.audrawalker.com/sidereal-connector">Case Study</a>
+      </div>
+      <div class="thumb">
+        <img src="images/sidereal-connector.png" alt="Sidereal Connector wallet and app"
+             onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637595f409bb2ff78f336dbe_62ab8e1b2fd66718e9422046_portfolio-cover-pic-meowwolf-p-1080.png'">
+      </div>
+    </article>
+
+    <!-- Project 4 -->
+    <article class="project fade">
+      <div>
+        <h3><a href="https://www.audrawalker.com/fun-with-food">Fun with Food</a></h3>
+        <p class="subtitle">Food Insecurity Solution | 2021</p>
+        <ul class="tags"><li>Application Design</li><li>Graphic Design</li><li>UX/UI Research &amp; Design</li></ul>
+        <p class="desc">An impactful mobile app that helps food insecure single mothers by delivering weekly groceries from Los Angeles based food banks, along with recipes and games based off those groceries.</p>
+        <a class="btn" href="https://www.audrawalker.com/fun-with-food">Case Study</a>
+      </div>
+      <div class="thumb">
+        <img src="images/fun-with-food.png" alt="Fun with Food app"
+             onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c97b1e088923be0351467e_homepage_icon.png'">
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact">
+    <div class="container fade">
+      <h1>Let's Connect</h1>
+      <a href="mailto:audramwalker@gmail.com?subject=Let's%20Connect">Gmail</a>
+      <a href="https://www.linkedin.com/in/audra-walker/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© Audra <span id="year">2026</span></div>
+  </footer>
+
+  <script>
+    // Keeps the footer year current
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Fades sections in as you scroll
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".fade").forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
