@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CicLAvia's Interactive Map | Audra Walker</title>
+  <meta name="description" content="A UX case study for CicLAvia: redesigning the event's interactive map so participants can find amenities and local businesses along the route.">
+
+  <meta property="og:title" content="CicLAvia's Interactive Map | Audra Walker">
+  <meta property="og:description" content="Helping CicLAvia participants explore their city. A 16-week UX case study.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://audwalk.github.io/ciclavia-map.html">
+  <meta property="og:image" content="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b88b5e201936dc1c6cb273_map_hero_image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 96 94H4z' fill='%23E98A67'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    // If an image isn't in your repo's images folder yet, load it from your old site instead
+    addEventListener("error", e => {
+      const img = e.target;
+      if (img.tagName === "IMG" && img.dataset.cdn && img.src !== img.dataset.cdn) img.src = img.dataset.cdn;
+    }, true);
+  </script>
+
+  <style>
+    /* =========================================================
+       Tokens
+       ========================================================= */
+    :root {
+      --text: #333333;
+      --muted: #666666;          /* 5.7:1 on white */
+      --accent: #E68961;         /* logo orange: section titles, list numbers, lines */
+      --blue: #3855DF;           /* Blueprint blue, matches the dots in the images */
+      --accent-text: #B4502A;    /* orange for text: passes contrast (5.1:1) */
+      --tint: #FDF1EB;           /* soft orange background */
+      --line: #EDE6E2;
+      --max: 1180px;
+      --read: 700px;             /* comfortable reading width */
+    }
+
+    /* =========================================================
+       Base
+       ========================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      font-family: "Montserrat", sans-serif;
+      color: var(--text);
+      background: #fff;
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+    :focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      background: var(--text); color: #fff; padding: 10px 16px; text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
+
+    /* =========================================================
+       Header (same as home)
+       ========================================================= */
+    header.site { position: sticky; top: 0; z-index: 20; background: #fff; transition: box-shadow 0.25s; }
+    header.site .container {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 48px; padding-bottom: 20px; transition: padding 0.25s;
+    }
+    .logo img { width: clamp(180px, 30vw, 380px); transition: width 0.25s; }
+    header.site nav { display: flex; gap: 40px; }
+    header.site nav a { font-size: 18px; text-transform: uppercase; color: #222; padding: 10px 0; text-decoration: none; }
+    header.site nav a:hover { opacity: 0.6; }
+    header.site.scrolled { box-shadow: 0 1px 0 var(--line); }
+    header.site.scrolled .container { padding-top: 16px; padding-bottom: 16px; }
+    header.site.scrolled .logo img { width: 150px; }
+
+    /* =========================================================
+       Intro
+       ========================================================= */
+    .back { display: inline-block; margin-top: 56px; font-size: 16px; color: var(--muted); text-decoration: none; padding: 6px 0; }
+    .back:hover { color: var(--text); }
+
+    .intro h1 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-top: 16px;
+    }
+    .intro .question {
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 34em;
+      margin-top: 20px;
+    }
+    .hero-img { margin-top: 48px; border-radius: 6px; }
+
+    /* Facts */
+    .facts {
+      display: flex; justify-content: space-between; gap: 24px 32px;
+      padding: 32px 0; margin-top: 40px;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .facts dt { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .facts dd { font-size: 17px; margin-top: 4px; }
+
+    /* At a glance: the whole story in 30 seconds */
+    .glance {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+      margin-top: 56px; padding: 40px; border-radius: 6px;
+      background: var(--tint);
+    }
+    .glance h2 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-text); margin-bottom: 10px; }
+    .glance p { font-size: 17px; line-height: 1.6; }
+
+    /* =========================================================
+       Body layout: sticky contents on the left, story on the right
+       ========================================================= */
+    .layout {
+      display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 64px;
+      margin-top: 96px;
+    }
+    .toc { position: sticky; top: 120px; align-self: start; }
+    .toc p { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 12px; }
+    .toc ol { list-style: none; border-left: 2px solid var(--line); }
+    .toc a {
+      display: block; padding: 7px 0 7px 16px; margin-left: -2px;
+      font-size: 16px; text-decoration: none; color: var(--muted);
+      border-left: 2px solid transparent;
+    }
+    .toc a:hover { color: var(--text); }
+    .toc a.active { color: var(--text); font-weight: 700; border-left-color: var(--accent); }
+
+    /* Sections */
+    .chapter { padding-bottom: 88px; }
+    .chapter + .chapter { padding-top: 88px; border-top: 1px solid var(--line); }
+    .chapter > h2 {
+      font-size: clamp(30px, 3.4vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    h3 { font-size: 24px; font-weight: 700; line-height: 1.3; margin: 64px 0 14px; }
+    .chapter > h2 + h3 { margin-top: 0; }
+    h4 { font-size: 18px; font-weight: 700; margin: 36px 0 12px; }
+    .prose { max-width: var(--read); }
+    .prose p + p { margin-top: 1.1em; }
+
+    /* Figures with captions */
+    figure.shot { margin: 40px 0; }
+    figure.shot img { margin: 0 auto; border-radius: 6px; cursor: zoom-in; }
+    figure.shot figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); max-width: var(--read); }
+    figure.shot.narrow img { max-width: 420px; width: 100%; }
+
+    /* Legend for the blue dot in the participants image */
+    .legend { display: flex; align-items: center; gap: 12px; margin: 24px 0 -16px; font-size: 16px; font-weight: 700; }
+    .legend .dot { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); }
+
+
+    /* Three people in a row */
+    .people .person { width: 200px; }
+
+    /* Interview: person on the left, notes on the right */
+    .interview { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 36px 0; align-items: start; }
+    .interview + .interview { border-top: 1px solid var(--line); }
+    .interview .person { width: auto; }
+    .interview h4 { margin-top: 24px; }
+
+    /* Heuristic evaluation pages */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 32px 0; }
+    .gallery img { border-radius: 6px; border: 1px solid var(--line); cursor: zoom-in; }
+
+    /* Itinerary: booth photo + front and back */
+    .itinerary { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; margin: 32px 0; }
+    .itinerary figure.shot { margin: 0; }
+    .itinerary > div { display: grid; gap: 20px; }
+    .itinerary figcaption { margin-top: 6px; }
+
+    /* Survey results */
+    .survey { display: grid; gap: 8px; max-width: var(--read); margin: 32px 0; }
+
+    /* Final phone screens */
+    .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 8px 0 40px; }
+    .phones img { cursor: zoom-in; }
+
+    /* Numbered lists */
+    .insights { list-style: none; counter-reset: n; max-width: var(--read); }
+    .insights li {
+      counter-increment: n;
+      display: grid; grid-template-columns: 36px 1fr;
+      padding: 12px 0;
+    }
+    .insights li + li { border-top: 1px solid var(--line); }
+    .insights li::before { content: counter(n, decimal-leading-zero); font-weight: 700; color: var(--accent); }
+
+    /* People */
+    .people { display: flex; flex-wrap: wrap; gap: 32px; margin: 28px 0 8px; }
+    .person { width: 200px; }
+    .person img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+    .person strong { display: block; margin-top: 12px; font-size: 16px; line-height: 1.4; }
+    .person span { font-size: 15px; color: var(--muted); }
+
+    /* Links and buttons */
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 36px; }
+    .btn {
+      display: inline-block; border: 1px solid var(--text);
+      padding: 12px 32px; font-size: 16px; font-weight: 500; text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--text); color: #fff; }
+    .text-link { font-size: 16px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+    .text-link:hover { text-decoration-thickness: 2px; }
+
+    /* Video */
+    .video { position: relative; aspect-ratio: 16 / 9; margin: 36px 0; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 6px; }
+
+    /* Testing findings: image + quote */
+    .finding {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+      padding: 40px 0;
+    }
+    .finding + .finding { border-top: 1px solid var(--line); }
+    .finding > img { border-radius: 6px; cursor: zoom-in; }
+    .finding .point { font-size: 21px; font-weight: 700; line-height: 1.45; }
+    .finding blockquote {
+      margin-top: 20px; padding-left: 20px;
+      border-left: 3px solid var(--accent);
+      font-size: 16px; font-style: italic; line-height: 1.65; color: var(--muted);
+    }
+    .finding .who { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-left: 23px; font-size: 15px; color: var(--muted); }
+    .finding .who img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+
+    /* Scoped solutions */
+    .solutions { display: grid; gap: 8px; }
+
+    /* Outcome callout */
+    .outcome { background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 28px 32px; margin-top: 8px; }
+    .outcome .lead { font-size: 18px; font-weight: 400; line-height: 1.7; }
+
+    /* Next project */
+    .next {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding: 40px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .next span { font-size: 15px; color: var(--muted); }
+    .next strong { display: block; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; }
+    .next:hover strong { color: var(--accent-text); }
+
+    /* =========================================================
+       Contact (same as home)
+       ========================================================= */
+    .contact { padding: 140px 0 60px; }
+    .contact h2 { font-size: clamp(56px, 9vw, 100px); font-weight: 700; line-height: 1; margin-bottom: 40px; }
+    .contact a { display: block; width: fit-content; font-size: clamp(32px, 4.5vw, 50px); font-weight: 300; line-height: 2; text-decoration: none; }
+    .contact a:hover { opacity: 0.6; }
+    footer .container { text-align: right; padding-top: 60px; padding-bottom: 40px; font-size: 20px; }
+
+    /* =========================================================
+       Image viewer (click any screenshot to enlarge)
+       ========================================================= */
+    dialog.viewer { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; margin: auto; }
+    dialog.viewer::backdrop { background: rgba(20, 20, 20, 0.88); }
+    dialog.viewer img { max-width: 96vw; max-height: 88vh; width: auto; border-radius: 4px; }
+    dialog.viewer button {
+      display: block; margin: 12px auto 0; padding: 10px 24px;
+      font: 500 15px "Montserrat", sans-serif; color: #fff; background: transparent;
+      border: 1px solid #fff; cursor: pointer;
+    }
+
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+    /* =========================================================
+       Tablet and mobile
+       ========================================================= */
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: 1fr; margin-top: 64px; }
+      .toc { display: none; }
+    }
+    @media (max-width: 768px) {
+      body { font-size: 17px; }
+      .container { padding: 0 24px; }
+      header.site .container { padding-top: 32px; }
+      header.site nav { gap: 24px; }
+      header.site nav a { font-size: 15px; }
+      .logo img { width: 130px; }
+      header.site.scrolled .logo img { width: 110px; }
+      .back { margin-top: 32px; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; }
+      .glance { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+      .chapter { padding-bottom: 56px; }
+      .chapter + .chapter { padding-top: 56px; }
+      .finding { grid-template-columns: 1fr; gap: 24px; }
+      .interview { grid-template-columns: 1fr; gap: 16px; }
+      .interview .person { width: 160px; }
+      .gallery, .itinerary { grid-template-columns: 1fr; }
+      .phones { grid-template-columns: 1fr 1fr; }
+      .people .person { width: calc(50% - 16px); }
+      .person { width: calc(50% - 16px); }
+      .outcome { padding: 28px; }
+      .contact { padding-top: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Audra Walker, home">
+        <img src="images/logo.png" alt="" width="500" height="135"
+             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png">
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="https://www.audrawalker.com/me">About Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <!-- ===== INTRO ===== -->
+      <section class="intro">
+        <a class="back" href="index.html#work">← All work</a>
+        <h1>CicLAvia's<br> Interactive Map</h1>
+        <p class="question">How might we help event-goers easily access route guides and information in digital spaces that promote city exploration?</p>
+
+        <img class="hero-img" width="1600" height="900"
+             src="images/ciclavia/hero.jpg"
+             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b88b5e201936dc1c6cb273_map_hero_image.jpg"
+             alt="A CicLAvia participant at the event next to a phone showing the Explore South LA interactive map">
+
+        <dl class="facts">
+          <div><dt>Year</dt><dd>2022</dd></div>
+          <div><dt>Length</dt><dd>16 weeks</dd></div>
+          <div><dt>Role</dt><dd>UX, UI, research</dd></div>
+          <div><dt>Team</dt><dd>Yena Kim, Masha Volodkina,<br>Jonathan San Agustin, Jake Strassberg</dd></div>
+        </dl>
+
+        <div class="glance">
+          <div>
+            <h2>Problem</h2>
+            <p>Event-goers got lost looking for water, restrooms and bike repair, and most didn't know CicLAvia's interactive map existed.</p>
+          </div>
+          <div>
+            <h2>Solution</h2>
+            <p>A rebuilt map on Proxi with category filters and quick location details, a business list by hub, and QR-code signs along the route.</p>
+          </div>
+          <div>
+            <h2>Outcome</h2>
+            <p>CicLAvia decided to use Proxi for its interactive maps going forward. Participants we tested with were still using the map hours later.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BODY ===== -->
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#discover">Discover</a></li>
+            <li><a href="#ideate">Ideate &amp; test</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#outcome">Outcome</a></li>
+          </ol>
+        </nav>
+
+        <div>
+          <!-- Overview -->
+          <section class="chapter" id="overview" aria-labelledby="overview-h">
+            <h2 id="overview-h">Overview</h2>
+            <div class="prose">
+              <p>A digital map for city explorers to discover local businesses, shops, and points of interest along CicLAvia’s route, with filter options and detailed information about each location.</p>
+
+              <h3>Problem</h3>
+              <p>CicLAvia is a non-profit whose mission is to get people out of their cars and onto the street to explore their community. They needed our help changing the perception from a “just cyclists” event to one for all forms of non-motorized transportation, from foot to wheels and anything in between. CicLAvia aims to celebrate city exploration, but there is a major lack of awareness around their interactive map that supports the local businesses along the routes.</p>
+
+              <h3>Insights</h3>
+              <p>Many CicLAvia attendees have reported feeling lost during the events. Through our research, we discovered that these participants were often searching for amenities such as water stations, restrooms, and bike repair stations, as well as points of interest and information about the hubs along the route. Although there is an interactive map available on the CicLAvia website, it is not prominently promoted, can be difficult to locate on their website, and is hard to use on mobile devices. As a result, many event-goers are unaware of its existence or choose not to use it.</p>
+
+              <h3>Solution</h3>
+              <p>We redesigned CicLAvia's interactive map using Proxi, a user-friendly mapping software that allows attendees to easily filter points of interest by category, such as food and drink, shops, restrooms, and hubs. Map points include quick descriptions and important information like hours and directions. In addition to the map, we compiled a list of businesses along the route that can be filtered by hub location. To ensure that participants could easily access our resources, we traveled the route wearing signs with a QR code that directed users to our interactive map and local guide.</p>
+            </div>
+            <div class="actions">
+              <a class="text-link" href="#solution">Skip to the final solution</a>
+            </div>
+          </section>
+
+          <!-- Discover -->
+          <section class="chapter" id="discover" aria-labelledby="discover-h">
+            <h2 id="discover-h">Discover</h2>
+
+            <h3>Meet the stakeholders</h3>
+            <div class="people">
+              <div class="person">
+                <img loading="lazy" src="images/ciclavia/rachel-burke.png" alt=""
+                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8911644dabaf69f7a2fa7_staff_rachel.png">
+                <strong>Rachel Burke</strong><span>Chief Program Officer</span>
+              </div>
+              <div class="person">
+                <img loading="lazy" src="images/ciclavia/alissandra-valdez.png" alt=""
+                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8913b75b8e53bf36f2e3c_alisonara.png">
+                <strong>Alissandra Valdez</strong><span>Event Producer</span>
+              </div>
+              <div class="person">
+                <img loading="lazy" src="images/ciclavia/sandra-kulli.png" alt=""
+                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b891a4aa6fc1330674e516_sandra.png">
+                <strong>Sandra Kulli</strong><span>Board Member &amp; Marketing Strategist</span>
+              </div>
+            </div>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>The CicLAvia route is constantly changing, so the digital map needs to be easy for staff to use and add content to, without being time-consuming.</li>
+              <li>They want to find ways to get people off their bikes and exploring the route.</li>
+              <li>Many participants don't know that CicLAvia is a non-profit.</li>
+            </ol>
+
+            <h3>Map competitive analysis</h3>
+            <p class="prose">CicLAvia currently uses Google Maps to create their interactive map. After evaluating various mapping software options, we determined that Proxi was the best choice for CicLAvia's interactive map. Proxi offered a cleaner and more user-friendly UI.</p>
+            <figure class="shot">
+              <img loading="lazy" src="images/ciclavia/competitive-analysis.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a1f5c268352b07519eed_Screen%20Shot%202023-01-06%20at%202.34.09%20PM.png"
+                   alt="Comparison of mapping tools evaluated for CicLAvia, including Google Maps and Proxi">
+            </figure>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>Our priorities were price and ease of use for CicLAvia's staff.</li>
+              <li>Google Maps is overwhelming because it shows points that aren't on CicLAvia's route.</li>
+              <li>Proxi is an easy-to-use tool and free for non-profits, with customizable options and a clean interface.</li>
+            </ol>
+
+            <h3>Team insights</h3>
+            <p class="prose">Our team compiled all of our research insights and categorized them to see where the majority of our findings were.</p>
+            <figure class="shot">
+              <img loading="lazy" src="images/ciclavia/team-insights.jpg"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8ba3b4f9964f64946c0c3_interactive-map_detail_image_1.jpeg"
+                   alt="Affinity map of the team's research insights grouped into categories">
+            </figure>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>It is hard to find information on the site about CicLAvia and its events.</li>
+              <li>The website's navigation contributes to how hard it is to find information.</li>
+              <li>CicLAvia's storytelling strategies need improvement.</li>
+            </ol>
+
+            <h3>Current site heuristic evaluation</h3>
+            <p class="prose">Annotated pages from our evaluation of CicLAvia's current website. Click any page to see it larger.</p>
+            <div class="gallery">
+              <img loading="lazy" src="images/ciclavia/heuristic-1.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a89e93c6ffd6eb0a7f11_heursitic-evaluation-1-01.png" alt="Heuristic evaluation, page 1: annotated CicLAvia homepage">
+              <img loading="lazy" src="images/ciclavia/heuristic-2.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a93493c6ff37d40a8ba6_heursitic-evaluation-2-01.png" alt="Heuristic evaluation, page 2">
+              <img loading="lazy" src="images/ciclavia/heuristic-3.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a99acfc08462cb4d9e6a_heursitic-evaluation-3-01.png" alt="Heuristic evaluation, page 3">
+              <img loading="lazy" src="images/ciclavia/heuristic-4.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a9ef49ee629d175c7170_heursitic-evaluation-4-01.png" alt="Heuristic evaluation, page 4">
+              <img loading="lazy" src="images/ciclavia/heuristic-5.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8aadc0f5b783ee9451692_heursitic-evaluation-5-01.png" alt="Heuristic evaluation, page 5">
+              <img loading="lazy" src="images/ciclavia/heuristic-6.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8ab429d6c2c411f15109c_heursitic-evaluation-6-01.png" alt="Heuristic evaluation, page 6">
+              <img loading="lazy" src="images/ciclavia/heuristic-7.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8abeaa4b3929c9f0bf948_heursitic-evaluation-7-01.png" alt="Heuristic evaluation, page 7">
+              <img loading="lazy" src="images/ciclavia/heuristic-8.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8ac5c0f5b78bdef454317_heuristic-evaultion-8-01.png" alt="Heuristic evaluation, page 8">
+            </div>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>The navigation is overwhelming.</li>
+              <li>The interactive map is very difficult to find.</li>
+              <li>The website doesn't tell CicLAvia's story and mission well.</li>
+            </ol>
+
+            <h3>Interviews</h3>
+
+            <div class="interview">
+              <div class="person">
+                <img loading="lazy" src="images/ciclavia/julie-lacouture.png" alt=""
+                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8bf867ee4c7540dda7779_Julie-Lacouture-1.png">
+                <strong>Julie Lacouture</strong><span>Consultant for Non-profits, Good Ways Inc</span>
+              </div>
+              <div>
+                <p class="prose">Julie is a highly experienced consultant at Good Ways Inc, a company that specializes in helping non-profit organizations achieve their goals through effective fundraising, digital media, and engagement strategies. She worked with CicLAvia as a contracted consultant.</p>
+                <h4>What we learned</h4>
+                <ol class="insights">
+                  <li>CicLAvia has very low engagement in between events.</li>
+                  <li>They have a hard time defining where they want to be.</li>
+                  <li>Julie felt people seeing CicLAvia as a bike event was a good thing, and they shouldn't move away from that.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="interview">
+              <div class="person">
+                <img loading="lazy" src="images/ciclavia/mario-rini.jpg" alt=""
+                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bdd0aa29093d3fa0f10d4a_Mario.jpg">
+                <strong>Mario Rini</strong><span>Digital Design Director, Strada Made</span>
+              </div>
+              <div>
+                <p class="prose">Mario has not worked with CicLAvia, but his extensive background as a digital designer for a variety of non-profit organizations has given him a wealth of knowledge and understanding about the unique challenges and opportunities that non-profits face in the digital realm.</p>
+                <h4>What we learned</h4>
+                <ol class="insights">
+                  <li>CicLAvia needs to work on its tone to be more inclusive.</li>
+                  <li>Donate buttons on the site go unnoticed.</li>
+                  <li>The mobile experience needs to come first, because people are looking at the website while they're out at the event.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="interview">
+              <div class="person">
+                <img loading="lazy" src="images/ciclavia/meisha-rainman.png" alt=""
+                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bdd3c9a3bab83e848c35b0_meisha.png">
+                <strong>Meisha Rainman</strong><span>Chief Impact Officer, CicLAvia</span>
+              </div>
+              <div>
+                <p class="prose">Meisha serves as the Chief Impact Officer for CicLAvia. In her role, Meisha is responsible for creating and implementing strategies that not only drive the organization's mission forward, but also foster an inclusive and equitable environment within the team.</p>
+                <h4>What we learned</h4>
+                <ol class="insights">
+                  <li>CicLAvia was given a heuristic evaluation months ago, but it hasn't even been opened.</li>
+                  <li>Meisha finds the platform their website is on, NationBuilder, very hard to work with.</li>
+                  <li>Meisha emphasized that we need to consider how small the CicLAvia team is.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="interview">
+              <div class="person">
+                <img loading="lazy" src="images/ciclavia/rachel-burke.png" alt=""
+                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8911644dabaf69f7a2fa7_staff_rachel.png">
+                <strong>Rachel Burke</strong><span>Chief Program Officer, CicLAvia</span>
+              </div>
+              <div>
+                <p class="prose">Rachel is CicLAvia's Chief Program Officer. Rachel is responsible for overseeing all aspects of production and planning for events. She works closely with the organization's leadership team to develop and implement strategic plans that ensure the smooth operation and success of CicLAvia's events.</p>
+                <h4>What we learned</h4>
+                <ol class="insights">
+                  <li>CicLAvia has a very hard time working with their current website platform and plans to move away from it.</li>
+                  <li>Rachel asked us to focus our attention away from the website because of their plans to completely overhaul it.</li>
+                  <li>They are looking for ways to help participants find local businesses along CicLAvia's route.</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <!-- Ideate & test -->
+          <section class="chapter" id="ideate" aria-labelledby="ideate-h">
+            <h2 id="ideate-h">Ideate &amp; test</h2>
+
+            <h3>First idea</h3>
+            <div class="prose">
+              <p>We kept returning to one question: do participants even want to explore during CicLAvia events? To test this, we created a physical itinerary for participants to make during the event.</p>
+            </div>
+            <div class="itinerary">
+              <figure class="shot">
+                <img loading="lazy" src="images/ciclavia/itinerary-booth.jpg"
+                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bddf5dc35f30977ab08dd7_PXL_20221009_184045937.MP%20(1).jpg"
+                     alt="Participants at our booth during CicLAvia building their own itineraries from boards of shops, food and cool spots">
+              </figure>
+              <div>
+                <figure class="shot">
+                  <img loading="lazy" src="images/ciclavia/itinerary-front.png"
+                       data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bde00d4849d2ef71ee2ed4_Screen%20Shot%202023-01-10%20at%201.53.17%20PM.png"
+                       alt="Front of the itinerary card with a polaroid photo and picks for food, shop and cool spot">
+                  <figcaption>Itinerary front</figcaption>
+                </figure>
+                <figure class="shot">
+                  <img loading="lazy" src="images/ciclavia/itinerary-back.png"
+                       data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bddf9d6ca321447a9acb76_Screen%20Shot%202023-01-10%20at%201.53.22%20PM.png"
+                       alt="Back of the itinerary card showing the Heart of LA route map">
+                  <figcaption>Itinerary back</figcaption>
+                </figure>
+              </div>
+            </div>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>Participants were approaching us for recommendations on what to do in the area, confirming the need and want for an interactive map.</li>
+              <li>A handful of people wanted our prototype just for the physical map because they were lost.</li>
+              <li>Everyone loved the polaroid aspect, and many wanted a photo with their bike.</li>
+            </ol>
+
+            <h3>Survey</h3>
+            <p class="prose">We surveyed 43 CicLAvia participants.</p>
+            <div class="survey">
+              <img loading="lazy" src="images/ciclavia/survey-1.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bf4c1ec4b6a173aafaa7d8_survery1-01.png" alt="24 of 43 participants have been to CicLAvia before">
+              <img loading="lazy" src="images/ciclavia/survey-2.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bf4cb17288804b794066be_survery2-01.png" alt="35 of 43 participants have visited CicLAvia's website before">
+              <img loading="lazy" src="images/ciclavia/survey-3.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bf4dd00071398303962a56_survery3-01.png" alt="34 of 43 participants have never seen CicLAvia's current interactive route map">
+              <img loading="lazy" src="images/ciclavia/survey-4.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bf4e8c3fac7c6d62a50501_survery4-01.png" alt="30 of 43 participants said they would like to use an interactive route map">
+            </div>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>The majority of participants we surveyed wanted an interactive map.</li>
+              <li>Participants don't know that there is already an interactive map available.</li>
+              <li>The interactive map is too hard to find on the website and isn't advertised along the route.</li>
+            </ol>
+
+            <h3>Creating the map</h3>
+            <p class="prose">Now that we knew participants wanted an interactive map, we were ready to move forward with redesigning it. CicLAvia used Google Maps because it's free and easy to use, but Proxi could offer them that and more with a cleaner interface. We reached out to Proxi and arranged a meeting with their Cofounder &amp; COO, Chelsey Roney, and CicLAvia's Chief Program Officer, Rachel Burke. During the meeting, Chelsey ensured that CicLAvia would receive a complimentary business account and provided a demonstration of Proxi's mapping software to Rachel.</p>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>Rachel's meeting with Proxi's COO and hands-on experience with the software helped foster her receptiveness to switching from Google Maps to Proxi's mapping platform.</li>
+              <li>During our survey we learned that not everyone wanted to use an interactive map, so our team decided to make a list of businesses along the route for users who don't want to navigate a map.</li>
+              <li>While transitioning the locations to our map on Proxi, we noticed that many of the locations on CicLAvia's current map were closed on the day of the event, or even permanently closed.</li>
+            </ol>
+          </section>
+
+          <!-- Solution -->
+          <section class="chapter" id="solution" aria-labelledby="solution-h">
+            <h2 id="solution-h">Solution</h2>
+            <div class="phones">
+              <img loading="lazy" src="images/ciclavia-map.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c1de38f449c606e990ee43_Screen%20Shot%202023-01-13%20at%2011.40.41%20AM.png"
+                   alt="The map view with category filters for points of interest, food and drink, shops, hubs and restrooms">
+              <img loading="lazy" src="images/ciclavia/solution-2.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c1de57f449c6920d90f1c0_Screen%20Shot%202023-01-13%20at%2011.56.50%20AM.png"
+                   alt="A location detail for Hayes Motel with a photo, address, description and directions button">
+              <img loading="lazy" src="images/ciclavia/solution-3.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c1df7a6a006218cd0203e1_Screen%20Shot%202023-01-13%20at%2011.57.15%20AM.png"
+                   alt="The Watts Hub detail listing what's happening at the hub">
+            </div>
+            <div class="video">
+              <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/i4GTGN5Sl0U?rel=0" title="Video: CicLAvia interactive map walkthrough"
+                      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <h4>What we heard from users</h4>
+            <ol class="insights">
+              <li>Users found our prototype very helpful and said it was a great tool to better navigate the event. When we ran into participants we interviewed hours later, they were still using our map.</li>
+              <li>There were many local businesses that both our map and CicLAvia's missed. These businesses had incorrect information on Google or were not on Google at all. These are the small businesses that need exposure from CicLAvia.</li>
+              <li>To streamline our map, we merged the restroom icon with the hub icon, because restrooms were located at each hub. However, users told us this made it difficult to locate the restrooms.</li>
+            </ol>
+          </section>
+
+          <!-- Outcome -->
+          <section class="chapter" id="outcome" aria-labelledby="outcome-h">
+            <h2 id="outcome-h">Outcome</h2>
+            <div class="outcome prose">
+              <p class="lead">Our stakeholders were thrilled with the outcomes of our project, and have decided to integrate Proxi into their interactive map-making efforts moving forward.</p>
+            </div>
+
+            <h3>What I learned</h3>
+            <div class="prose">
+              <p>The experience of working with a non-profit organization was enlightening, as it required a high level of creative problem-solving due to the limited resources and manpower available. Despite these challenges, seeing the positive impact that CicLAvia's events have on the communities of Los Angeles made all of our efforts truly worthwhile.</p>
+            </div>
+
+            <h3>What's next</h3>
+            <ol class="insights">
+              <li>A team could travel along upcoming routes to discover small businesses that are not on Google, then feature them on CicLAvia's map to increase their visibility and bring them more exposure.</li>
+              <li>Organizing businesses by their proximity to each hub would make them much easier to find, so users can discover businesses close to them.</li>
+              <li>To make the map easier to discover, CicLAvia could have a team travel the route placing QR codes at various locations, or display the map prominently on CicLAvia's homepage.</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+
+      <a class="next" href="https://www.audrawalker.com/sidereal-connector">
+        <div><span>Next project</span><strong>Sidereal Connector</strong></div>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact">
+      <div class="container">
+        <h2>Let's Connect</h2>
+        <a href="mailto:audramwalker@gmail.com?subject=Let's%20Connect">Gmail</a>
+        <a href="https://www.linkedin.com/in/audra-walker/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© Audra <span id="year">2026</span></div>
+  </footer>
+
+  <!-- Image viewer -->
+  <dialog class="viewer" aria-label="Enlarged image">
+    <img src="" alt="">
+    <button type="button">Close</button>
+  </dialog>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Compact header on scroll
+    const header = document.querySelector("header.site");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 20);
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Highlight the current section in "On this page"
+    const links = [...document.querySelectorAll(".toc a")];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll(".chapter").forEach(s => spy.observe(s));
+
+    // Click a screenshot to see it bigger
+    const viewer = document.querySelector("dialog.viewer");
+    const big = viewer.querySelector("img");
+    document.querySelectorAll("figure.shot img, .finding > img, .gallery img, .phones img, .survey img").forEach(img => {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Enlarge image: " + img.alt);
+      const open = () => { big.src = img.currentSrc || img.src; big.alt = img.alt; viewer.showModal(); };
+      img.addEventListener("click", open);
+      img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+    viewer.querySelector("button").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+  </script>
+</body>
+</html>
