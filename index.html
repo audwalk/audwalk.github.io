@@ -3,8 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Audra Walker — UX Designer</title>
-  <meta name="description" content="Audra Walker is a multidisciplinary designer focused on UX design and research.">
+  <title>Audra Walker | UX Designer &amp; Researcher</title>
+
+  <!-- Description shown in Google results -->
+  <meta name="description" content="Audra Walker is a multidisciplinary designer focused on UX design and research, who listens to unheard voices to design human-centered solutions for change.">
+
+  <!-- Preview card when the link is shared (LinkedIn, Slack, iMessage) -->
+  <meta property="og:title" content="Audra Walker | UX Designer &amp; Researcher">
+  <meta property="og:description" content="Case studies in mental wellness, civic mapping, interactive products and food insecurity.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://audwalk.github.io/">
+  <meta property="og:image" content="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e448df7a4008650a96996_thumbnail_blueprint2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Browser tab icon: the triangle from the logo -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 96 94H4z' fill='%23E98A67'/%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
@@ -17,7 +31,7 @@
       --max: 1100px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 120px; }
     body {
       font-family: "Montserrat", sans-serif;
       color: var(--text);
@@ -27,31 +41,48 @@
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; height: auto; }
     .container { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+    :focus-visible { outline: 3px solid #333; outline-offset: 4px; }
 
-    /* ---------- Header ---------- */
+    /* ---------- Header (sticky) ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      transition: box-shadow 0.25s;
+    }
     header .container {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      padding-top: 20px;
+      align-items: center;
+      padding-top: 48px;
+      padding-bottom: 20px;
+      transition: padding 0.25s;
     }
-    .logo img { width: clamp(200px, 40vw, 500px); }
-    nav { display: flex; gap: 40px; padding-top: 30px; }
-    nav a { font-size: 18px; text-transform: uppercase; color: #222; }
+    .logo img { width: clamp(180px, 30vw, 380px); transition: width 0.25s; }
+    nav { display: flex; gap: 40px; }
+    nav a { font-size: 18px; text-transform: uppercase; color: #222; padding: 10px 0; }
     nav a:hover { opacity: 0.6; }
 
+    /* Compact header once you scroll, so it doesn't cover the page */
+    header.scrolled { box-shadow: 0 1px 0 #eee; }
+    header.scrolled .container { padding-top: 16px; padding-bottom: 16px; }
+    header.scrolled .logo img { width: 150px; }
+
     /* ---------- Intro ---------- */
-    .intro { padding: 120px 0 140px; }
-    .intro .hello {
-      display: inline-block;
+    .intro { padding: 100px 0 140px; }
+    .intro h1 {
       font-size: clamp(44px, 7vw, 80px);
       font-weight: 300;
       line-height: 1.2;
     }
-    .intro h2 {
-      font-size: clamp(30px, 5vw, 60px);
+    .intro h1 a:hover { opacity: 0.6; }
+    .intro .about {
+      font-size: clamp(24px, 3.6vw, 44px);
       font-weight: 300;
-      line-height: 1.17;
+      line-height: 1.3;
+      margin-top: 12px;
+      max-width: 24em;
     }
 
     /* ---------- Projects ---------- */
@@ -78,23 +109,22 @@
     .project .desc {
       font-size: clamp(19px, 2vw, 25px);
       line-height: 1.4;
-      margin: 36px 0 32px;
+      margin: 36px 0 28px;
     }
-    .btn {
-      display: inline-block;
-      border: 1px solid var(--text);
-      padding: 10px 36px;
+    .case-link {
       font-size: 18px;
-      text-transform: uppercase;
-      transition: background 0.2s, color 0.2s;
+      font-weight: 400;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 1px;
     }
-    .btn:hover { background: var(--text); color: #fff; }
+    .case-link:hover { text-decoration-thickness: 2px; }
     .project .thumb { display: flex; justify-content: center; }
     .project .thumb img { max-height: 460px; width: auto; }
 
     /* ---------- Contact ---------- */
     .contact { padding: 160px 0 60px; }
-    .contact h1 {
+    .contact h2 {
       font-size: clamp(56px, 9vw, 100px);
       font-weight: 700;
       line-height: 1;
@@ -114,12 +144,18 @@
     /* ---------- Fade-in on scroll ---------- */
     .fade { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .fade.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade { opacity: 1; transform: none; transition: none; }
+    }
 
     /* ---------- Mobile ---------- */
     @media (max-width: 768px) {
       .container { padding: 0 24px; }
-      header .container { flex-direction: column; gap: 10px; }
-      nav { padding-top: 0; gap: 24px; }
+      header .container { padding-top: 32px; }
+      nav { gap: 24px; }
+      nav a { font-size: 15px; }
+      header.scrolled .logo img { width: 110px; }
       .intro { padding: 60px 0 40px; }
       .project { grid-template-columns: 1fr; gap: 32px; padding: 50px 0; }
       .project .thumb { order: -1; }          /* image above text on phones */
@@ -133,98 +169,100 @@
   <!-- ===== HEADER ===== -->
   <header>
     <div class="container">
-      <a href="/" class="logo">
-        <img src="images/logo.png" alt="Audra"
+      <a href="/" class="logo" aria-label="Audra Walker, home">
+        <img src="images/logo.png" alt="" width="500" height="135"
              onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png'">
       </a>
-      <nav>
+      <nav aria-label="Main">
         <a href="#work">Work</a>
         <a href="https://www.audrawalker.com/me">About Me</a>
       </nav>
     </div>
   </header>
 
-  <!-- ===== INTRO ===== -->
-  <section class="intro">
-    <div class="container">
-      <a href="https://www.audrawalker.com/me" class="hello">I'm Audra</a>
-      <h2>A multidisciplinary designer with a focus in UX design and research, who listens to unheard voices to design human-centered solutions for change.</h2>
-    </div>
-  </section>
+  <main>
+    <!-- ===== INTRO ===== -->
+    <section class="intro">
+      <div class="container">
+        <h1><a href="https://www.audrawalker.com/me">I'm Audra</a></h1>
+        <p class="about">I am a multidisciplinary designer focused on UX design and research. I listen to unheard voices to design human-centered solutions for change.</p>
+      </div>
+    </section>
 
-  <!-- ===== WORK ===== -->
-  <main id="work" class="container">
+    <!-- ===== WORK ===== -->
+    <section id="work" class="container" aria-label="Work">
 
-    <!-- Project 1 -->
-    <article class="project fade">
-      <div>
-        <h3><a href="https://www.audrawalker.com/sharing-is-caring">Sharing is Caring</a></h3>
-        <p class="subtitle">Mental Wellness App Design | 2023</p>
-        <ul class="tags"><li>Social Innovation</li><li>Product Design</li><li>UX/UI Research &amp; Design</li></ul>
-        <p class="desc">An engaging and empathic way for measurement-based care clients to report their mental state and track their progress.</p>
-        <a class="btn" href="https://www.audrawalker.com/sharing-is-caring">Case Study</a>
-      </div>
-      <div class="thumb">
-        <img src="images/sharing-is-caring.jpg" alt="Sharing is Caring app on a phone"
-             onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e448df7a4008650a96996_thumbnail_blueprint2.jpg'">
-      </div>
-    </article>
+      <!-- Project 1 -->
+      <article class="project fade">
+        <div>
+          <h3><a href="https://www.audrawalker.com/sharing-is-caring">Sharing is Caring</a></h3>
+          <p class="subtitle">Mental Wellness App Design | 2023</p>
+          <ul class="tags"><li>Social Innovation</li><li>Product Design</li><li>UX/UI Research &amp; Design</li></ul>
+          <p class="desc">An engaging and empathic way for measurement-based care clients to report their mental state and track their progress.</p>
+          <a class="case-link" href="https://www.audrawalker.com/sharing-is-caring">Read the Sharing is Caring case study</a>
+        </div>
+        <div class="thumb">
+          <img src="images/sharing-is-caring.jpg" alt="Sharing is Caring app on a phone" loading="lazy"
+               onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e448df7a4008650a96996_thumbnail_blueprint2.jpg'">
+        </div>
+      </article>
 
-    <!-- Project 2 -->
-    <article class="project fade">
-      <div>
-        <h3><a href="https://www.audrawalker.com/ciclavia-map">CicLAvia's Map</a></h3>
-        <p class="subtitle">Interactive Map Design | 2022</p>
-        <ul class="tags"><li>Social Innovation</li><li>Product Design</li><li>UX/UI Research &amp; Design</li></ul>
-        <p class="desc">A digital map for city explorers to discover local businesses, shops, and points of interest along CicLAvia’s route, with filter options and detailed information about each location.</p>
-        <a class="btn" href="https://www.audrawalker.com/ciclavia-map">Case Study</a>
-      </div>
-      <div class="thumb">
-        <img src="images/ciclavia-map.png" alt="CicLAvia map on a phone"
-             onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c1de38f449c606e990ee43_Screen%20Shot%202023-01-13%20at%2011.40.41%20AM.png'">
-      </div>
-    </article>
+      <!-- Project 2 -->
+      <article class="project fade">
+        <div>
+          <h3><a href="https://www.audrawalker.com/ciclavia-map">CicLAvia's Map</a></h3>
+          <p class="subtitle">Interactive Map Design | 2022</p>
+          <ul class="tags"><li>Social Innovation</li><li>Product Design</li><li>UX/UI Research &amp; Design</li></ul>
+          <p class="desc">A digital map for city explorers to discover local businesses, shops, and points of interest along CicLAvia’s route, with filter options and detailed information about each location.</p>
+          <a class="case-link" href="https://www.audrawalker.com/ciclavia-map">Read the CicLAvia case study</a>
+        </div>
+        <div class="thumb">
+          <img src="images/ciclavia-map.png" alt="CicLAvia map on a phone" loading="lazy"
+               onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c1de38f449c606e990ee43_Screen%20Shot%202023-01-13%20at%2011.40.41%20AM.png'">
+        </div>
+      </article>
 
-    <!-- Project 3 -->
-    <article class="project fade">
-      <div>
-        <h3><a href="https://www.audrawalker.com/sidereal-connector">Sidereal Connector</a></h3>
-        <p class="subtitle">Meow Wolf Gift Shop Product | 2022</p>
-        <ul class="tags"><li>Application Design</li><li>Product Design</li><li>UX/UI Research &amp; Design</li></ul>
-        <p class="desc">An interactive and modular wallet pairs to a mobile interface, giving Convergence Station visitors a chance to unlock content by solving puzzles and cryptic cues.</p>
-        <a class="btn" href="https://www.audrawalker.com/sidereal-connector">Case Study</a>
-      </div>
-      <div class="thumb">
-        <img src="images/sidereal-connector.png" alt="Sidereal Connector wallet and app"
-             onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637595f409bb2ff78f336dbe_62ab8e1b2fd66718e9422046_portfolio-cover-pic-meowwolf-p-1080.png'">
-      </div>
-    </article>
+      <!-- Project 3 -->
+      <article class="project fade">
+        <div>
+          <h3><a href="https://www.audrawalker.com/sidereal-connector">Sidereal Connector</a></h3>
+          <p class="subtitle">Meow Wolf Gift Shop Product | 2022</p>
+          <ul class="tags"><li>Application Design</li><li>Product Design</li><li>UX/UI Research &amp; Design</li></ul>
+          <p class="desc">An interactive and modular wallet pairs to a mobile interface, giving Convergence Station visitors a chance to unlock content by solving puzzles and cryptic cues.</p>
+          <a class="case-link" href="https://www.audrawalker.com/sidereal-connector">Read the Sidereal Connector case study</a>
+        </div>
+        <div class="thumb">
+          <img src="images/sidereal-connector.png" alt="Sidereal Connector wallet and app" loading="lazy"
+               onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637595f409bb2ff78f336dbe_62ab8e1b2fd66718e9422046_portfolio-cover-pic-meowwolf-p-1080.png'">
+        </div>
+      </article>
 
-    <!-- Project 4 -->
-    <article class="project fade">
-      <div>
-        <h3><a href="https://www.audrawalker.com/fun-with-food">Fun with Food</a></h3>
-        <p class="subtitle">Food Insecurity Solution | 2021</p>
-        <ul class="tags"><li>Application Design</li><li>Graphic Design</li><li>UX/UI Research &amp; Design</li></ul>
-        <p class="desc">An impactful mobile app that helps food insecure single mothers by delivering weekly groceries from Los Angeles based food banks, along with recipes and games based off those groceries.</p>
-        <a class="btn" href="https://www.audrawalker.com/fun-with-food">Case Study</a>
-      </div>
-      <div class="thumb">
-        <img src="images/fun-with-food.png" alt="Fun with Food app"
-             onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c97b1e088923be0351467e_homepage_icon.png'">
-      </div>
-    </article>
+      <!-- Project 4 -->
+      <article class="project fade">
+        <div>
+          <h3><a href="https://www.audrawalker.com/fun-with-food">Fun with Food</a></h3>
+          <p class="subtitle">Food Insecurity Solution | 2021</p>
+          <ul class="tags"><li>Application Design</li><li>Graphic Design</li><li>UX/UI Research &amp; Design</li></ul>
+          <p class="desc">An impactful mobile app that helps food insecure single mothers by delivering weekly groceries from Los Angeles based food banks, along with recipes and games based off those groceries.</p>
+          <a class="case-link" href="https://www.audrawalker.com/fun-with-food">Read the Fun with Food case study</a>
+        </div>
+        <div class="thumb">
+          <img src="images/fun-with-food.png" alt="Fun with Food app" loading="lazy"
+               onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c97b1e088923be0351467e_homepage_icon.png'">
+        </div>
+      </article>
 
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact">
+      <div class="container fade">
+        <h2>Let's Connect</h2>
+        <a href="mailto:audramwalker@gmail.com?subject=Let's%20Connect">Gmail</a>
+        <a href="https://www.linkedin.com/in/audra-walker/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
   </main>
-
-  <!-- ===== CONTACT ===== -->
-  <section class="contact">
-    <div class="container fade">
-      <h1>Let's Connect</h1>
-      <a href="mailto:audramwalker@gmail.com?subject=Let's%20Connect">Gmail</a>
-      <a href="https://www.linkedin.com/in/audra-walker/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </section>
 
   <footer>
     <div class="container">© Audra <span id="year">2026</span></div>
@@ -233,6 +271,12 @@
   <script>
     // Keeps the footer year current
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Compacts the sticky header after scrolling
+    const header = document.querySelector("header");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 20);
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
     // Fades sections in as you scroll
     const io = new IntersectionObserver(entries => {
