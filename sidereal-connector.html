@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidereal Connector | Audra Walker</title>
+  <meta name="description" content="A product and UX case study for Meow Wolf: an interactive wallet and app that let Convergence Station visitors collect memories, solve puzzles and find AR creatures.">
+
+  <meta property="og:title" content="Sidereal Connector | Audra Walker">
+  <meta property="og:description" content="An interactive wallet and app for Meow Wolf's Convergence Station. An 8-week product and UX case study.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://audwalk.github.io/sidereal-connector.html">
+  <meta property="og:image" content="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d728cc03d7374b58be2a3_DCA7DD4E-A91A-4C00-9529-DEF5E106F101.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 96 94H4z' fill='%23E98A67'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    // If an image isn't in your repo's images folder yet, load it from your old site instead
+    addEventListener("error", e => {
+      const img = e.target;
+      if (img.tagName === "IMG" && img.dataset.cdn && img.src !== img.dataset.cdn) img.src = img.dataset.cdn;
+    }, true);
+  </script>
+
+  <style>
+    /* =========================================================
+       Tokens
+       ========================================================= */
+    :root {
+      --text: #333333;
+      --muted: #666666;          /* 5.7:1 on white */
+      --accent: #E68961;         /* logo orange: section titles, list numbers, lines */
+      --blue: #3855DF;           /* Blueprint blue, matches the dots in the images */
+      --accent-text: #B4502A;    /* orange for text: passes contrast (5.1:1) */
+      --tint: #FDF1EB;           /* soft orange background */
+      --line: #EDE6E2;
+      --max: 1180px;
+      --read: 700px;             /* comfortable reading width */
+    }
+
+    /* =========================================================
+       Base
+       ========================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      font-family: "Montserrat", sans-serif;
+      color: var(--text);
+      background: #fff;
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+    :focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      background: var(--text); color: #fff; padding: 10px 16px; text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
+
+    /* =========================================================
+       Header (same as home)
+       ========================================================= */
+    header.site { position: sticky; top: 0; z-index: 20; background: #fff; transition: box-shadow 0.25s; }
+    header.site .container {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 48px; padding-bottom: 20px; transition: padding 0.25s;
+    }
+    .logo img { width: clamp(180px, 30vw, 380px); transition: width 0.25s; }
+    header.site nav { display: flex; gap: 40px; }
+    header.site nav a { font-size: 18px; text-transform: uppercase; color: #222; padding: 10px 0; text-decoration: none; }
+    header.site nav a:hover { opacity: 0.6; }
+    header.site.scrolled { box-shadow: 0 1px 0 var(--line); }
+    header.site.scrolled .container { padding-top: 16px; padding-bottom: 16px; }
+    header.site.scrolled .logo img { width: 150px; }
+
+    /* =========================================================
+       Intro
+       ========================================================= */
+    .back { display: inline-block; margin-top: 56px; font-size: 16px; color: var(--muted); text-decoration: none; padding: 6px 0; }
+    .back:hover { color: var(--text); }
+
+    .intro h1 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-top: 16px;
+    }
+    .intro .question {
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 34em;
+      margin-top: 20px;
+    }
+    .hero-img { margin-top: 48px; border-radius: 6px; }
+
+    /* Hero: app animation beside the wallet */
+    .hero-pair { display: grid; grid-template-columns: 1fr 3fr; gap: 48px; align-items: center; margin-top: 48px; }
+    .hero-pair img { margin: 0 auto; max-height: 520px; width: auto; }
+
+    /* Facts */
+    .facts {
+      display: flex; justify-content: space-between; gap: 24px 32px;
+      padding: 32px 0; margin-top: 40px;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .facts dt { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .facts dd { font-size: 17px; margin-top: 4px; }
+
+    /* At a glance: the whole story in 30 seconds */
+    .glance {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+      margin-top: 56px; padding: 40px; border-radius: 6px;
+      background: var(--tint);
+    }
+    .glance h2 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-text); margin-bottom: 10px; }
+    .glance p { font-size: 17px; line-height: 1.6; }
+
+    /* =========================================================
+       Body layout: sticky contents on the left, story on the right
+       ========================================================= */
+    .layout {
+      display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 64px;
+      margin-top: 96px;
+    }
+    .toc { position: sticky; top: 120px; align-self: start; }
+    .toc p { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 12px; }
+    .toc ol { list-style: none; border-left: 2px solid var(--line); }
+    .toc a {
+      display: block; padding: 7px 0 7px 16px; margin-left: -2px;
+      font-size: 16px; text-decoration: none; color: var(--muted);
+      border-left: 2px solid transparent;
+    }
+    .toc a:hover { color: var(--text); }
+    .toc a.active { color: var(--text); font-weight: 700; border-left-color: var(--accent); }
+
+    /* Sections */
+    .chapter { padding-bottom: 88px; }
+    .chapter + .chapter { padding-top: 88px; border-top: 1px solid var(--line); }
+    .chapter > h2 {
+      font-size: clamp(30px, 3.4vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    h3 { font-size: 24px; font-weight: 700; line-height: 1.3; margin: 64px 0 14px; }
+    .chapter > h2 + h3 { margin-top: 0; }
+    h4 { font-size: 18px; font-weight: 700; margin: 36px 0 12px; }
+    .prose { max-width: var(--read); }
+    .prose p + p { margin-top: 1.1em; }
+
+    /* Figures with captions */
+    figure.shot { margin: 40px 0; }
+    figure.shot img { margin: 0 auto; border-radius: 6px; cursor: zoom-in; }
+    figure.shot figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); max-width: var(--read); }
+    figure.shot.narrow img { max-width: 420px; width: 100%; }
+
+    /* Legend for the blue dot in the participants image */
+    .legend { display: flex; align-items: center; gap: 12px; margin: 24px 0 -16px; font-size: 16px; font-weight: 700; }
+    .legend .dot { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); }
+
+
+    /* Three people in a row */
+    .people .person { width: 200px; }
+
+    /* Interview: person on the left, notes on the right */
+    .interview { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 36px 0; align-items: start; }
+    .interview + .interview { border-top: 1px solid var(--line); }
+    .interview .person { width: auto; }
+    .interview h4 { margin-top: 24px; }
+
+    /* Heuristic evaluation pages */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 32px 0; }
+    .gallery img { border-radius: 6px; border: 1px solid var(--line); cursor: zoom-in; }
+
+    /* Itinerary: booth photo + front and back */
+    .itinerary { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; margin: 32px 0; }
+    .itinerary figure.shot { margin: 0; }
+    .itinerary > div { display: grid; gap: 20px; }
+    .itinerary figcaption { margin-top: 6px; }
+
+    /* Survey results: one dot per participant, filled = said yes */
+    .survey { display: grid; gap: 40px; max-width: var(--read); margin: 32px 0 8px; }
+    .stat { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+    .dots { display: grid; grid-template-columns: repeat(9, 14px); gap: 6px; }
+    .dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--accent); }
+    .dots i.on { background: var(--accent); }
+    .stat p { font-size: 16px; line-height: 1.5; }
+    .stat strong { display: block; font-size: 36px; line-height: 1.1; margin-bottom: 6px; }
+    .stat strong span { font-size: 20px; font-weight: 500; color: var(--muted); }
+
+    /* Final phone screens */
+    .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 8px 0 40px; }
+    .phones img { cursor: zoom-in; }
+
+    /* Numbered lists */
+    .insights { list-style: none; counter-reset: n; max-width: var(--read); }
+    .insights li {
+      counter-increment: n;
+      display: grid; grid-template-columns: 36px 1fr;
+      padding: 12px 0;
+    }
+    .insights li + li { border-top: 1px solid var(--line); }
+    .insights li::before { content: counter(n, decimal-leading-zero); font-weight: 700; color: var(--accent); }
+
+    /* People */
+    .people { display: flex; flex-wrap: wrap; gap: 32px; margin: 28px 0 8px; }
+    .person { width: 200px; }
+    .person img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+    .person strong { display: block; margin-top: 12px; font-size: 16px; line-height: 1.4; }
+    .person span { font-size: 15px; color: var(--muted); }
+
+    /* Links and buttons */
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 36px; }
+    .btn {
+      display: inline-block; border: 1px solid var(--text);
+      padding: 12px 32px; font-size: 16px; font-weight: 500; text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--text); color: #fff; }
+    .text-link { font-size: 16px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+    .text-link:hover { text-decoration-thickness: 2px; }
+
+    /* Video */
+    .video { position: relative; aspect-ratio: 16 / 9; margin: 36px 0; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 6px; }
+
+    /* Testing findings: image + quote */
+    .finding {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+      padding: 40px 0;
+    }
+    .finding + .finding { border-top: 1px solid var(--line); }
+    .finding > img { border-radius: 6px; cursor: zoom-in; }
+    .finding .point { font-size: 21px; font-weight: 700; line-height: 1.45; }
+    .finding blockquote {
+      margin-top: 20px; padding-left: 20px;
+      border-left: 3px solid var(--accent);
+      font-size: 16px; font-style: italic; line-height: 1.65; color: var(--muted);
+    }
+    .finding .who { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-left: 23px; font-size: 15px; color: var(--muted); }
+    .finding .who img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+
+    /* Scoped solutions */
+    .solutions { display: grid; gap: 8px; }
+
+    /* Outcome callout */
+    .outcome { background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 28px 32px; margin-top: 8px; }
+    .outcome .lead { font-size: 18px; font-weight: 400; line-height: 1.7; }
+
+    /* Next project */
+    .next {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding: 40px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .next span { font-size: 15px; color: var(--muted); }
+    .next strong { display: block; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; }
+    .next:hover strong { color: var(--accent-text); }
+
+    /* =========================================================
+       Contact (same as home)
+       ========================================================= */
+    .contact { padding: 140px 0 60px; }
+    .contact h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+    .contact a { display: block; width: fit-content; font-size: clamp(20px, 2vw, 24px); font-weight: 300; line-height: 2; text-decoration: none; }
+    .contact a:hover { opacity: 0.6; }
+    footer .container { text-align: right; padding-top: 60px; padding-bottom: 40px; font-size: 20px; }
+
+    /* =========================================================
+       Image viewer (click any screenshot to enlarge)
+       ========================================================= */
+    dialog.viewer { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; margin: auto; }
+    dialog.viewer::backdrop { background: rgba(20, 20, 20, 0.88); }
+    dialog.viewer img { max-width: 96vw; max-height: 88vh; width: auto; border-radius: 4px; }
+    dialog.viewer button {
+      display: block; margin: 12px auto 0; padding: 10px 24px;
+      font: 500 15px "Montserrat", sans-serif; color: #fff; background: transparent;
+      border: 1px solid #fff; cursor: pointer;
+    }
+
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+    /* =========================================================
+       Tablet and mobile
+       ========================================================= */
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: 1fr; margin-top: 64px; }
+      .toc { display: none; }
+    }
+    @media (max-width: 768px) {
+      body { font-size: 17px; }
+      .container { padding: 0 24px; }
+      header.site .container { padding-top: 32px; }
+      header.site nav { gap: 24px; }
+      header.site nav a { font-size: 15px; }
+      .logo img { width: 130px; }
+      header.site.scrolled .logo img { width: 110px; }
+      .back { margin-top: 32px; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; }
+      .glance { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+      .chapter { padding-bottom: 56px; }
+      .chapter + .chapter { padding-top: 56px; }
+      .finding { grid-template-columns: 1fr; gap: 24px; }
+      .interview { grid-template-columns: 1fr; gap: 16px; }
+      .interview .person { width: 160px; }
+      .gallery, .itinerary { grid-template-columns: 1fr; }
+      .hero-pair { grid-template-columns: 1fr 2fr; gap: 20px; }
+      .stat { grid-template-columns: 1fr; gap: 14px; }
+      .phones { grid-template-columns: 1fr 1fr; }
+      .people .person { width: calc(50% - 16px); }
+      .person { width: calc(50% - 16px); }
+      .outcome { padding: 28px; }
+      .contact { padding-top: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Audra Walker, home">
+        <img src="images/logo.png" alt="" width="500" height="135"
+             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png">
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="https://www.audrawalker.com/me">About Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <!-- ===== INTRO ===== -->
+      <section class="intro">
+        <a class="back" href="index.html#work">← All work</a>
+        <h1>Sidereal Connector</h1>
+        <p class="question">How might we create an experience that allows users to relive the memories of their visit to Meow Wolf's Convergence Station and discover more engaging and puzzling content?</p>
+
+        <div class="hero-pair">
+          <img src="images/sidereal/hero-app.gif"
+               data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d4bec498aceed12fe4ded_sidereal-connector.gif"
+               alt="Animated phone screen of the Sidereal Connector app guiding visitors to find AR creatures in the exhibit">
+          <img src="images/sidereal-connector.png"
+               data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d728cc03d7374b58be2a3_DCA7DD4E-A91A-4C00-9529-DEF5E106F101.png"
+               alt="The Sidereal Connector wallet: a bright pink wallet decorated with colorful sculpted pieces, including a hand and a planet">
+        </div>
+
+        <dl class="facts">
+          <div><dt>Year</dt><dd>2022</dd></div>
+          <div><dt>Length</dt><dd>8 weeks</dd></div>
+          <div><dt>Role</dt><dd>UX, UI, product design</dd></div>
+          <div><dt>Team</dt><dd>Julia Wetterdal, Andres Munoz,<br>Dave Giammarco, Natsumi Takagi</dd></div>
+        </dl>
+
+        <div class="glance">
+          <div>
+            <h2>Problem</h2>
+            <p>Convergence Station's immersive, puzzle-filled world wasn't reflected in its gift shop, and fans couldn't easily rewatch the memories they collected.</p>
+          </div>
+          <div>
+            <h2>Solution</h2>
+            <p>A reusable wallet that pairs with an app. Tap it to collect memories, rewatch them in a memory vault, and move its pieces to solve puzzles that unlock AR creatures.</p>
+          </div>
+          <div>
+            <h2>Outcome</h2>
+            <p>Stakeholders loved the wallet's look and reusability, and pushed for the app's AR and memory vault to be open to every visitor.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BODY ===== -->
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#discover">Discover</a></li>
+            <li><a href="#ideate">Ideate</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#outcome">Outcome</a></li>
+          </ol>
+        </nav>
+
+        <div>
+          <!-- Overview -->
+          <section class="chapter" id="overview" aria-labelledby="overview-h">
+            <h2 id="overview-h">Overview</h2>
+            <div class="prose">
+              <p>An interactive and modular wallet pairs to a mobile interface, giving Convergence Station visitors a chance to unlock content by solving puzzles and cryptic cues.</p>
+
+              <h3>Problem</h3>
+              <p>Meow Wolf's Convergence Station is an immersive art exhibit that transports people into a new world through art, exploration, and play. The problem is that this engaging content is not reflected in the gift shop. Meow Wolf hired MaCher, a marketing and product design agency, to find a solution.</p>
+
+              <h3>Insights</h3>
+              <p>During our research we discovered that Meow Wolf has an extremely wide demographic of users, but one thing they have in common is the fans' love for puzzles. Many die-hard Meow Wolf lovers are still trying to solve the story, even after multiple visits to Convergence Station. This frustrates visitors, so our team needed to find a way for users to collect clues and continue solving the story outside of the exhibit.</p>
+
+              <h3>Solution</h3>
+              <p>The Sidereal Connector is an interactive wallet that can be purchased before, during, or after the Meow Wolf experience. With the wallet, users can interact with the exhibit by tapping it at Memports to collect memories. The memories are uploaded and stored inside the app's memory vault, so users can rewatch them after their experience to search for any clues or messages they may have missed. During the experience, users can search for AR creatures in the app. Many of the creatures are hidden behind puzzles sent by the app, which the user must solve by moving the wallet pieces into the correct position.</p>
+            </div>
+            <div class="actions">
+              <a class="btn" href="https://www.figma.com/proto/UDQEL3C9AxzDQVMUkYYG2L/Meow-Wolf-Prototype?node-id=456%3A1970&amp;starting-point-node-id=456%3A1970" target="_blank" rel="noopener">View prototype<span class="visually-hidden"> (opens Figma)</span></a>
+              <a class="text-link" href="#solution">Skip to the final solution</a>
+            </div>
+          </section>
+
+          <!-- Discover -->
+          <section class="chapter" id="discover" aria-labelledby="discover-h">
+            <h2 id="discover-h">Discover</h2>
+
+            <h3>Meet the stakeholders</h3>
+            <div class="people">
+              <div class="person">
+                <img loading="lazy" src="images/sidereal/patrick-marsden.jpg" alt=""
+                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d5afcee112e05f8db430b_22_Patrick.jpg">
+                <strong>Patrick Marsden</strong><span>Growth &amp; Strategy, MaCher</span>
+              </div>
+              <div class="person">
+                <img loading="lazy" src="images/sidereal/luciano-mor.jpg" alt=""
+                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d5b019b1e85c47b2094f3_1586476092642.jpg">
+                <strong>Luciano Mor</strong><span>EVP Merchandise, Meow Wolf</span>
+              </div>
+              <div class="person">
+                <img loading="lazy" src="images/sidereal/ben-denzinger.jpg" alt=""
+                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d5a59e27369e6e05a0e3f_6_Ben.jpg">
+                <strong>Ben Denzinger</strong><span>Strategic Innovation &amp; Design, MaCher</span>
+              </div>
+            </div>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>They are a B Corp certified company, so sustainable materials and consumer education are a priority.</li>
+              <li>They are new to working with digital product design but want to do more in that field.</li>
+              <li>The constraints for this project are loose and the brief is deliberately left wide open.</li>
+            </ol>
+
+            <h3>Internal research</h3>
+            <p class="prose">The first step was learning about the Meow Wolf community, and Reddit was the best place to do so with its 7.1k Meow Wolf members.</p>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/reddit-research.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62ba5982fda03c0f96d95991_d44efeac-5830-4cdb-92ad-ce8b6522a264.png"
+                   alt="Posts from the Meow Wolf Reddit community discussing the Convergence Station story and the QPASS">
+            </figure>
+            <p class="prose">We found that the mysterious story of Convergence Station is fans' greatest love and also their greatest frustration. Our team directed our focus to the QPASS, a $3 card users can purchase to tap at Memports in the exhibit to collect memories, which help solve the story.</p>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>QPASS confuses users.</li>
+              <li>Users are both enticed and frustrated by the story.</li>
+              <li>Users cannot easily watch all of the memories they collected with QPASS after the experience.</li>
+            </ol>
+
+            <h3>External research</h3>
+            <p class="prose">We researched how museums use technology to create a better experience for their visitors.</p>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/museum-ar.jpg"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62ba6c81e08029ba081a52e4_79dc9208-48d0-41be-9a8f-477c0831241a.jpeg"
+                   alt="Examples of museums using augmented reality in their exhibits">
+            </figure>
+            <p class="prose">Augmented reality is becoming a popular way for museums to bring their exhibits to life. The Smithsonian is taking advantage of social media by making AR experiences through Instagram filters. The French National History Museum launched an AR installation in 2021, where visitors wear AR goggles and see the exhibit come to life.</p>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>AR uniquely enhances an exhibit.</li>
+              <li>AR attracts new visitors and creates a new experience for them.</li>
+              <li>AR adds value for the user and creates an engaging, interactive experience.</li>
+            </ol>
+          </section>
+
+          <!-- Ideate -->
+          <section class="chapter" id="ideate" aria-labelledby="ideate-h">
+            <h2 id="ideate-h">Ideate</h2>
+            <p class="prose">Our team took our research to a concept generation matrix, where we wrote down all of the insights we found. Using those insights, we brainstormed possible products.</p>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/concept-matrix.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62bf696a5adcd1df4b81290c_53e43c18-f697-4017-8a47-20c2fd424cd8_rw_1920.png"
+                   alt="Concept generation matrix of research insights and product ideas">
+            </figure>
+            <h4>Key insights</h4>
+            <ol class="insights">
+              <li>Increase digital interaction during the experience.</li>
+              <li>Make it more accessible from home.</li>
+              <li>Integrate the fans' love for puzzles.</li>
+            </ol>
+
+            <h3>First idea</h3>
+            <p class="prose">A personalized Meow Wolf passport. The passport connects to a phone app where users can watch the memories they collected during the experience.</p>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/passport-sketch.jpg"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62bf6ac70babd51b7ab605d4_99a63b51-2f34-4600-a556-5425d2ea813d_rw_1920.jpg"
+                   alt="Early sketches of the Meow Wolf passport concept">
+            </figure>
+
+            <h3>User journey</h3>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/user-journey.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e971f4b590d182a2d96a04_b55fd884-ce33-4491-8a43-086db8395949_rw_3840.png"
+                   alt="User journey map for a visitor using the passport before, during and after Convergence Station">
+            </figure>
+
+            <h3>Flowchart</h3>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/feature-flow.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63af489d5808d302f82da9b8_feature-flow.png"
+                   alt="Flowchart of the app's features">
+            </figure>
+
+            <h3>Updated sketches</h3>
+            <p class="prose">Our team developed our passport sketches to send to the stakeholders for our initial concept proposal. To involve users' love for puzzles, we created a puzzle box that users must solve to obtain their passport.</p>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/updated-sketches.jpg"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e9ab6dba10f52ebfee0432_11a7b17c-4b29-48d3-a475-6f2009115d5c_rw_3840.jpg"
+                   alt="Refined sketches of the passport and the puzzle box it comes in">
+            </figure>
+
+            <h3>Feedback</h3>
+            <p class="prose">We sent our initial concept to the stakeholders for feedback and learned that our concept was not reusable, and would easily be shoved in a drawer or thrown away. We needed to rethink our idea and make it reusable long term.</p>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/feedback.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e98952eeb86e1d77dbfe64_40466fbb-7cac-4c8f-86bf-6c8e5749199e_rw_1920.png"
+                   alt="Stakeholder feedback on the passport concept">
+            </figure>
+
+            <h3>Pivoting to a travel wallet</h3>
+            <p class="prose">Looking into ways travel companies create reusable products for clients, we came to the idea of a travel wallet, with a notebook inside for users to write down clues during their Convergence Station visit.</p>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/travel-wallet.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e991eba8be3d0cbb54cbd7_15a5364f-b77f-4126-8572-53908d78e794_rw_1920.png"
+                   alt="Travel wallet concept sketches with a notebook inside">
+            </figure>
+            <h4>Why a wallet?</h4>
+            <ol class="insights">
+              <li>Wallets are not only functional, but a personal statement and part of our identity.</li>
+              <li>They are sentimental and emotional, and have memories attached to them.</li>
+              <li>Museum gift shop attendants told us that wallets sell very well in museums.</li>
+            </ol>
+
+            <h3>Connecting physical to digital</h3>
+            <p class="prose">By putting a circuit board inside the wallet, placing magnets on pieces that users can decorate their wallet with, and using a Bluetooth transmitter, the wallet could be easily connected to a phone. This idea led us to explore how moving the pieces around could create an interactive experience in the app. We wanted to re-establish the puzzle aspect we found so important in our research. Users could solve puzzles and unlock features and clues by decoding messages in the app on how to move their wallet pieces correctly.</p>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/physical-digital.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e9a95ef3950364432226f3_2e6e0392-6d52-4262-a101-748638d4f0b1_rw_1920.png"
+                   alt="Diagram of the wallet's circuit board, magnetic pieces and Bluetooth connection to the app">
+            </figure>
+
+            <h3>Wireframes</h3>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/wireframes.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/636c300b15b5225e418a36e6_meowwolffeatures.png"
+                   alt="Wireframes of the app's main features">
+            </figure>
+            <h4>Heuristic evaluation insights</h4>
+            <ol class="insights">
+              <li>Users believed that the forum and photo features were unnecessary.</li>
+              <li>Users needed a tutorial for the AR feature.</li>
+              <li>The buttons weren't intuitive to our users.</li>
+            </ol>
+          </section>
+
+          <!-- Solution -->
+          <section class="chapter" id="solution" aria-labelledby="solution-h">
+            <h2 id="solution-h">Solution</h2>
+
+            <h3>Physical prototype</h3>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/physical-prototype.jpg"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e9a873007d1a514da647e8_prototype-put-together-01.jpg"
+                   alt="The finished wallet prototype shown front, back and open with a Field Notes notebook and card slots">
+            </figure>
+
+            <h3>Exploded view</h3>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/exploded-view.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63af571d2c152d7058f166cb_exploded-view-labeled.png"
+                   alt="Labeled exploded view of the wallet's layers and components">
+              <figcaption>Exploded view by Dave Giammarco</figcaption>
+            </figure>
+
+            <h3>Digital prototype</h3>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/digital-prototype.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62fd2be894bd4efccb46e41a_c8548202-2323-4f59-8ab0-13e39f7ff93f_rw_3840.png"
+                   alt="Six app screens: home, interactive pieces notification, memory vault, a memory, AR controls and explore QDot">
+              <figcaption>Home screen, interactive pieces notification, memory vault, a memory, AR controls and Explore QDot. A team effort.</figcaption>
+            </figure>
+            <div class="actions">
+              <a class="btn" href="https://www.figma.com/proto/UDQEL3C9AxzDQVMUkYYG2L/Meow-Wolf-Prototype?node-id=456%3A1970&amp;starting-point-node-id=456%3A1970" target="_blank" rel="noopener">View prototype<span class="visually-hidden"> (opens Figma)</span></a>
+            </div>
+
+            <h3>3D rendering</h3>
+            <figure class="shot">
+              <img loading="lazy" src="images/sidereal/3d-rendering.png"
+                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62fd2d0c1a4c455f0c2be078_9fe91772-45d8-43b0-bc3d-3244bab0e6d9_rw_3840.png"
+                   alt="3D rendering of the Sidereal Connector wallet">
+            </figure>
+          </section>
+
+          <!-- Outcome -->
+          <section class="chapter" id="outcome" aria-labelledby="outcome-h">
+            <h2 id="outcome-h">Outcome</h2>
+            <div class="outcome prose">
+              <p class="lead">The stakeholders loved the look of the wallet and appreciated its reusability.</p>
+            </div>
+            <div class="prose" style="margin-top: 28px;">
+              <p>Having the wallet be purchased before your visit opens up opportunities for users to learn more about the Meow Wolf background and what to expect during their experience. Luciano brought up a great point: the app needs to be more accessible to everyone, not just those who buy the wallet. Not everyone will want the wallet, and those who don't should still have access to the AR experience and memory vault.</p>
+            </div>
+
+            <h3>What's next</h3>
+            <ol class="insights">
+              <li>Making the app available to all visitors, while users with the wallet get the interactive puzzle-solving feature.</li>
+              <li>Bringing the AR creatures into the world outside of the exhibit, making the Meow Wolf universe more accessible.</li>
+              <li>Powering the interactive pieces on the wallet so they light up, move around and make sounds when you're in the exhibit.</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+
+      <a class="next" href="https://www.audrawalker.com/fun-with-food">
+        <div><span>Next project</span><strong>Fun with Food</strong></div>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact">
+      <div class="container">
+        <h2>Let's Connect</h2>
+        <a href="mailto:audramwalker@gmail.com?subject=Let's%20Connect">Gmail</a>
+        <a href="https://www.linkedin.com/in/audra-walker/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© Audra <span id="year">2026</span></div>
+  </footer>
+
+  <!-- Image viewer -->
+  <dialog class="viewer" aria-label="Enlarged image">
+    <img src="" alt="">
+    <button type="button">Close</button>
+  </dialog>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Compact header on scroll
+    const header = document.querySelector("header.site");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 20);
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Highlight the current section in "On this page"
+    const links = [...document.querySelectorAll(".toc a")];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll(".chapter").forEach(s => spy.observe(s));
+
+    // Click a screenshot to see it bigger
+    const viewer = document.querySelector("dialog.viewer");
+    const big = viewer.querySelector("img");
+    document.querySelectorAll("figure.shot img, .finding > img, .gallery img, .phones img").forEach(img => {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Enlarge image: " + img.alt);
+      const open = () => { big.src = img.currentSrc || img.src; big.alt = img.alt; viewer.showModal(); };
+      img.addEventListener("click", open);
+      img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+    viewer.querySelector("button").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+  </script>
+</body>
+</html>
