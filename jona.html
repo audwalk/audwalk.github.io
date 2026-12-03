@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jona Health | Audra Walker</title>
+  <meta name="description" content="Lead Product Designer at Jona Health: a full web app redesign, consumer and provider portals, a design system, a white-label version for partners, an internal tool, and a Claude skill for the design system.">
+
+  <meta property="og:title" content="Jona Health | Audra Walker">
+  <meta property="og:description" content="2 years, 10 months as Jona Health's Lead Product Designer.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://audwalk.github.io/jona.html">
+  <meta property="og:image" content="https://audwalk.github.io/images/jona/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 96 94H4z' fill='%23E98A67'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    // If an image isn't in your repo's images folder yet, load it from your old site instead
+    addEventListener("error", e => {
+      const img = e.target;
+      if (img.tagName === "IMG" && img.dataset.cdn && img.src !== img.dataset.cdn) img.src = img.dataset.cdn;
+    }, true);
+  </script>
+
+  <style>
+    /* =========================================================
+       Tokens
+       ========================================================= */
+    :root {
+      --text: #333333;
+      --muted: #666666;          /* 5.7:1 on white */
+      --accent: #E68961;         /* logo orange: section titles, list numbers, lines */
+      --blue: #3855DF;           /* Blueprint blue, matches the dots in the images */
+      --accent-text: #B4502A;    /* orange for text: passes contrast (5.1:1) */
+      --tint: #FDF1EB;           /* soft orange background */
+      --line: #EDE6E2;
+      --max: 1180px;
+      --read: 700px;             /* comfortable reading width */
+    }
+
+    /* =========================================================
+       Base
+       ========================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      font-family: "Montserrat", sans-serif;
+      color: var(--text);
+      background: #fff;
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+    :focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      background: var(--text); color: #fff; padding: 10px 16px; text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
+
+    /* =========================================================
+       Header (same as home)
+       ========================================================= */
+    header.site { position: sticky; top: 0; z-index: 20; background: #fff; transition: box-shadow 0.25s; }
+    header.site .container {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 48px; padding-bottom: 20px; transition: padding 0.25s;
+    }
+    .logo img { width: clamp(180px, 30vw, 380px); transition: width 0.25s; }
+    header.site nav { display: flex; gap: 40px; }
+    header.site nav a { font-size: 18px; text-transform: uppercase; color: #222; padding: 10px 0; text-decoration: none; }
+    header.site nav a:hover { opacity: 0.6; }
+    header.site.scrolled { box-shadow: 0 1px 0 var(--line); }
+    header.site.scrolled .container { padding-top: 16px; padding-bottom: 16px; }
+    header.site.scrolled .logo img { width: 150px; }
+
+    /* =========================================================
+       Intro
+       ========================================================= */
+    .back { display: inline-block; margin-top: 56px; font-size: 16px; color: var(--muted); text-decoration: none; padding: 6px 0; }
+    .back:hover { color: var(--text); }
+
+    .intro h1 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-top: 16px;
+    }
+    .intro .question {
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 34em;
+      margin-top: 20px;
+    }
+    .hero-img { margin-top: 48px; border-radius: 6px; }
+
+    /* Hero: app animation beside the wallet */
+    .hero-pair { display: grid; grid-template-columns: 1fr 3fr; gap: 48px; align-items: center; margin-top: 48px; }
+    .hero-pair img { margin: 0 auto; max-height: 520px; width: auto; }
+
+    /* Hero video */
+    .hero-video { margin: 48px 0 0; }
+    .intro > .credit { margin-top: 10px; }
+
+    /* Persona / interviewee names and their quotes */
+    h4.meet { font-size: 20px; margin-top: 8px; }
+    .insights + h4.meet { margin-top: 80px; }   /* space between one person and the next */
+    blockquote.pull {
+      margin: 24px 0 0; padding-left: 20px; border-left: 3px solid var(--accent);
+      font-style: italic; color: var(--muted);
+    }
+
+    /* Testing: tall video beside the findings */
+    .split { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 48px; align-items: start; }
+    .video.tall { aspect-ratio: 9 / 16; margin: 0; }
+    .findings strong { display: block; font-size: 19px; line-height: 1.4; }
+    .findings p { margin-top: 6px; }
+
+    /* ---- Draft helpers: remove once real images and copy are in ---- */
+    .ph {
+      display: grid; place-items: center; text-align: center; gap: 4px;
+      aspect-ratio: 16 / 9; padding: 24px; border-radius: 6px;
+      border: 2px dashed var(--accent); background: var(--tint);
+      font-size: 16px; font-weight: 700; color: var(--accent-text);
+    }
+    .ph small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+    .ph.tall { aspect-ratio: 3 / 4; }
+    .hero-ph { margin-top: 48px; }
+    mark.todo { background: #FFF1B8; color: var(--text); padding: 1px 4px; border-radius: 3px; }
+
+    /* Taller screens shown narrower */
+    figure.shot.narrow-shot img { max-width: 560px; width: 100%; }
+
+    /* Claude skill: a code-editor style window */
+    .skill-window { background: #14161C; border-radius: 10px; overflow: hidden; color: #D6D9E0; font: 13px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .skill-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #1D2029; border-bottom: 1px solid #2A2E39; }
+    .skill-bar span { width: 11px; height: 11px; border-radius: 50%; background: #3A3F4C; }
+    .skill-bar em { margin-left: 10px; font-style: normal; color: #8A90A0; }
+    .skill-body { display: grid; grid-template-columns: 200px 1fr; }
+    .skill-tree { list-style: none; padding: 16px 0; border-right: 1px solid #2A2E39; }
+    .skill-tree li { padding: 1px 16px; white-space: nowrap; }
+    .skill-tree .dir { color: #8FB3FF; }
+    .skill-tree .in { padding-left: 32px; } .skill-tree .in2 { padding-left: 48px; }
+    .skill-tree .more { color: #6B7180; }
+    .skill-tree .file:first-child { color: #fff; }
+    .skill-doc { padding: 16px 20px; }
+    .skill-doc p { margin: 0 0 10px; }
+    .skill-doc .h { color: #E68961; font-weight: 700; }
+    .skill-doc .h3 { color: #8FB3FF; font-weight: 700; margin-top: 14px; }
+    .skill-doc b { color: #fff; }
+    .skill-doc code { color: #9FE3C4; font: inherit; }
+
+    /* Two images side by side */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .pair figure.shot { margin: 32px 0; }
+
+    /* Facts */
+    .facts {
+      display: flex; justify-content: space-between; gap: 24px 32px;
+      padding: 32px 0; margin-top: 40px;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .facts dt { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .facts dd { font-size: 17px; margin-top: 4px; }
+
+    /* At a glance: the whole story in 30 seconds */
+    .glance {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+      margin-top: 56px; padding: 40px; border-radius: 6px;
+      background: var(--tint);
+    }
+    .glance h2 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-text); margin-bottom: 10px; }
+    .glance p { font-size: 17px; line-height: 1.6; }
+
+    /* =========================================================
+       Body layout: sticky contents on the left, story on the right
+       ========================================================= */
+    .layout {
+      display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 64px;
+      margin-top: 96px;
+    }
+    .toc { position: sticky; top: 120px; align-self: start; }
+    .toc p { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 12px; }
+    .toc ol { list-style: none; border-left: 2px solid var(--line); }
+    .toc a {
+      display: block; padding: 7px 0 7px 16px; margin-left: -2px;
+      font-size: 16px; text-decoration: none; color: var(--muted);
+      border-left: 2px solid transparent;
+    }
+    .toc a:hover { color: var(--text); }
+    .toc a.active { color: var(--text); font-weight: 700; border-left-color: var(--accent); }
+
+    /* Sections */
+    .chapter { padding-bottom: 88px; }
+    .chapter + .chapter { padding-top: 88px; border-top: 1px solid var(--line); }
+    .chapter > h2 {
+      font-size: clamp(30px, 3.4vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    h3 { font-size: 24px; font-weight: 700; line-height: 1.3; margin: 64px 0 14px; }
+    .chapter > h2 + h3 { margin-top: 0; }
+    h4 { font-size: 18px; font-weight: 700; margin: 36px 0 12px; }
+    .prose { max-width: var(--read); }
+    .prose p + p { margin-top: 1.1em; }
+
+    /* Figures with captions */
+    figure.shot { margin: 40px 0; }
+    figure.shot img { margin: 0 auto; border-radius: 6px; cursor: zoom-in; }
+    figure.shot figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); max-width: var(--read); }
+    figure.shot.narrow img { max-width: 420px; width: 100%; }
+
+    /* Legend for the blue dot in the participants image */
+    .legend { display: flex; align-items: center; gap: 12px; margin: 24px 0 -16px; font-size: 16px; font-weight: 700; }
+    .legend .dot { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); }
+
+
+    /* Three people in a row */
+    .people .person { width: 200px; }
+
+    /* Interview: person on the left, notes on the right */
+    .interview { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 36px 0; align-items: start; }
+    .interview + .interview { border-top: 1px solid var(--line); }
+    .interview .person { width: auto; }
+    .interview h4 { margin-top: 24px; }
+
+    /* Heuristic evaluation pages */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 32px 0; }
+    .gallery img { border-radius: 6px; border: 1px solid var(--line); cursor: zoom-in; }
+
+    /* Itinerary: booth photo + front and back */
+    .itinerary { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; margin: 32px 0; }
+    .itinerary figure.shot { margin: 0; }
+    .itinerary > div { display: grid; gap: 20px; }
+    .itinerary figcaption { margin-top: 6px; }
+
+    /* Survey results: one dot per participant, filled = said yes */
+    .survey { display: grid; gap: 40px; max-width: var(--read); margin: 32px 0 8px; }
+    .stat { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+    .dots { display: grid; grid-template-columns: repeat(9, 14px); gap: 6px; }
+    .dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--accent); }
+    .dots i.on { background: var(--accent); }
+    .stat p { font-size: 16px; line-height: 1.5; }
+    .stat strong { display: block; font-size: 36px; line-height: 1.1; margin-bottom: 6px; }
+    .stat strong span { font-size: 20px; font-weight: 500; color: var(--muted); }
+
+    /* Final phone screens */
+    .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 8px 0 40px; }
+    .phones img { cursor: zoom-in; }
+
+
+    /* Image credits: "Title | Name", right-aligned */
+    .credit { display: block; text-align: right; font-size: 15px; color: var(--text); margin-top: 10px; }
+    .credit strong { font-weight: 700; }
+    figure.shot figcaption.credit { max-width: none; color: var(--text); }
+
+    /* Numbered lists */
+    .insights { list-style: none; counter-reset: n; max-width: var(--read); }
+    .insights li {
+      counter-increment: n;
+      display: grid; grid-template-columns: 36px 1fr;
+      padding: 12px 0;
+    }
+    .insights li + li { border-top: 1px solid var(--line); }
+    .insights li::before { content: counter(n, decimal-leading-zero); font-weight: 700; color: var(--accent); }
+
+    /* People */
+    .people { display: flex; flex-wrap: wrap; gap: 32px; margin: 28px 0 8px; }
+    .person { width: 200px; }
+    .person img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+    .person strong { display: block; margin-top: 12px; font-size: 16px; line-height: 1.4; }
+    .person span { font-size: 15px; color: var(--muted); }
+
+    /* Links and buttons */
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 36px; }
+    .btn {
+      display: inline-block; border: 1px solid var(--text);
+      padding: 12px 32px; font-size: 16px; font-weight: 500; text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--text); color: #fff; }
+    .text-link { font-size: 16px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+    .text-link:hover { text-decoration-thickness: 2px; }
+
+    /* Video */
+    .video { position: relative; aspect-ratio: 16 / 9; margin: 36px 0; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 6px; }
+
+    /* Testing findings: image + quote */
+    .finding {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+      padding: 40px 0;
+    }
+    .finding + .finding { border-top: 1px solid var(--line); }
+    .finding > img { border-radius: 6px; cursor: zoom-in; }
+    .finding .point { font-size: 21px; font-weight: 700; line-height: 1.45; }
+    .finding blockquote {
+      margin-top: 20px; padding-left: 20px;
+      border-left: 3px solid var(--accent);
+      font-size: 16px; font-style: italic; line-height: 1.65; color: var(--muted);
+    }
+    .finding .who { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-left: 23px; font-size: 15px; color: var(--muted); }
+    .finding .who img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+
+    /* Scoped solutions */
+    .solutions { display: grid; gap: 8px; }
+
+    /* Outcome callout */
+    .outcome { background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 28px 32px; margin-top: 8px; }
+    .outcome .lead { font-size: 18px; font-weight: 400; line-height: 1.7; }
+
+    /* Next project */
+    .next {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding: 40px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .next span { font-size: 15px; color: var(--muted); }
+    .next strong { display: block; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; }
+    .next:hover strong { color: var(--accent-text); }
+
+    /* =========================================================
+       Contact (same as home)
+       ========================================================= */
+    .contact { padding: 140px 0 60px; }
+    .contact h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+    .contact a { display: block; width: fit-content; font-size: clamp(20px, 2vw, 24px); font-weight: 300; line-height: 2; text-decoration: none; }
+    .contact a:hover { opacity: 0.6; }
+    footer .container { text-align: right; padding-top: 60px; padding-bottom: 40px; font-size: 20px; }
+
+    /* =========================================================
+       Image viewer (click any screenshot to enlarge)
+       ========================================================= */
+    dialog.viewer { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; margin: auto; }
+    dialog.viewer::backdrop { background: rgba(20, 20, 20, 0.88); }
+    dialog.viewer img { max-width: 96vw; max-height: 88vh; width: auto; border-radius: 4px; }
+    dialog.viewer button {
+      display: block; margin: 12px auto 0; padding: 10px 24px;
+      font: 500 15px "Montserrat", sans-serif; color: #fff; background: transparent;
+      border: 1px solid #fff; cursor: pointer;
+    }
+
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+    /* =========================================================
+       Tablet and mobile
+       ========================================================= */
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: 1fr; margin-top: 64px; }
+      .toc { display: none; }
+    }
+    @media (max-width: 768px) {
+      body { font-size: 17px; }
+      .container { padding: 0 24px; }
+      header.site .container { padding-top: 32px; }
+      header.site nav { gap: 24px; }
+      header.site nav a { font-size: 15px; }
+      .logo img { width: 130px; }
+      header.site.scrolled .logo img { width: 110px; }
+      .back { margin-top: 32px; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; }
+      .glance { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+      .chapter { padding-bottom: 56px; }
+      .chapter + .chapter { padding-top: 56px; }
+      .finding { grid-template-columns: 1fr; gap: 24px; }
+      .interview { grid-template-columns: 1fr; gap: 16px; }
+      .interview .person { width: 160px; }
+      .gallery, .itinerary { grid-template-columns: 1fr; }
+      .hero-pair { grid-template-columns: 1fr 2fr; gap: 20px; }
+      .stat { grid-template-columns: 1fr; gap: 14px; }
+      .phones { grid-template-columns: 1fr 1fr; }
+      .people .person { width: calc(50% - 16px); }
+      .person { width: calc(50% - 16px); }
+      .outcome { padding: 28px; }
+      .contact { padding-top: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Audra Walker, home">
+        <img src="images/logo.png" alt="" width="500" height="135"
+             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png">
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="https://www.audrawalker.com/me">About Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <!-- ===== INTRO ===== -->
+      <section class="intro">
+        <a class="back" href="index.html#work">← All work</a>
+        <h1>Jona Health</h1>
+        <p class="question">How might one designer rebuild a health platform for consumers, providers and partners, and keep it consistent as it grows?</p>
+
+        <img class="hero-img" width="1480" height="1145" src="images/jona/hero.png"
+             alt="Jona web app on a tablet: the Your Overview screen with microbiome diversity, pathogens and populations, and health category associations beside a body illustration">
+
+        <dl class="facts">
+          <div><dt>Years</dt><dd>2024–present</dd></div>
+          <div><dt>Length</dt><dd>2 years, 10 months</dd></div>
+          <div><dt>Role</dt><dd>Lead Product Designer</dd></div>
+          <div><dt>Team</dt><dd>A second designer (first year),<br>a product manager and engineering</dd></div>
+        </dl>
+
+        <div class="glance">
+          <div>
+            <h2>The work</h2>
+            <p>A full redesign and new architecture of Jona's web app, split into consumer and provider portals, plus a white-label version for partners and an internal tool for the team.</p>
+          </div>
+          <div>
+            <h2>The system</h2>
+            <p>A design system built for the rehaul and maintained since, a separate system for the internal tool, and a Claude skill that applies its rules.</p>
+          </div>
+          <div>
+            <h2>Impact</h2>
+            <p>A rebuilt, consistent product used by consumers, providers and partners, all running on one design system I can maintain alone.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BODY ===== -->
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#redesign">Web app redesign</a></li>
+            <li><a href="#portals">Consumer &amp; provider</a></li>
+            <li><a href="#design-system">Design system</a></li>
+            <li><a href="#education">Education Center</a></li>
+            <li><a href="#internal-tool">Internal tool</a></li>
+            <li><a href="#claude">Teaching Claude</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+
+        <div>
+          <!-- Overview -->
+          <section class="chapter" id="overview" aria-labelledby="overview-h">
+            <h2 id="overview-h">Overview</h2>
+            <div class="prose">
+              <p>Jona offers AI-powered microbiome analysis. People take a test kit, and Jona turns their results into health insights and a personalized action plan. Practitioners use Jona to order kits for their clients and follow their results.</p>
+              <p>I've been Jona's Lead Product Designer for 2 years and 10 months. For my first year I worked alongside another designer; since then I've been the only designer on the team, working closely with a hands-on product manager and our engineers.</p>
+              <p>In that time I've redesigned and re-architected the web app, built the design system behind it, and extended it into consumer and provider portals, a white-labeled version for partners, an Education Center and an internal tool.</p>
+
+              <h3>Where it started</h3>
+              <p>When I joined, the web app had grown screen by screen without a shared system. Patterns were inconsistent, the navigation didn't reflect how people actually used the product, and consumers and providers were squeezed into the same experience even though they came to Jona for very different reasons.</p>
+            </div>
+          </section>
+
+          <!-- Redesign -->
+          <section class="chapter" id="redesign" aria-labelledby="redesign-h">
+            <h2 id="redesign-h">Web app redesign</h2>
+            <div class="prose">
+              <p>I led a complete redesign of the web app, starting with its architecture: how the product is organized, how people move through it, and what each type of user needs to see.</p>
+              <p>Before redesigning anything, I ran a heuristic evaluation of the original web app to find where it was failing people.</p>
+              <p>The evaluation showed unclear navigation, inconsistent components and labels from screen to screen, and results that were hard to interpret without help. Those findings set the priorities for the redesign: a clearer structure, one consistent set of components, and results that explain themselves.</p>
+            </div>
+            <figure class="shot"><div class="ph" data-figma="heuristic">Heuristic evaluation of the original web app<br><small>Image coming soon</small></div></figure>
+          </section>
+
+          <!-- Portals -->
+          <section class="chapter" id="portals" aria-labelledby="portals-h">
+            <h2 id="portals-h">Consumer &amp; provider portals</h2>
+            <div class="prose">
+              <p>Consumers and providers use Jona for very different reasons, so I redesigned the web app into two portals. Each has its own navigation and its own color, so people always know which side they're in, while both are built from the same design system.</p>
+              <p>Providers work across many people at once: their home is a client table where they can search clients and kits, see each kit's status at a glance, and jump to intake or results. Consumers focus on themselves: their results walk them through their analysis and an action plan built around their own goals.</p>
+            </div>
+            <figure class="shot">
+              <img loading="lazy" width="1320" height="960" src="images/jona/provider-clients.png"
+                   alt="Provider portal: a Clients table with kit IDs, sample dates, kit statuses like Report Ready and Awaiting Sample, and actions for results and intake">
+              <figcaption>Provider portal: the client table, with kit status filters and quick actions for each client.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img loading="lazy" width="1480" height="1145" src="images/jona/consumer-action-plan.png"
+                   alt="Consumer portal: the Action Plan tab of Your Results, with goals, a current and future digital twin, and recommended actions like soluble fiber and inulin">
+              <figcaption>Consumer portal: the action plan, with the person's goals, their digital twin and recommended actions.</figcaption>
+            </figure>
+          </section>
+
+          <!-- Design system -->
+          <section class="chapter" id="design-system" aria-labelledby="ds-h">
+            <h2 id="ds-h">Design system</h2>
+            <div class="prose">
+              <p>I built a design system for the complete rehaul and have maintained and updated it ever since. It's a dark-mode system with its own tokens for color, type, spacing and icons, and a component library built on shadcn/ui that maps directly to what our engineers build.</p>
+              <p>Keeping it healthy is ongoing work: adding components as the product grows, updating tokens, and documenting where shipped screens differ from the rules, so those differences are tracked on purpose instead of copied by accident.</p>
+            </div>
+            <figure class="shot">
+              <img loading="lazy" width="1386" height="1017" src="images/jona/ds-buttons.png"
+                   alt="The Button component in the design system: primary and soft variants in accent, neutral and error colors, in three sizes, with loading and disabled states">
+              <figcaption>The Button component: primary and soft variants across accent, neutral and error, in every size, with loading and disabled states.</figcaption>
+            </figure>
+          </section>
+
+          <!-- Education -->
+          <section class="chapter" id="education" aria-labelledby="edu-h">
+            <h2 id="edu-h">Education Center</h2>
+            <div class="prose">
+              <p>I built out the Education Center: concise, expert-led microbiome education for clinicians.</p>
+              <p>New users get a short "start here" path covering how to order and activate kits and how to review a report. Everything else is organized by topic (clinical support, marketing and patient-facing materials, and training courses) and is searchable, with filters for videos, report walkthroughs, PDFs and webinars.</p>
+            </div>
+            <figure class="shot">
+              <img loading="lazy" width="1480" height="1145" src="images/jona/education-center.png"
+                   alt="Education Center: a Start here panel with three steps, topic cards for clinical support, marketing and training courses, and searchable content filtered by type">
+            </figure>
+          </section>
+
+          <!-- Internal tool -->
+          <section class="chapter" id="internal-tool" aria-labelledby="it-h">
+            <h2 id="it-h">Internal tool</h2>
+            <div class="prose">
+              <p>I designed an internal tool for the Jona team. It shows the details of every Jona kit (where it is in the process, who owns it, and which practitioners it's connected to) and lets the team control things on the backend. Team members can even link Linear tickets to a kit, so developers can work on the issues tied to it.</p>
+              <p>It has its own design system: a duplicate of the web app system, so it shares the same foundations, but with its own additions, like the badges the team needs to see account and kit status. Keeping them separate means internal needs never leak into the customer-facing product. It also has its own specs file for handoff.</p>
+            </div>
+            <figure class="shot narrow-shot">
+              <img loading="lazy" width="945" height="1325" src="images/jona/internal-tool-kit.png"
+                   alt="Internal tool: Master Kit ID details with a kit and report timeline, owner details, an activity center and linked Linear issues">
+              <figcaption>Kit details: the kit's timeline, its owner and practitioners, team activity, and linked Linear issues.</figcaption>
+            </figure>
+          </section>
+
+          <!-- Claude -->
+          <section class="chapter" id="claude" aria-labelledby="claude-h">
+            <h2 id="claude-h">Teaching Claude the design system</h2>
+            <div class="prose">
+              <p>As the only designer, I needed a way to move faster without losing consistency, so I trained Claude on the design system as a skill.</p>
+              <p>The skill documents the rules for color, typography, spacing, icons and each component, written so Claude cites tokens by name the way our engineers expect. It also keeps a register of known technical debt: places where shipped screens don't follow the rules but shouldn't be "fixed". That way Claude follows the rules in new work and leaves existing screens alone.</p>
+              <p>Day to day, I use it to draft specs and handoffs, review screens against the system, and explore new layouts that already follow our rules. It lets me move at the speed of a bigger team while keeping the product consistent.</p>
+            </div>
+            <figure class="shot">
+              <div class="skill-window" role="img" aria-label="The Jona design system skill: a list of its reference files for color, typography, spacing, icons and 12 components, next to an excerpt from the color debt register">
+                <div class="skill-bar"><span></span><span></span><span></span><em>jona-design-system</em></div>
+                <div class="skill-body">
+                  <ul class="skill-tree" aria-hidden="true">
+                    <li class="file">SKILL.md</li>
+                    <li class="dir">references/</li>
+                    <li class="file in">color.md</li>
+                    <li class="file in">typography.md</li>
+                    <li class="file in">spacing.md</li>
+                    <li class="file in">icons.md</li>
+                    <li class="dir in">components/</li>
+                    <li class="file in2">badges.md</li>
+                    <li class="file in2">buttons.md</li>
+                    <li class="file in2">cards.md</li>
+                    <li class="file in2">filters.md</li>
+                    <li class="file in2">inputs.md</li>
+                    <li class="file in2">menus.md</li>
+                    <li class="more in2">+ 6 more</li>
+                  </ul>
+                  <div class="skill-doc" aria-hidden="true">
+                    <p class="h">## 8. Debt register (keep as-is, never "fix")</p>
+                    <p>These are known to be wrong but must stay. Reproduce them when touching the affected component or screen, and don't correct them in reviews or code. Don't copy them into new work.</p>
+                    <p class="h3">### Naming</p>
+                    <p>- <b>"Accent" means two things.</b> Legacy <code>accent</code> is #0F3D7F; NEW "Accent" is the primary blue scale.</p>
+                    <p>- <b>Labels differ from code names:</b> <code>ring</code> → <code>--focus</code>; <code>error</code> → <code>--destructive</code>.</p>
+                  </div>
+                </div>
+              </div>
+              <figcaption>The skill: one reference file per foundation and component, each ending with a debt register.</figcaption>
+            </figure>
+          </section>
+
+          <!-- Reflection -->
+          <section class="chapter" id="reflection" aria-labelledby="reflection-h">
+            <h2 id="reflection-h">Reflection</h2>
+            <div class="outcome prose">
+              <p class="lead">Being the only designer taught me that a design system isn't a side project. It's what makes it possible for one person to keep a growing product consistent.</p>
+            </div>
+            <div class="prose" style="margin-top: 28px;">
+              <p>Working closely with a hands-on product manager and our engineers showed me how much a shared language matters: when tokens and components have names everyone uses, handoffs get faster and decisions stick. Next, I want to keep growing the system alongside the product, and keep finding ways for tools like Claude to take on the repetitive work so I can focus on the people we design for.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <a class="next" href="sharing-is-caring.html">
+        <div><span>Next project</span><strong>Sharing is Caring</strong></div>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact">
+      <div class="container">
+        <h2>Let's Connect</h2>
+        <a href="mailto:audramwalker@gmail.com?subject=Let's%20Connect">Gmail</a>
+        <a href="https://www.linkedin.com/in/audra-walker/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© Audra <span id="year">2026</span></div>
+  </footer>
+
+  <!-- Image viewer -->
+  <dialog class="viewer" aria-label="Enlarged image">
+    <img src="" alt="">
+    <button type="button">Close</button>
+  </dialog>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Compact header on scroll
+    const header = document.querySelector("header.site");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 20);
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Highlight the current section in "On this page"
+    const links = [...document.querySelectorAll(".toc a")];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll(".chapter").forEach(s => spy.observe(s));
+
+    // Click a screenshot to see it bigger
+    const viewer = document.querySelector("dialog.viewer");
+    const big = viewer.querySelector("img");
+    document.querySelectorAll("figure.shot img, .finding > img, .gallery img, .phones img").forEach(img => {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Enlarge image: " + img.alt);
+      const open = () => { big.src = img.currentSrc || img.src; big.alt = img.alt; viewer.showModal(); };
+      img.addEventListener("click", open);
+      img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+    viewer.querySelector("button").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+  </script>
+</body>
+</html>
