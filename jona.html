@@ -188,17 +188,20 @@
     .carousel-dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #F3D3C4; }
     .carousel-dots button[aria-current="true"]::before { background: var(--accent); }
 
-    /* Hero: the web app screens cross-fading */
-    .hero-reel { position: relative; aspect-ratio: 2000 / 1565; margin-top: 48px; }
-    .hero-reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.9s ease; }
-    .hero-reel img.on { opacity: 1; }
+    /* Hero: screen recording playing inside an iPad frame (transparent PNG on top) */
+    .hero-device { position: relative; aspect-ratio: 1700 / 1180; margin-top: 32px; }
+    .hero-screen {
+      position: absolute; left: 9.35%; top: 11.27%; width: 81.3%; height: 77.46%;
+      object-fit: cover; background: #0e0e10; border-radius: 1.4%;
+    }
+    .hero-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .reel-toggle {
-      position: absolute; right: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: 50%;
+      position: absolute; right: 7%; bottom: 7%; width: 40px; height: 40px; border-radius: 50%;
       border: 0; background: rgba(51, 51, 51, 0.75); cursor: pointer; display: grid; place-items: center;
     }
     .reel-toggle svg { width: 16px; height: 16px; fill: #fff; }
-    .reel-toggle .i-play, .hero-reel.paused .reel-toggle .i-pause { display: none; }
-    .hero-reel.paused .reel-toggle .i-play { display: block; }
+    .reel-toggle .i-play, .hero-device.paused .reel-toggle .i-pause { display: none; }
+    .hero-device.paused .reel-toggle .i-play { display: block; }
 
     /* Two images side by side */
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -455,12 +458,14 @@
         <h1>Jona Health</h1>
         <p class="question">How might a small team build and maintain one design system that keeps a health platform consistent, while moving at startup speed?</p>
 
-        <div class="hero-reel" aria-roledescription="slideshow" aria-label="Jona web app screens">
-          <img src="images/jona/hero.png" width="2000" height="1565" alt="Consumer overview: microbiome diversity, pathogens and populations, and health category associations beside a body illustration">
-          <img src="images/jona/consumer-action-plan.png" width="1800" height="1408" alt="" aria-hidden="true">
-          <img src="images/jona/provider-clients.png" width="1800" height="1330" alt="" aria-hidden="true">
-          <img src="images/jona/education-center.png" width="1800" height="1408" alt="" aria-hidden="true">
-          <button type="button" class="reel-toggle" aria-label="Pause slideshow">
+        <div class="hero-device">
+          <video class="hero-screen" autoplay muted loop playsinline preload="metadata"
+                 poster="images/jona/walkthrough-poster.jpg"
+                 aria-label="Walkthrough of the Jona web app: microbiome results, health categories, association details and the action plan">
+            <source src="images/jona/jona-walkthrough.mp4" type="video/mp4">
+          </video>
+          <img class="hero-frame" src="images/jona/ipad-frame.png" width="1700" height="1180" alt="">
+          <button type="button" class="reel-toggle" aria-label="Pause video">
             <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </button>
@@ -732,19 +737,18 @@
     document.querySelectorAll(".chapter").forEach(s => spy.observe(s));
 
 
-    // Hero slideshow: cross-fades the app screens; pausable, and still for reduced motion
+    // Hero video: pausable, and paused for people who prefer reduced motion
     (() => {
-      const reel = document.querySelector(".hero-reel");
-      if (!reel) return;
-      const shots = [...reel.querySelectorAll("img")];
-      const btn = reel.querySelector(".reel-toggle");
-      let i = 0, timer = null;
-      shots[0].classList.add("on");
-      const next = () => { shots[i].classList.remove("on"); i = (i + 1) % shots.length; shots[i].classList.add("on"); };
-      const play = () => { timer = setInterval(next, 3500); reel.classList.remove("paused"); btn.setAttribute("aria-label", "Pause slideshow"); };
-      const pause = () => { clearInterval(timer); timer = null; reel.classList.add("paused"); btn.setAttribute("aria-label", "Play slideshow"); };
-      btn.addEventListener("click", () => timer ? pause() : play());
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) pause(); else play();
+      const box = document.querySelector(".hero-device");
+      if (!box) return;
+      const vid = box.querySelector("video");
+      const btn = box.querySelector(".reel-toggle");
+      const set = playing => {
+        box.classList.toggle("paused", !playing);
+        btn.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+      };
+      btn.addEventListener("click", () => { if (vid.paused) { vid.play(); set(true); } else { vid.pause(); set(false); } });
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { vid.removeAttribute("autoplay"); vid.pause(); set(false); }
     })();
 
     // Heuristic evaluation carousel
