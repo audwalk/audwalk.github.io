@@ -104,7 +104,7 @@
       max-width: 34em;
       margin-top: 20px;
     }
-    .hero-img { margin-top: 48px; border-radius: 6px; }
+    .hero-img { margin-top: 48px; }
 
     /* Hero: app animation beside the wallet */
     .hero-pair { display: grid; grid-template-columns: 1fr 3fr; gap: 48px; align-items: center; margin-top: 48px; }
@@ -161,6 +161,32 @@
     .skill-doc .h3 { color: #8FB3FF; font-weight: 700; margin-top: 14px; }
     .skill-doc b { color: #fff; }
     .skill-doc code { color: #9FE3C4; font: inherit; }
+
+    /* Heuristic evaluation carousel */
+    .carousel { position: relative; margin: 32px 0 0; padding: 0 56px; }
+    .track {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; scrollbar-width: none; border-radius: 6px;
+    }
+    .track::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 100%; scroll-snap-align: center; display: grid; place-items: center; }
+    .slide img { max-height: 520px; width: auto; margin: 0 auto; cursor: zoom-in; }
+    .arrow {
+      position: absolute; top: calc(50% - 22px); transform: translateY(-50%);
+      width: 44px; height: 44px; display: grid; place-items: center;
+      background: none; border: 0; cursor: pointer; border-radius: 50%;
+    }
+    .arrow svg { width: 30px; height: 30px; fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow:hover { background: var(--tint); }
+    .arrow[disabled] { opacity: 0.3; cursor: default; background: none; }
+    .arrow-prev { left: 0; } .arrow-next { right: 0; }
+    .carousel-dots { display: flex; justify-content: center; gap: 4px; margin-top: 16px; }
+    .carousel-dots button {
+      width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .carousel-dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #F3D3C4; }
+    .carousel-dots button[aria-current="true"]::before { background: var(--accent); }
 
     /* Two images side by side */
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -417,7 +443,7 @@
         <h1>Jona Health</h1>
         <p class="question">How might one designer rebuild a health platform for consumers, providers and partners, and keep it consistent as it grows?</p>
 
-        <img class="hero-img" width="1480" height="1145" src="images/jona/hero.png"
+        <img class="hero-img" width="2000" height="1550" src="images/jona/hero.png"
              alt="Jona web app on a tablet: the Your Overview screen with microbiome diversity, pathogens and populations, and health category associations beside a body illustration">
 
         <dl class="facts">
@@ -481,7 +507,51 @@
               <p>Before redesigning anything, I ran a heuristic evaluation of the original web app to find where it was failing people.</p>
               <p>The evaluation showed unclear navigation, inconsistent components and labels from screen to screen, and results that were hard to interpret without help. Those findings set the priorities for the redesign: a clearer structure, one consistent set of components, and results that explain themselves.</p>
             </div>
-            <figure class="shot"><div class="ph" data-figma="heuristic">Heuristic evaluation of the original web app<br><small>Image coming soon</small></div></figure>
+            <div class="carousel" aria-roledescription="carousel" aria-label="Heuristic evaluation of the original web app">
+              <div class="track" tabindex="0">
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 16"><img width="1760" height="990" src="images/jona/heuristic/page-01.jpg" alt="Heuristic evaluation of the original web app, page 1: Cover"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-02.jpg" alt="Heuristic evaluation of the original web app, page 2: First touchpoints"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-03.jpg" alt="Heuristic evaluation of the original web app, page 3: Kit activation"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-04.jpg" alt="Heuristic evaluation of the original web app, page 4: Intake form"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-05.jpg" alt="Heuristic evaluation of the original web app, page 5: Intake questions"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-06.jpg" alt="Heuristic evaluation of the original web app, page 6: Health goals"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="7 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-07.jpg" alt="Heuristic evaluation of the original web app, page 7: Action plan"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="8 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-08.jpg" alt="Heuristic evaluation of the original web app, page 8: Action plan: adopt copper"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="9 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-09.jpg" alt="Heuristic evaluation of the original web app, page 9: Action plan: adopt copper (continued)"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="10 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-10.jpg" alt="Heuristic evaluation of the original web app, page 10: Symptoms"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="11 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-11.jpg" alt="Heuristic evaluation of the original web app, page 11: Symptoms: weight gain"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="12 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-12.jpg" alt="Heuristic evaluation of the original web app, page 12: Conditions"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="13 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-13.jpg" alt="Heuristic evaluation of the original web app, page 13: Food digestion"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="14 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-14.jpg" alt="Heuristic evaluation of the original web app, page 14: Pathogens"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="15 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-15.jpg" alt="Heuristic evaluation of the original web app, page 15: Organisms"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="16 of 16"><img loading="lazy" width="1760" height="990" src="images/jona/heuristic/page-16.jpg" alt="Heuristic evaluation of the original web app, page 16: Reports"></div>
+              </div>
+              <button type="button" class="arrow arrow-prev" aria-label="Previous page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+              </button>
+              <button type="button" class="arrow arrow-next" aria-label="Next page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+              </button>
+              <div class="carousel-dots">
+                <button type="button" aria-label="Show page 1" aria-current="true"></button>
+                <button type="button" aria-label="Show page 2"></button>
+                <button type="button" aria-label="Show page 3"></button>
+                <button type="button" aria-label="Show page 4"></button>
+                <button type="button" aria-label="Show page 5"></button>
+                <button type="button" aria-label="Show page 6"></button>
+                <button type="button" aria-label="Show page 7"></button>
+                <button type="button" aria-label="Show page 8"></button>
+                <button type="button" aria-label="Show page 9"></button>
+                <button type="button" aria-label="Show page 10"></button>
+                <button type="button" aria-label="Show page 11"></button>
+                <button type="button" aria-label="Show page 12"></button>
+                <button type="button" aria-label="Show page 13"></button>
+                <button type="button" aria-label="Show page 14"></button>
+                <button type="button" aria-label="Show page 15"></button>
+                <button type="button" aria-label="Show page 16"></button>
+              </div>
+              <p class="visually-hidden" aria-live="polite">Page 1 of 16</p>
+            </div>
           </section>
 
           <!-- Portals -->
@@ -492,12 +562,12 @@
               <p>Providers work across many people at once: their home is a client table where they can search clients and kits, see each kit's status at a glance, and jump to intake or results. Consumers focus on themselves: their results walk them through their analysis and an action plan built around their own goals.</p>
             </div>
             <figure class="shot">
-              <img loading="lazy" width="1320" height="960" src="images/jona/provider-clients.png"
+              <img loading="lazy" width="1800" height="1312" src="images/jona/provider-clients.png"
                    alt="Provider portal: a Clients table with kit IDs, sample dates, kit statuses like Report Ready and Awaiting Sample, and actions for results and intake">
               <figcaption>Provider portal: the client table, with kit status filters and quick actions for each client.</figcaption>
             </figure>
             <figure class="shot">
-              <img loading="lazy" width="1480" height="1145" src="images/jona/consumer-action-plan.png"
+              <img loading="lazy" width="1800" height="1395" src="images/jona/consumer-action-plan.png"
                    alt="Consumer portal: the Action Plan tab of Your Results, with goals, a current and future digital twin, and recommended actions like soluble fiber and inulin">
               <figcaption>Consumer portal: the action plan, with the person's goals, their digital twin and recommended actions.</figcaption>
             </figure>
@@ -511,9 +581,9 @@
               <p>Keeping it healthy is ongoing work: adding components as the product grows, updating tokens, and documenting where shipped screens differ from the rules, so those differences are tracked on purpose instead of copied by accident.</p>
             </div>
             <figure class="shot">
-              <img loading="lazy" width="1386" height="1017" src="images/jona/ds-buttons.png"
-                   alt="The Button component in the design system: primary and soft variants in accent, neutral and error colors, in three sizes, with loading and disabled states">
-              <figcaption>The Button component: primary and soft variants across accent, neutral and error, in every size, with loading and disabled states.</figcaption>
+              <img loading="lazy" width="2880" height="2484" src="images/jona/design-system.png"
+                   alt="Jona design system overview: Sora typography, accent, neutral and error color scales, legacy hues, buttons in every size and style, kit status and education type badges, association and heatmap scales, and input states">
+              <figcaption>An overview of the system: type, color, buttons, badges, scales and inputs, built from the real tokens.</figcaption>
             </figure>
           </section>
 
@@ -525,7 +595,7 @@
               <p>New users get a short "start here" path covering how to order and activate kits and how to review a report. Everything else is organized by topic (clinical support, marketing and patient-facing materials, and training courses) and is searchable, with filters for videos, report walkthroughs, PDFs and webinars.</p>
             </div>
             <figure class="shot">
-              <img loading="lazy" width="1480" height="1145" src="images/jona/education-center.png"
+              <img loading="lazy" width="1800" height="1395" src="images/jona/education-center.png"
                    alt="Education Center: a Start here panel with three steps, topic cards for clinical support, marketing and training courses, and searchable content filtered by type">
             </figure>
           </section>
@@ -538,7 +608,7 @@
               <p>It has its own design system: a duplicate of the web app system, so it shares the same foundations, but with its own additions, like the badges the team needs to see account and kit status. Keeping them separate means internal needs never leak into the customer-facing product. It also has its own specs file for handoff.</p>
             </div>
             <figure class="shot narrow-shot">
-              <img loading="lazy" width="945" height="1325" src="images/jona/internal-tool-kit.png"
+              <img loading="lazy" width="1200" height="1678" src="images/jona/internal-tool-kit.png"
                    alt="Internal tool: Master Kit ID details with a kit and report timeline, owner details, an activity center and linked Linear issues">
               <figcaption>Kit details: the kit's timeline, its owner and practitioners, team activity, and linked Linear issues.</figcaption>
             </figure>
@@ -642,10 +712,38 @@
     }, { rootMargin: "-40% 0px -55% 0px" });
     document.querySelectorAll(".chapter").forEach(s => spy.observe(s));
 
+    // Heuristic evaluation carousel
+    document.querySelectorAll(".carousel").forEach(c => {
+      const track = c.querySelector(".track");
+      const slides = [...track.children];
+      const dots = [...c.querySelectorAll(".carousel-dots button")];
+      const prev = c.querySelector(".arrow-prev"), next = c.querySelector(".arrow-next");
+      const status = c.querySelector("[aria-live]");
+      let current = 0;
+      const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: "smooth" }); };
+      const update = () => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i === current && dots[i].hasAttribute("aria-current")) return;
+        current = i;
+        dots.forEach((d, k) => k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"));
+        prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+        status.textContent = `Page ${i + 1} of ${slides.length}`;
+      };
+      prev.addEventListener("click", () => go(current - 1));
+      next.addEventListener("click", () => go(current + 1));
+      dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+      track.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
+      });
+      track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+      prev.disabled = true;
+    });
+
     // Click a screenshot to see it bigger
     const viewer = document.querySelector("dialog.viewer");
     const big = viewer.querySelector("img");
-    document.querySelectorAll("figure.shot img, .finding > img, .gallery img, .phones img").forEach(img => {
+    document.querySelectorAll("figure.shot img, .finding > img, .slide img, .phones img").forEach(img => {
       img.tabIndex = 0;
       img.setAttribute("role", "button");
       img.setAttribute("aria-label", "Enlarge image: " + img.alt);
