@@ -188,6 +188,18 @@
     .carousel-dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #F3D3C4; }
     .carousel-dots button[aria-current="true"]::before { background: var(--accent); }
 
+    /* Hero: the web app screens cross-fading */
+    .hero-reel { position: relative; aspect-ratio: 2000 / 1550; margin-top: 48px; }
+    .hero-reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.9s ease; }
+    .hero-reel img.on { opacity: 1; }
+    .reel-toggle {
+      position: absolute; right: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: 50%;
+      border: 0; background: rgba(51, 51, 51, 0.75); cursor: pointer; display: grid; place-items: center;
+    }
+    .reel-toggle svg { width: 16px; height: 16px; fill: #fff; }
+    .reel-toggle .i-play, .hero-reel.paused .reel-toggle .i-pause { display: none; }
+    .hero-reel.paused .reel-toggle .i-play { display: block; }
+
     /* Two images side by side */
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .pair figure.shot { margin: 32px 0; }
@@ -441,16 +453,24 @@
       <section class="intro">
         <a class="back" href="index.html#work">← All work</a>
         <h1>Jona Health</h1>
-        <p class="question">How might one designer rebuild a health platform for consumers, providers and partners, and keep it consistent as it grows?</p>
+        <p class="question">How might a small team build and maintain one design system that keeps a health platform consistent, while moving at startup speed?</p>
 
-        <img class="hero-img" width="2000" height="1550" src="images/jona/hero.png"
-             alt="Jona web app on a tablet: the Your Overview screen with microbiome diversity, pathogens and populations, and health category associations beside a body illustration">
+        <div class="hero-reel" aria-roledescription="slideshow" aria-label="Jona web app screens">
+          <img src="images/jona/hero.png" width="2000" height="1550" alt="Consumer overview: microbiome diversity, pathogens and populations, and health category associations beside a body illustration">
+          <img src="images/jona/consumer-action-plan.png" width="1800" height="1395" alt="" aria-hidden="true">
+          <img src="images/jona/provider-clients.png" width="1800" height="1312" alt="" aria-hidden="true">
+          <img src="images/jona/education-center.png" width="1800" height="1395" alt="" aria-hidden="true">
+          <button type="button" class="reel-toggle" aria-label="Pause slideshow">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
 
         <dl class="facts">
-          <div><dt>Years</dt><dd>2024–present</dd></div>
+          <div><dt>Years</dt><dd>2024–2026</dd></div>
           <div><dt>Length</dt><dd>2 years, 10 months</dd></div>
           <div><dt>Role</dt><dd>Lead Product Designer</dd></div>
-          <div><dt>Team</dt><dd>A second designer (first year),<br>a product manager and engineering</dd></div>
+          <div><dt>Team</dt><dd><a href="https://jona.health/" target="_blank" rel="noopener">Jona</a></dd></div>
         </dl>
 
         <div class="glance">
@@ -460,11 +480,11 @@
           </div>
           <div>
             <h2>The system</h2>
-            <p>A design system built for the rehaul and maintained since, a separate system for the internal tool, and a Claude skill that applies its rules.</p>
+            <p>A design system built for the rehaul and maintained since, and a Claude skill that applies its rules.</p>
           </div>
           <div>
             <h2>Impact</h2>
-            <p>A rebuilt, consistent product used by consumers, providers and partners, all running on one design system I can maintain alone.</p>
+            <p>A rebuilt, consistent product used by consumers, providers and partners, all running on one design system that I maintain.</p>
           </div>
         </div>
       </section>
@@ -491,8 +511,8 @@
             <h2 id="overview-h">Overview</h2>
             <div class="prose">
               <p>Jona offers AI-powered microbiome analysis. People take a test kit, and Jona turns their results into health insights and a personalized action plan. Practitioners use Jona to order kits for their clients and follow their results.</p>
-              <p>I've been Jona's Lead Product Designer for 2 years and 10 months. For my first year I worked alongside another designer; since then I've been the only designer on the team, working closely with a hands-on product manager and our engineers.</p>
-              <p>In that time I've redesigned and re-architected the web app, built the design system behind it, and extended it into consumer and provider portals, a white-labeled version for partners, an Education Center and an internal tool.</p>
+              <p>I joined Jona as a UX design contractor. Three months in, I was brought on full time, and after my first year I became the company's sole designer, owning all of design and working closely with an incredible product manager and our engineers.</p>
+              <p>In that time, I've helped redesign and re-architect the web app, built the design system behind it with the team, and extended it into consumer and provider portals, a white-labeled version for partners, an Education Center and an internal tool.</p>
 
               <h3>Where it started</h3>
               <p>When I joined, the web app had grown screen by screen without a shared system. Patterns were inconsistent, the navigation didn't reflect how people actually used the product, and consumers and providers were squeezed into the same experience even though they came to Jona for very different reasons.</p>
@@ -503,7 +523,7 @@
           <section class="chapter" id="redesign" aria-labelledby="redesign-h">
             <h2 id="redesign-h">Web app redesign</h2>
             <div class="prose">
-              <p>I led a complete redesign of the web app, starting with its architecture: how the product is organized, how people move through it, and what each type of user needs to see.</p>
+              <p>The web app went through a complete redesign, starting with its architecture: how the product is organized, how people move through it, and what each type of user needs to see.</p>
               <p>Before redesigning anything, I ran a heuristic evaluation of the original web app to find where it was failing people.</p>
               <p>The evaluation showed unclear navigation, inconsistent components and labels from screen to screen, and results that were hard to interpret without help. Those findings set the priorities for the redesign: a clearer structure, one consistent set of components, and results that explain themselves.</p>
             </div>
@@ -558,7 +578,7 @@
           <section class="chapter" id="portals" aria-labelledby="portals-h">
             <h2 id="portals-h">Consumer &amp; provider portals</h2>
             <div class="prose">
-              <p>Consumers and providers use Jona for very different reasons, so I redesigned the web app into two portals. Each has its own navigation and its own color, so people always know which side they're in, while both are built from the same design system.</p>
+              <p>Consumers and providers use Jona for very different reasons, so I redesigned the web app into two portals. Each has its own navigation and its own primary colors, so people always know which side they're in, while both are built from the same design system.</p>
               <p>Providers work across many people at once: their home is a client table where they can search clients and kits, see each kit's status at a glance, and jump to intake or results. Consumers focus on themselves: their results walk them through their analysis and an action plan built around their own goals.</p>
             </div>
             <figure class="shot">
@@ -577,8 +597,8 @@
           <section class="chapter" id="design-system" aria-labelledby="ds-h">
             <h2 id="ds-h">Design system</h2>
             <div class="prose">
-              <p>I built a design system for the complete rehaul and have maintained and updated it ever since. It's a dark-mode system with its own tokens for color, type, spacing and icons, and a component library built on shadcn/ui that maps directly to what our engineers build.</p>
-              <p>Keeping it healthy is ongoing work: adding components as the product grows, updating tokens, and documenting where shipped screens differ from the rules, so those differences are tracked on purpose instead of copied by accident.</p>
+              <p>We built a design system for the complete rehaul, and I've maintained and updated it ever since. It's a dark-mode system with its own tokens for color, type, spacing and icons, and a component library built on shadcn/ui that maps directly to what our engineers build.</p>
+              <p>Keeping it healthy is ongoing work: adding components as the product grows and updating tokens as the brand evolves.</p>
             </div>
             <figure class="shot">
               <img loading="lazy" width="2880" height="2484" src="images/jona/design-system.png"
@@ -591,8 +611,7 @@
           <section class="chapter" id="education" aria-labelledby="edu-h">
             <h2 id="edu-h">Education Center</h2>
             <div class="prose">
-              <p>I built out the Education Center: concise, expert-led microbiome education for clinicians.</p>
-              <p>New users get a short "start here" path covering how to order and activate kits and how to review a report. Everything else is organized by topic (clinical support, marketing and patient-facing materials, and training courses) and is searchable, with filters for videos, report walkthroughs, PDFs and webinars.</p>
+              <p>I built out the Education Center for clinicians. New users get a short "start here" path covering how to order and activate kits and how to review a report. Everything else is organized by topic (clinical support, marketing and patient-facing materials, and training courses) and is searchable, with filters for videos, report walkthroughs, PDFs and webinars.</p>
             </div>
             <figure class="shot">
               <img loading="lazy" width="1800" height="1395" src="images/jona/education-center.png"
@@ -604,7 +623,7 @@
           <section class="chapter" id="internal-tool" aria-labelledby="it-h">
             <h2 id="it-h">Internal tool</h2>
             <div class="prose">
-              <p>I designed an internal tool for the Jona team. It shows the details of every Jona kit (where it is in the process, who owns it, and which practitioners it's connected to) and lets the team control things on the backend. Team members can even link Linear tickets to a kit, so developers can work on the issues tied to it.</p>
+              <p>I designed an internal tool for the Jona team. It gives the team a view of everything on the backend: every user, client, provider, institution, order and kit, from where a kit is in the process to who owns it and which practitioners it's connected to. The team can control things on the backend and even link Linear tickets to a record, so developers can work on the issues tied to it.</p>
               <p>It has its own design system: a duplicate of the web app system, so it shares the same foundations, but with its own additions, like the badges the team needs to see account and kit status. Keeping them separate means internal needs never leak into the customer-facing product. It also has its own specs file for handoff.</p>
             </div>
             <figure class="shot narrow-shot">
@@ -620,7 +639,7 @@
             <div class="prose">
               <p>As the only designer, I needed a way to move faster without losing consistency, so I trained Claude on the design system as a skill.</p>
               <p>The skill documents the rules for color, typography, spacing, icons and each component, written so Claude cites tokens by name the way our engineers expect. It also keeps a register of known technical debt: places where shipped screens don't follow the rules but shouldn't be "fixed". That way Claude follows the rules in new work and leaves existing screens alone.</p>
-              <p>Day to day, I use it to draft specs and handoffs, review screens against the system, and explore new layouts that already follow our rules. It lets me move at the speed of a bigger team while keeping the product consistent.</p>
+              <p>Day to day, I used it to draft specs and handoffs, review screens against the system, and explore new layouts that already followed our rules. It let me move at the speed of a bigger team while keeping the product consistent.</p>
             </div>
             <figure class="shot">
               <div class="skill-window" role="img" aria-label="The Jona design system skill: a list of its reference files for color, typography, spacing, icons and 12 components, next to an excerpt from the color debt register">
@@ -659,10 +678,10 @@
           <section class="chapter" id="reflection" aria-labelledby="reflection-h">
             <h2 id="reflection-h">Reflection</h2>
             <div class="outcome prose">
-              <p class="lead">Being the only designer taught me that a design system isn't a side project. It's what makes it possible for one person to keep a growing product consistent.</p>
+              <p class="lead">Healthtech moves fast, but people are trusting us with their health. Jona taught me how to ship quickly without letting consistency slip, because a product that feels coherent is a product people can trust.</p>
             </div>
             <div class="prose" style="margin-top: 28px;">
-              <p>Working closely with a hands-on product manager and our engineers showed me how much a shared language matters: when tokens and components have names everyone uses, handoffs get faster and decisions stick. Next, I want to keep growing the system alongside the product, and keep finding ways for tools like Claude to take on the repetitive work so I can focus on the people we design for.</p>
+              <p>Working closely with our product manager and engineers showed me how much a shared language matters: when tokens and components have names everyone uses, handoffs get faster and decisions stick. Next, I want to make the system more user-friendly and conversational, so the product talks with people instead of at them: clearer explanations of their results, plainer language, and guidance that feels like a conversation.</p>
             </div>
           </section>
         </div>
@@ -711,6 +730,22 @@
       });
     }, { rootMargin: "-40% 0px -55% 0px" });
     document.querySelectorAll(".chapter").forEach(s => spy.observe(s));
+
+
+    // Hero slideshow: cross-fades the app screens; pausable, and still for reduced motion
+    (() => {
+      const reel = document.querySelector(".hero-reel");
+      if (!reel) return;
+      const shots = [...reel.querySelectorAll("img")];
+      const btn = reel.querySelector(".reel-toggle");
+      let i = 0, timer = null;
+      shots[0].classList.add("on");
+      const next = () => { shots[i].classList.remove("on"); i = (i + 1) % shots.length; shots[i].classList.add("on"); };
+      const play = () => { timer = setInterval(next, 3500); reel.classList.remove("paused"); btn.setAttribute("aria-label", "Pause slideshow"); };
+      const pause = () => { clearInterval(timer); timer = null; reel.classList.add("paused"); btn.setAttribute("aria-label", "Play slideshow"); };
+      btn.addEventListener("click", () => timer ? pause() : play());
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) pause(); else play();
+    })();
 
     // Heuristic evaluation carousel
     document.querySelectorAll(".carousel").forEach(c => {
