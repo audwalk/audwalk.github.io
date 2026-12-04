@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Audra Walker | UX Designer &amp; Researcher</title>
+
+  <!-- Description shown in Google results -->
+  <meta name="description" content="Audra Walker is an LA-based product designer specializing in UX/UI design, research and design systems. Her background, expertise and the things she enjoys.">
+
+  <!-- Preview card when the link is shared (LinkedIn, Slack, iMessage) -->
+  <meta property="og:title" content="About Audra Walker">
+  <meta property="og:description" content="An LA-based designer specializing in UX/UI design and research.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://audwalk.github.io/me.html">
+  <meta property="og:image" content="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e448df7a4008650a96996_thumbnail_blueprint2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Browser tab icon: the triangle from the logo -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 96 94H4z' fill='%23E98A67'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Base ---------- */
+    :root {
+      --text: #333333;
+      --muted: rgba(119, 119, 119, 0.6);
+      --max: 1100px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+    body {
+      font-family: "Montserrat", sans-serif;
+      color: var(--text);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+    :focus-visible { outline: 3px solid #333; outline-offset: 4px; }
+
+    /* ---------- Header (sticky) ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      transition: box-shadow 0.25s;
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 48px;
+      padding-bottom: 20px;
+      transition: padding 0.25s;
+    }
+    .logo img { width: clamp(180px, 30vw, 380px); transition: width 0.25s; }
+    nav { display: flex; gap: 40px; }
+    nav a { font-size: 18px; text-transform: uppercase; color: #222; padding: 10px 0; }
+    nav a:hover { opacity: 0.6; }
+
+    /* Compact header once you scroll, so it doesn't cover the page */
+    header.scrolled { box-shadow: 0 1px 0 #eee; }
+    header.scrolled .container { padding-top: 16px; padding-bottom: 16px; }
+    header.scrolled .logo img { width: 150px; }
+
+    /* Hidden from view, read by screen readers and Google */
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+    }
+
+    /* ---------- Bio ---------- */
+    .bio {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+      padding: clamp(40px, 8vw, 110px) 0 40px;
+    }
+    .portrait { text-align: center; }
+    .portrait img { width: 100%; max-width: 350px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin: 0 auto; }
+    .resume {
+      display: inline-block; margin-top: 24px; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: #535353; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; padding: 8px 0;
+    }
+    .resume:hover { text-decoration-thickness: 2px; }
+    .story p { font-size: clamp(18px, 1.6vw, 20px); line-height: 1.75; max-width: 34em; }
+    .story p + p { margin-top: 1.6em; }
+    .learn-more { display: flex; justify-content: flex-end; padding: 24px 0 0; }
+    .learn-more a { display: inline-flex; padding: 12px; }
+    .learn-more a:hover { opacity: 0.6; }
+    .learn-more svg { width: 48px; height: 100px; }
+
+    /* ---------- Expertise / Things I enjoy ---------- */
+    /* Shapes come from the letters of the AUDRA logo */
+    .lists { padding-top: clamp(60px, 8vw, 110px); display: grid; gap: clamp(72px, 9vw, 120px); }
+    .lists h2 { font-size: 40px; font-weight: 400; line-height: 1.2; margin-bottom: 28px; }
+    .lists ul { list-style: none; display: flex; flex-wrap: wrap; }
+    .lists li { display: inline-flex; align-items: center; gap: 12px; line-height: 1.3; }
+    .lists li svg { flex: none; }
+
+    .pills { gap: 14px; max-width: 900px; }
+    .pills li {
+      font-size: clamp(17px, 1.7vw, 20px); padding: 12px 22px;
+      border: 1.5px solid #E68961; border-radius: 999px;
+    }
+
+    .stickers { gap: 20px 18px; padding: 8px 0; }
+    .stickers li {
+      font-size: clamp(19px, 2vw, 24px); padding: 18px 26px 18px 20px; border-radius: 14px;
+      transition: transform 0.2s ease;
+    }
+    .stickers svg { width: 30px; height: 30px; }
+    .stickers li:nth-child(odd)  { transform: rotate(-2.5deg); }
+    .stickers li:nth-child(even) { transform: rotate(2deg) translateY(6px); }
+    .stickers li:nth-child(3n)   { transform: rotate(-1deg) translateY(-4px); }
+    .stickers li:hover { transform: rotate(0) scale(1.05); }
+    .stickers .s0 { background: #E68961; color: #1f1f1f; }
+    .stickers .s0 svg { fill: #FDF1EB; }
+    .stickers .s1 { background: #FDF1EB; }
+    .stickers .s1 svg { fill: #E68961; }
+    .stickers li { position: relative; cursor: default; }
+    .stickers li:hover, .stickers li:focus-visible { z-index: 2; }
+    .stickers .tip {
+      position: absolute; left: 0; bottom: calc(100% + 12px); width: max-content; max-width: 260px;
+      padding: 10px 14px; border-radius: 10px; color: #1f1f1f; background: #FDF1EB; border: 1.5px solid #E68961;
+      font-size: 15px; line-height: 1.45; text-align: left;
+      opacity: 0; visibility: hidden; transform: translateY(4px);
+      transition: opacity 0.15s, transform 0.15s, visibility 0.15s; pointer-events: none;
+    }
+    .stickers .tip::after { content: ""; position: absolute; left: 24px; top: 100%; border: 7px solid transparent; border-top-color: #E68961; }
+    .stickers li:hover .tip, .stickers li:focus .tip { opacity: 1; visibility: visible; transform: none; }
+    .stickers li:focus { outline: none; }
+    .stickers li:focus-visible { outline: 3px solid #333; outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { .stickers .tip { transition: none; } .stickers li { transition: none; } .stickers li:hover { transform: none; } }
+
+    /* ---------- Contact ---------- */
+    .contact { padding: 160px 0 60px; }
+    .contact h2 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .contact a {
+      display: block;
+      width: fit-content;
+      font-size: clamp(20px, 2vw, 24px);
+      font-weight: 300;
+      line-height: 2;
+    }
+    .contact a:hover { opacity: 0.6; }
+
+    footer .container { text-align: right; padding-top: 60px; padding-bottom: 40px; font-size: 20px; }
+
+    /* ---------- Fade-in on scroll ---------- */
+    .fade { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+      header .container { padding-top: 32px; }
+      nav { gap: 24px; }
+      nav a { font-size: 15px; }
+      .logo img { width: 130px; }
+      header.scrolled .logo img { width: 110px; }
+      .bio { grid-template-columns: 1fr; }
+      .portrait img { max-width: 260px; }
+      .learn-more { display: none; }
+      .lists { padding-top: 80px; }
+      .lists h2 { font-size: 32px; margin-bottom: 20px; }
+      .pills { gap: 10px; }
+      .stickers { gap: 16px 12px; }
+      .contact { padding-top: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Audra Walker, home">
+        <img src="images/logo.png" alt="" width="500" height="135"
+             onerror="this.onerror=null;this.src='https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png'">
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="me.html" aria-current="page">About Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="visually-hidden">About Audra Walker</h1>
+
+    <!-- ===== BIO ===== -->
+    <section class="bio container">
+      <div class="portrait">
+        <img src="https://cdn.prod.website-files.com/63752c62e2d5d2f666c869be/63756b4a0ff543db132a9d19_flower_citcle.png"
+             width="1000" height="1000" alt="Audra smiling in front of a leafy wall with red flowers">
+        <a class="resume" href="https://drive.google.com/file/d/1f07V0plAjhrCoS6RwX5nsqFTACxPd_sz/view?usp=sharing" target="_blank" rel="noopener">Resume<span class="visually-hidden"> (opens Google Drive in a new tab)</span></a>
+      </div>
+      <div class="story">
+        <p>I’m Audra Walker, an LA-based product designer specializing in UX/UI design, research and design systems. My pronouns are she/her.</p>
+        <p>I started in the design field as a graphic designer and illustrator. My obsession with problem-solving, human behavior, and connecting with people drove me into UX design and research. <em>I strive to apply my skills to fight for unserved communities and listen to unheard voices to find meaningful solutions for change.</em></p>
+        <p>Most recently, I was the Lead Product Designer at Jona Health, where I designed the web app people use to understand their microbiome results and maintained the design system behind it. Being Jona’s only designer taught me how to move fast without losing consistency, including teaching Claude our design system so it followed the same rules I did.</p>
+        <p>Research is still one of my strongest skills. I believe it’s key to understanding a problem and the people it affects, and I turn research insights into stories that build empathy for users.</p>
+        <p>My main tools are Figma, Claude and Miro. I also speak HTML, CSS, and a dollop of German. When I’m talking about myself, I can’t help but mention my love for Earl Grey tea, vegan dessert, and rollerskating. Reach out and let’s get a London fog.</p>
+        <div class="learn-more">
+          <a href="#learn-more" aria-label="Skip to my expertise and the things I enjoy">
+            <svg viewBox="0 0 48 100" fill="none" stroke="#E68961" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4v90M6 76l18 18 18-18"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LISTS ===== -->
+    <div class="lists container" id="learn-more">
+      <section aria-labelledby="expertise-h">
+        <h2 id="expertise-h">Expertise</h2>
+        <ul class="pills">
+          <li>Product Design / UX/UI Design</li>
+          <li>Design Systems</li>
+          <li>Human-Centered Research</li>
+          <li>Figma / Claude / Adobe CC</li>
+          <li>Wireframes / Prototyping</li>
+          <li>Storytelling</li>
+        </ul>
+      </section>
+      <section aria-labelledby="enjoy-h">
+        <h2 id="enjoy-h">Things I enjoy</h2>
+        <ul class="stickers">
+          <li tabindex="0" aria-describedby="tip0" class="s0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 1h7a11 11 0 0 1 0 22H3z"/></svg>Board games<span class="tip" id="tip0">Rummikub, mancala and Catan</span></li>
+          <li tabindex="0" aria-describedby="tip1" class="s1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/></svg>Tea &amp; Coffee<span class="tip" id="tip1">Orange juice and espresso is my favorite combo, believe it or not</span></li>
+          <li tabindex="0" aria-describedby="tip2" class="s0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 1h20v10a10 10 0 0 1-20 0z"/></svg>Vegan baked goods<span class="tip" id="tip2">Banana bread or bust</span></li>
+          <li tabindex="0" aria-describedby="tip3" class="s1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 23H1z"/></svg>Fleabag<span class="tip" id="tip3">Also PEN15 and Girls on HBO</span></li>
+          <li tabindex="0" aria-describedby="tip4" class="s0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 23V1a22 22 0 0 1 22 22z"/></svg>Rollerskating<span class="tip" id="tip4">I’m a street skater and have gone 16 miles in one day on skates!</span></li>
+          <li tabindex="0" aria-describedby="tip5" class="s1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/></svg>Krillion<span class="tip" id="tip5">450 is my best score and it’s my mission to beat it</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact">
+      <div class="container">
+        <h2>Let's Connect</h2>
+        <a href="mailto:audramwalker@gmail.com?subject=Let's%20Connect">Gmail</a>
+        <a href="https://www.linkedin.com/in/audra-walker/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© Audra <span id="year">2026</span></div>
+  </footer>
+
+  <script>
+    // Keeps the footer year current
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Compacts the sticky header after scrolling
+    const header = document.querySelector("header");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 20);
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
