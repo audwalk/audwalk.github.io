@@ -138,6 +138,10 @@
     .ph small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
     .ph.tall { aspect-ratio: 3 / 4; }
     .hero-ph { margin-top: 48px; }
+    .eng-quote { margin: 40px 0 0; padding: 28px 32px; background: var(--tint); border-radius: 6px; max-width: var(--read); }
+    .eng-quote blockquote p { font-size: clamp(19px, 2vw, 22px); line-height: 1.5; font-weight: 500; color: var(--text); }
+    .eng-quote figcaption { margin-top: 14px; font-size: 15px; color: var(--muted); }
+    .eng-quote figcaption b { color: var(--text); }
     mark.todo { background: #FFF1B8; color: var(--text); padding: 1px 4px; border-radius: 3px; }
 
     /* Taller screens shown narrower */
@@ -395,6 +399,34 @@
       border: 1px solid #fff; cursor: pointer;
     }
 
+    /* NPS chart */
+    .nps { margin-top: 32px; }
+    .nps-legend { list-style: none; display: flex; gap: 20px; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .nps-legend li { display: flex; align-items: center; gap: 8px; }
+    .nps-legend i { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+    .nps-k1 { background: var(--accent); } .nps-k2 { background: var(--blue); }
+    .nps-wrap { position: relative; }
+    .nps-svg.nps-mob { display: none; }
+    @media (max-width: 600px) { .nps-svg.nps-desk { display: none; } .nps-svg.nps-mob { display: block; } }
+    .nps-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+    .nps-pre { fill: #F6F3F1; }
+    .nps-grid { stroke: var(--line); stroke-width: 1; }
+    .nps-zero { stroke: #BDB3AD; stroke-width: 1; }
+    .nps-launch { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .nps-tick { font-size: 12px; fill: var(--muted); }
+    .nps-x { font-size: 13px; fill: var(--text); }
+    .nps-note { font-size: 13px; fill: var(--muted); }
+    .nps-val, .nps-end { font-size: 14px; font-weight: 700; fill: var(--text); }
+    .nps-line, .nps-line2 { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+    .nps-line { stroke: var(--accent); } .nps-line2 { stroke: var(--blue); }
+    .nps-dot { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+    .nps-dot2 { fill: var(--blue); stroke: #fff; stroke-width: 2; }
+    .nps-hit { fill: transparent; outline: none; }
+    .nps-hit:focus-visible { fill: rgba(230,137,97,.12); }
+    .nps-tip { position: absolute; pointer-events: none; opacity: 0; transform: translate(-50%, calc(-100% - 12px));
+      background: var(--text); color: #fff; font-size: 13px; line-height: 1.4; padding: 6px 10px; border-radius: 6px; white-space: nowrap; transition: opacity .12s; }
+    .nps-tip.on { opacity: 1; }
+    .nps figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -480,16 +512,16 @@
 
         <div class="glance">
           <div>
-            <h2>The work</h2>
-            <p>A full redesign and new architecture of Jona's web app, split into consumer and provider portals, plus a white-label version for partners and an internal tool for the team.</p>
-          </div>
-          <div>
             <h2>The system</h2>
             <p>A design system built for the rehaul and maintained since, and a Claude skill that applies its rules.</p>
           </div>
           <div>
+            <h2>The work</h2>
+            <p>A full redesign and new architecture of Jona's web app, split into consumer and provider portals, plus an internal tool for the team.</p>
+          </div>
+          <div>
             <h2>Impact</h2>
-            <p>A rebuilt, consistent product used by consumers, providers and partners, all running on one design system that I maintain.</p>
+            <p>One consistent product for consumers and providers. After launch, promoters nearly tripled and detractors fell by almost two-thirds.</p>
           </div>
         </div>
       </section>
@@ -500,12 +532,13 @@
           <p>On this page</p>
           <ol>
             <li><a href="#overview">Overview</a></li>
+            <li><a href="#design-system">Design system</a></li>
+            <li><a href="#claude">Teaching Claude</a></li>
             <li><a href="#redesign">Web app redesign</a></li>
             <li><a href="#portals">Consumer &amp; provider</a></li>
-            <li><a href="#design-system">Design system</a></li>
             <li><a href="#education">Education Center</a></li>
             <li><a href="#internal-tool">Internal tool</a></li>
-            <li><a href="#claude">Teaching Claude</a></li>
+            <li><a href="#results">Results</a></li>
             <li><a href="#reflection">Reflection</a></li>
           </ol>
         </nav>
@@ -517,18 +550,80 @@
             <div class="prose">
               <p>Jona offers AI-powered microbiome analysis. People take a test kit, and Jona turns their results into health insights and a personalized action plan. Practitioners use Jona to order kits for their clients and follow their results.</p>
               <p>I joined Jona as a UX design contractor. Three months in, I was brought on full time, and after my first year I became the company's sole designer, owning all of design and working closely with an incredible product manager and our engineers.</p>
-              <p>In that time, I've helped redesign and re-architect the web app, built the design system behind it with the team, and extended it into consumer and provider portals, a white-labeled version for partners, an Education Center and an internal tool.</p>
+
+              <h3>My role</h3>
+              <p>For my first year, I worked with another designer to build the design system, redesign the web app (starting from a heuristic evaluation I ran) and split it into consumer and provider portals. Since then, as Jona's sole designer, I've maintained the design system and the web app, and built the Education Center, the internal tool and the Claude skill.</p>
 
               <h3>Where it started</h3>
               <p>When I joined, the web app had grown screen by screen without a shared system. Patterns were inconsistent, the navigation didn't reflect how people actually used the product, and consumers and providers were squeezed into the same experience even though they came to Jona for very different reasons.</p>
             </div>
           </section>
 
+          <!-- Design system -->
+          <section class="chapter" id="design-system" aria-labelledby="ds-h">
+            <h2 id="ds-h">Design system</h2>
+            <div class="prose">
+              <p>Everything in this project runs on one design system. We built it for the complete rehaul of the web app, and I've maintained and updated it ever since. It's a dark-mode system with its own tokens for color, type, spacing and icons.</p>
+              <p>To build and develop it faster, we started from shadcn/ui and customized it to fit our brand, a call we made together with our front-end developers. The tradeoff is that shadcn/ui looks like many other products out of the box, so Jona's identity has to come from our own tokens and components.</p>
+              <p>Keeping it healthy is ongoing work: adding components as the product grows and updating tokens as the brand evolves.</p>
+            </div>
+            <figure class="eng-quote">
+              <blockquote><p><mark class="todo">Placeholder: a quote from a front-end engineer about how the design system changed their work, like how much faster new screens get built or how handoffs got easier.</mark></p></blockquote>
+              <figcaption><b>Name</b>, Front-end Engineer at Jona</figcaption>
+            </figure>
+            <figure class="shot">
+              <img loading="lazy" width="2880" height="2484" src="images/jona/design-system.png"
+                   alt="Jona design system overview: Sora typography, accent, neutral and error color scales, legacy hues, buttons in every size and style, kit status and education type badges, association and heatmap scales, and input states">
+              <figcaption>An overview of the system: type, color, buttons, badges, scales and inputs, built from the real tokens.</figcaption>
+            </figure>
+          </section>
+
+          <!-- Claude -->
+          <section class="chapter" id="claude" aria-labelledby="claude-h">
+            <h2 id="claude-h">Teaching Claude the design system</h2>
+            <div class="prose">
+              <p>Once I became Jona's only designer, I needed a way to move faster without losing consistency, so I trained Claude on the design system as a skill.</p>
+              <p>The skill documents the rules for color, typography, spacing, icons and each component, written so Claude cites tokens by name the way our engineers expect. It also keeps a register of known technical debt: places where shipped screens don't follow the rules but shouldn't be "fixed". That way Claude follows the rules in new work and leaves existing screens alone.</p>
+              <p>Day to day, I used it to draft specs and handoffs, review screens against the system, and explore new layouts that already followed our rules. It let me move at the speed of a bigger team while keeping the product consistent.</p>
+            </div>
+            <figure class="shot">
+              <div class="skill-window" role="img" aria-label="The Jona design system skill: a list of its reference files for color, typography, spacing, icons and 12 components, next to an excerpt from the color debt register">
+                <div class="skill-bar"><span></span><span></span><span></span><em>jona-design-system</em></div>
+                <div class="skill-body">
+                  <ul class="skill-tree" aria-hidden="true">
+                    <li class="file">SKILL.md</li>
+                    <li class="dir">references/</li>
+                    <li class="file in">color.md</li>
+                    <li class="file in">typography.md</li>
+                    <li class="file in">spacing.md</li>
+                    <li class="file in">icons.md</li>
+                    <li class="dir in">components/</li>
+                    <li class="file in2">badges.md</li>
+                    <li class="file in2">buttons.md</li>
+                    <li class="file in2">cards.md</li>
+                    <li class="file in2">filters.md</li>
+                    <li class="file in2">inputs.md</li>
+                    <li class="file in2">menus.md</li>
+                    <li class="more in2">+ 6 more</li>
+                  </ul>
+                  <div class="skill-doc" aria-hidden="true">
+                    <p class="h">## 8. Debt register (keep as-is, never "fix")</p>
+                    <p>These are known to be wrong but must stay. Reproduce them when touching the affected component or screen, and don't correct them in reviews or code. Don't copy them into new work.</p>
+                    <p class="h3">### Naming</p>
+                    <p>- <b>"Accent" means two things.</b> Legacy <code>accent</code> is #0F3D7F; NEW "Accent" is the primary blue scale.</p>
+                    <p>- <b>Labels differ from code names:</b> <code>ring</code> → <code>--focus</code>; <code>error</code> → <code>--destructive</code>.</p>
+                  </div>
+                </div>
+              </div>
+              <figcaption>The skill: one reference file per foundation and component, each ending with a debt register.</figcaption>
+            </figure>
+          </section>
+
           <!-- Redesign -->
           <section class="chapter" id="redesign" aria-labelledby="redesign-h">
             <h2 id="redesign-h">Web app redesign</h2>
             <div class="prose">
-              <p>The web app went through a complete redesign, starting with its architecture: how the product is organized, how people move through it, and what each type of user needs to see.</p>
+              <p>The web app went through a complete redesign, starting with its architecture: how the product is organized, how people move through it, and what each type of user needs to see. It also moved from a light interface to a dark one, with an entirely new color palette.</p>
               <p>Before redesigning anything, I ran a heuristic evaluation of the original web app to find where it was failing people.</p>
               <p>The evaluation showed unclear navigation, inconsistent components and labels from screen to screen, and results that were hard to interpret without help. Those findings set the priorities for the redesign: a clearer structure, one consistent set of components, and results that explain themselves.</p>
             </div>
@@ -583,7 +678,7 @@
           <section class="chapter" id="portals" aria-labelledby="portals-h">
             <h2 id="portals-h">Consumer &amp; provider portals</h2>
             <div class="prose">
-              <p>Consumers and providers use Jona for very different reasons, so I redesigned the web app into two portals. Each has its own navigation and its own primary colors, so people always know which side they're in, while both are built from the same design system.</p>
+              <p>Consumers and providers use Jona for very different reasons, so we redesigned the web app into two portals. Each has its own navigation and its own primary colors, so people always know which side they're in, while both are built from the same design system.</p>
               <p>Providers work across many people at once: their home is a client table where they can search clients and kits, see each kit's status at a glance, and jump to intake or results. Consumers focus on themselves: their results walk them through their analysis and an action plan built around their own goals.</p>
             </div>
             <figure class="shot">
@@ -595,20 +690,6 @@
               <img loading="lazy" width="1800" height="1408" src="images/jona/consumer-action-plan.png"
                    alt="Consumer portal: the Action Plan tab of Your Results, with goals, a current and future digital twin, and recommended actions like soluble fiber and inulin">
               <figcaption>Consumer portal: the action plan, with the person's goals, their digital twin and recommended actions.</figcaption>
-            </figure>
-          </section>
-
-          <!-- Design system -->
-          <section class="chapter" id="design-system" aria-labelledby="ds-h">
-            <h2 id="ds-h">Design system</h2>
-            <div class="prose">
-              <p>We built a design system for the complete rehaul, and I've maintained and updated it ever since. It's a dark-mode system with its own tokens for color, type, spacing and icons, and a component library built on shadcn/ui that maps directly to what our engineers build.</p>
-              <p>Keeping it healthy is ongoing work: adding components as the product grows and updating tokens as the brand evolves.</p>
-            </div>
-            <figure class="shot">
-              <img loading="lazy" width="2880" height="2484" src="images/jona/design-system.png"
-                   alt="Jona design system overview: Sora typography, accent, neutral and error color scales, legacy hues, buttons in every size and style, kit status and education type badges, association and heatmap scales, and input states">
-              <figcaption>An overview of the system: type, color, buttons, badges, scales and inputs, built from the real tokens.</figcaption>
             </figure>
           </section>
 
@@ -629,7 +710,7 @@
             <h2 id="it-h">Internal tool</h2>
             <div class="prose">
               <p>I designed an internal tool for the Jona team. It gives the team a view of everything on the backend: every user, client, provider, institution, order and kit, from where a kit is in the process to who owns it and which practitioners it's connected to. The team can control things on the backend and even link Linear tickets to a record, so developers can work on the issues tied to it.</p>
-              <p>It has its own design system: a duplicate of the web app system, so it shares the same foundations, but with its own additions, like the badges the team needs to see account and kit status. Keeping them separate means internal needs never leak into the customer-facing product. It also has its own specs file for handoff.</p>
+              <p>It has its own specs file and its own design system: a copy of the web app system with additions like account and kit status badges. Keeping it separate keeps internal needs out of the customer product, at the cost of two systems to keep in sync by hand.</p>
             </div>
             <figure class="shot narrow-shot">
               <img loading="lazy" width="1200" height="1653" src="images/jona/internal-tool-kit.png"
@@ -638,44 +719,134 @@
             </figure>
           </section>
 
-          <!-- Claude -->
-          <section class="chapter" id="claude" aria-labelledby="claude-h">
-            <h2 id="claude-h">Teaching Claude the design system</h2>
+          <!-- Results -->
+          <section class="chapter" id="results" aria-labelledby="results-h">
+            <h2 id="results-h">Results</h2>
             <div class="prose">
-              <p>As the only designer, I needed a way to move faster without losing consistency, so I trained Claude on the design system as a skill.</p>
-              <p>The skill documents the rules for color, typography, spacing, icons and each component, written so Claude cites tokens by name the way our engineers expect. It also keeps a register of known technical debt: places where shipped screens don't follow the rules but shouldn't be "fixed". That way Claude follows the rules in new work and leaves existing screens alone.</p>
-              <p>Day to day, I used it to draft specs and handoffs, review screens against the system, and explore new layouts that already followed our rules. It let me move at the speed of a bigger team while keeping the product consistent.</p>
+              <p>The redesign launched in January 2025. Compared with the months before, <strong>the share of promoters nearly tripled</strong> and <strong>the share of detractors dropped by almost two-thirds</strong>. That held through 2026 while survey responses grew about tenfold.</p>
+              <p>Providers joined after launch, with the provider portal, and rate the product about as highly as consumers do. NPS reflects the whole product, not only design, and the pre-launch sample is small, but the improvement held as the user base grew.</p>
             </div>
-            <figure class="shot">
-              <div class="skill-window" role="img" aria-label="The Jona design system skill: a list of its reference files for color, typography, spacing, icons and 12 components, next to an excerpt from the color debt register">
-                <div class="skill-bar"><span></span><span></span><span></span><em>jona-design-system</em></div>
-                <div class="skill-body">
-                  <ul class="skill-tree" aria-hidden="true">
-                    <li class="file">SKILL.md</li>
-                    <li class="dir">references/</li>
-                    <li class="file in">color.md</li>
-                    <li class="file in">typography.md</li>
-                    <li class="file in">spacing.md</li>
-                    <li class="file in">icons.md</li>
-                    <li class="dir in">components/</li>
-                    <li class="file in2">badges.md</li>
-                    <li class="file in2">buttons.md</li>
-                    <li class="file in2">cards.md</li>
-                    <li class="file in2">filters.md</li>
-                    <li class="file in2">inputs.md</li>
-                    <li class="file in2">menus.md</li>
-                    <li class="more in2">+ 6 more</li>
-                  </ul>
-                  <div class="skill-doc" aria-hidden="true">
-                    <p class="h">## 8. Debt register (keep as-is, never "fix")</p>
-                    <p>These are known to be wrong but must stay. Reproduce them when touching the affected component or screen, and don't correct them in reviews or code. Don't copy them into new work.</p>
-                    <p class="h3">### Naming</p>
-                    <p>- <b>"Accent" means two things.</b> Legacy <code>accent</code> is #0F3D7F; NEW "Accent" is the primary blue scale.</p>
-                    <p>- <b>Labels differ from code names:</b> <code>ring</code> → <code>--focus</code>; <code>error</code> → <code>--destructive</code>.</p>
-                  </div>
-                </div>
+            <figure class="nps">
+              <ul class="nps-legend" aria-hidden="true"><li><i class="nps-k1"></i>Promoters</li><li><i class="nps-k2"></i>Detractors</li></ul>
+              <div class="nps-wrap">
+<svg class="nps-svg nps-desk" viewBox="0 0 770 280" role="img" aria-labelledby="npsd-t npsd-d">
+<title id="npsd-t">Share of promoters and detractors by quarter</title>
+<desc id="npsd-d">Before the January 2025 launch, 60 percent of responses were detractors and 20 percent promoters. Right after launch, promoters jumped to 58 percent and have stayed well above detractors since. Full numbers are in the table below.</desc>
+<rect x="48" y="34" width="52.8" height="216" class="nps-pre"/>
+<line x1="48" x2="640" y1="250.0" y2="250.0" class="nps-zero"/>
+<text x="40" y="254.0" class="nps-tick" text-anchor="end">0%</text>
+<line x1="48" x2="640" y1="196.0" y2="196.0" class="nps-grid"/>
+<text x="40" y="200.0" class="nps-tick" text-anchor="end">20%</text>
+<line x1="48" x2="640" y1="142.0" y2="142.0" class="nps-grid"/>
+<text x="40" y="146.0" class="nps-tick" text-anchor="end">40%</text>
+<line x1="48" x2="640" y1="88.0" y2="88.0" class="nps-grid"/>
+<text x="40" y="92.0" class="nps-tick" text-anchor="end">60%</text>
+<line x1="48" x2="640" y1="34.0" y2="34.0" class="nps-grid"/>
+<text x="40" y="38.0" class="nps-tick" text-anchor="end">80%</text>
+<line x1="100.8" x2="100.8" y1="20" y2="250" class="nps-launch"/>
+<text x="106.8" y="30" class="nps-note">Redesign launched, January 2025</text>
+<polyline points="66.0,196.0 135.5,93.4 205.0,63.7 274.5,120.4 344.0,115.0 413.5,85.3 483.0,88.0 552.5,101.5 622.0,93.4" class="nps-line"/>
+<polyline points="66.0,88.0 135.5,182.5 205.0,166.3 274.5,220.3 344.0,142.0 413.5,193.3 483.0,206.8 552.5,185.2 622.0,187.9" class="nps-line2"/>
+<circle cx="66.0" cy="196.0" r="4.5" class="nps-dot"/>
+<circle cx="66.0" cy="88.0" r="4.5" class="nps-dot2"/>
+<text x="66.0" y="270" class="nps-x" text-anchor="middle">Q4 ’24</text>
+<circle cx="135.5" cy="93.4" r="4.5" class="nps-dot"/>
+<circle cx="135.5" cy="182.5" r="4.5" class="nps-dot2"/>
+<text x="135.5" y="270" class="nps-x" text-anchor="middle">Q1 ’25</text>
+<circle cx="205.0" cy="63.7" r="4.5" class="nps-dot"/>
+<circle cx="205.0" cy="166.3" r="4.5" class="nps-dot2"/>
+<text x="205.0" y="270" class="nps-x" text-anchor="middle">Q2 ’25</text>
+<circle cx="274.5" cy="120.4" r="4.5" class="nps-dot"/>
+<circle cx="274.5" cy="220.3" r="4.5" class="nps-dot2"/>
+<text x="274.5" y="270" class="nps-x" text-anchor="middle">Q3 ’25</text>
+<circle cx="344.0" cy="115.0" r="4.5" class="nps-dot"/>
+<circle cx="344.0" cy="142.0" r="4.5" class="nps-dot2"/>
+<text x="344.0" y="270" class="nps-x" text-anchor="middle">Q4 ’25</text>
+<circle cx="413.5" cy="85.3" r="4.5" class="nps-dot"/>
+<circle cx="413.5" cy="193.3" r="4.5" class="nps-dot2"/>
+<text x="413.5" y="270" class="nps-x" text-anchor="middle">Q1 ’26</text>
+<circle cx="483.0" cy="88.0" r="4.5" class="nps-dot"/>
+<circle cx="483.0" cy="206.8" r="4.5" class="nps-dot2"/>
+<text x="483.0" y="270" class="nps-x" text-anchor="middle">Q2 ’26</text>
+<circle cx="552.5" cy="101.5" r="4.5" class="nps-dot"/>
+<circle cx="552.5" cy="185.2" r="4.5" class="nps-dot2"/>
+<text x="552.5" y="270" class="nps-x" text-anchor="middle">Q3 ’26</text>
+<circle cx="622.0" cy="93.4" r="4.5" class="nps-dot"/>
+<circle cx="622.0" cy="187.9" r="4.5" class="nps-dot2"/>
+<text x="622.0" y="270" class="nps-x" text-anchor="middle">Q4 ’26</text>
+<text x="634.0" y="98.4" class="nps-end">Promoters 58%</text>
+<text x="634.0" y="192.9" class="nps-end">Detractors 23%</text>
+<rect x="31.2" y="34" width="69.5" height="244" class="nps-hit" tabindex="0" data-x="66.0" data-y="88.0" aria-label="Q4 2024: 20% promoters, 60% detractors"></rect>
+<rect x="100.8" y="34" width="69.5" height="244" class="nps-hit" tabindex="0" data-x="135.5" data-y="93.4" aria-label="Q1 2025: 58% promoters, 25% detractors"></rect>
+<rect x="170.2" y="34" width="69.5" height="244" class="nps-hit" tabindex="0" data-x="205.0" data-y="63.7" aria-label="Q2 2025: 69% promoters, 31% detractors"></rect>
+<rect x="239.8" y="34" width="69.5" height="244" class="nps-hit" tabindex="0" data-x="274.5" data-y="120.4" aria-label="Q3 2025: 48% promoters, 11% detractors"></rect>
+<rect x="309.2" y="34" width="69.5" height="244" class="nps-hit" tabindex="0" data-x="344.0" data-y="115.0" aria-label="Q4 2025: 50% promoters, 40% detractors"></rect>
+<rect x="378.8" y="34" width="69.5" height="244" class="nps-hit" tabindex="0" data-x="413.5" data-y="85.3" aria-label="Q1 2026: 61% promoters, 21% detractors"></rect>
+<rect x="448.2" y="34" width="69.5" height="244" class="nps-hit" tabindex="0" data-x="483.0" data-y="88.0" aria-label="Q2 2026: 60% promoters, 16% detractors"></rect>
+<rect x="517.8" y="34" width="69.5" height="244" class="nps-hit" tabindex="0" data-x="552.5" data-y="101.5" aria-label="Q3 2026: 55% promoters, 24% detractors"></rect>
+<rect x="587.2" y="34" width="69.5" height="244" class="nps-hit" tabindex="0" data-x="622.0" data-y="93.4" aria-label="Q4 2026: 58% promoters, 23% detractors (Oct–Nov)"></rect>
+</svg>
+<svg class="nps-svg nps-mob" viewBox="0 0 360 270" role="img" aria-labelledby="npsm-t npsm-d">
+<title id="npsm-t">Share of promoters and detractors by quarter</title>
+<desc id="npsm-d">Before the January 2025 launch, 60 percent of responses were detractors and 20 percent promoters. Right after launch, promoters jumped to 58 percent and have stayed well above detractors since. Full numbers are in the table below.</desc>
+<rect x="40" y="34" width="34.9" height="202" class="nps-pre"/>
+<line x1="40" x2="346" y1="236.0" y2="236.0" class="nps-zero"/>
+<text x="32" y="240.0" class="nps-tick" text-anchor="end">0%</text>
+<line x1="40" x2="346" y1="185.5" y2="185.5" class="nps-grid"/>
+<text x="32" y="189.5" class="nps-tick" text-anchor="end">20%</text>
+<line x1="40" x2="346" y1="135.0" y2="135.0" class="nps-grid"/>
+<text x="32" y="139.0" class="nps-tick" text-anchor="end">40%</text>
+<line x1="40" x2="346" y1="84.5" y2="84.5" class="nps-grid"/>
+<text x="32" y="88.5" class="nps-tick" text-anchor="end">60%</text>
+<line x1="40" x2="346" y1="34.0" y2="34.0" class="nps-grid"/>
+<text x="32" y="38.0" class="nps-tick" text-anchor="end">80%</text>
+<line x1="74.9" x2="74.9" y1="20" y2="236" class="nps-launch"/>
+<text x="80.9" y="30" class="nps-note">Redesign launched</text>
+<polyline points="58.0,185.5 91.8,89.6 125.5,61.8 159.2,114.8 193.0,109.8 226.8,82.0 260.5,84.5 294.2,97.1 328.0,89.6" class="nps-line"/>
+<polyline points="58.0,84.5 91.8,172.9 125.5,157.7 159.2,208.2 193.0,135.0 226.8,183.0 260.5,195.6 294.2,175.4 328.0,177.9" class="nps-line2"/>
+<circle cx="58.0" cy="185.5" r="4.5" class="nps-dot"/>
+<circle cx="58.0" cy="84.5" r="4.5" class="nps-dot2"/>
+<text x="58.0" y="256" class="nps-x" text-anchor="middle">Q4 ’24</text>
+<circle cx="91.8" cy="89.6" r="4.5" class="nps-dot"/>
+<circle cx="91.8" cy="172.9" r="4.5" class="nps-dot2"/>
+<circle cx="125.5" cy="61.8" r="4.5" class="nps-dot"/>
+<circle cx="125.5" cy="157.7" r="4.5" class="nps-dot2"/>
+<text x="125.5" y="256" class="nps-x" text-anchor="middle">Q2 ’25</text>
+<circle cx="159.2" cy="114.8" r="4.5" class="nps-dot"/>
+<circle cx="159.2" cy="208.2" r="4.5" class="nps-dot2"/>
+<circle cx="193.0" cy="109.8" r="4.5" class="nps-dot"/>
+<circle cx="193.0" cy="135.0" r="4.5" class="nps-dot2"/>
+<text x="193.0" y="256" class="nps-x" text-anchor="middle">Q4 ’25</text>
+<circle cx="226.8" cy="82.0" r="4.5" class="nps-dot"/>
+<circle cx="226.8" cy="183.0" r="4.5" class="nps-dot2"/>
+<circle cx="260.5" cy="84.5" r="4.5" class="nps-dot"/>
+<circle cx="260.5" cy="195.6" r="4.5" class="nps-dot2"/>
+<text x="260.5" y="256" class="nps-x" text-anchor="middle">Q2 ’26</text>
+<circle cx="294.2" cy="97.1" r="4.5" class="nps-dot"/>
+<circle cx="294.2" cy="175.4" r="4.5" class="nps-dot2"/>
+<circle cx="328.0" cy="89.6" r="4.5" class="nps-dot"/>
+<circle cx="328.0" cy="177.9" r="4.5" class="nps-dot2"/>
+<text x="328.0" y="256" class="nps-x" text-anchor="middle">Q4 ’26</text>
+<text x="328.0" y="77.6" class="nps-end" text-anchor="middle">58%</text>
+<text x="328.0" y="199.9" class="nps-end" text-anchor="middle">23%</text>
+<rect x="41.1" y="34" width="33.8" height="230" class="nps-hit" tabindex="-1" data-x="58.0" data-y="84.5" aria-label="Q4 2024: 20% promoters, 60% detractors"></rect>
+<rect x="74.9" y="34" width="33.8" height="230" class="nps-hit" tabindex="-1" data-x="91.8" data-y="89.6" aria-label="Q1 2025: 58% promoters, 25% detractors"></rect>
+<rect x="108.6" y="34" width="33.8" height="230" class="nps-hit" tabindex="-1" data-x="125.5" data-y="61.8" aria-label="Q2 2025: 69% promoters, 31% detractors"></rect>
+<rect x="142.4" y="34" width="33.8" height="230" class="nps-hit" tabindex="-1" data-x="159.2" data-y="114.8" aria-label="Q3 2025: 48% promoters, 11% detractors"></rect>
+<rect x="176.1" y="34" width="33.8" height="230" class="nps-hit" tabindex="-1" data-x="193.0" data-y="109.8" aria-label="Q4 2025: 50% promoters, 40% detractors"></rect>
+<rect x="209.9" y="34" width="33.8" height="230" class="nps-hit" tabindex="-1" data-x="226.8" data-y="82.0" aria-label="Q1 2026: 61% promoters, 21% detractors"></rect>
+<rect x="243.6" y="34" width="33.8" height="230" class="nps-hit" tabindex="-1" data-x="260.5" data-y="84.5" aria-label="Q2 2026: 60% promoters, 16% detractors"></rect>
+<rect x="277.4" y="34" width="33.8" height="230" class="nps-hit" tabindex="-1" data-x="294.2" data-y="97.1" aria-label="Q3 2026: 55% promoters, 24% detractors"></rect>
+<rect x="311.1" y="34" width="33.8" height="230" class="nps-hit" tabindex="-1" data-x="328.0" data-y="89.6" aria-label="Q4 2026: 58% promoters, 23% detractors (Oct–Nov)"></rect>
+</svg>
+                <div class="nps-tip" aria-hidden="true"></div>
               </div>
-              <figcaption>The skill: one reference file per foundation and component, each ending with a debt register.</figcaption>
+              <table class="visually-hidden">
+                <caption>Share of promoters and detractors by quarter</caption>
+                <thead><tr><th scope="col">Quarter</th><th scope="col">Promoters</th><th scope="col">Detractors</th></tr></thead>
+                <tbody><tr><th scope="row">Q4 2024</th><td>20%</td><td>60%</td></tr><tr><th scope="row">Q1 2025</th><td>58%</td><td>25%</td></tr><tr><th scope="row">Q2 2025</th><td>69%</td><td>31%</td></tr><tr><th scope="row">Q3 2025</th><td>48%</td><td>11%</td></tr><tr><th scope="row">Q4 2025</th><td>50%</td><td>40%</td></tr><tr><th scope="row">Q1 2026</th><td>61%</td><td>21%</td></tr><tr><th scope="row">Q2 2026</th><td>60%</td><td>16%</td></tr><tr><th scope="row">Q3 2026</th><td>55%</td><td>24%</td></tr><tr><th scope="row">Q4 2026</th><td>58%</td><td>23%</td></tr></tbody>
+              </table>
+              <figcaption>Share of NPS survey responses by quarter, consumers and providers combined. Q4 2026 covers October and November.</figcaption>
             </figure>
           </section>
 
@@ -683,7 +854,7 @@
           <section class="chapter" id="reflection" aria-labelledby="reflection-h">
             <h2 id="reflection-h">Reflection</h2>
             <div class="outcome prose">
-              <p class="lead">Healthtech moves fast, but people are trusting us with their health. Jona taught me how to ship quickly without letting consistency slip, because a product that feels coherent is a product people can trust.</p>
+              <p class="lead">Healthtech moves fast, but people are trusting us with their health. Jona taught me how to ship quickly without letting consistency slip, because a product that feels user-friendly and made for people and their needs is a product they can trust.</p>
             </div>
             <div class="prose" style="margin-top: 28px;">
               <p>Working closely with our product manager and engineers showed me how much a shared language matters: when tokens and components have names everyone uses, handoffs get faster and decisions stick. Next, I want to make the system more user-friendly and conversational, so the product talks with people instead of at them: clearer explanations of their results, plainer language, and guidance that feels like a conversation.</p>
@@ -792,6 +963,26 @@
     });
     viewer.querySelector("button").addEventListener("click", () => viewer.close());
     viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+  
+  
+    // NPS chart tooltip
+    document.querySelectorAll(".nps-wrap").forEach(wrap => {
+      const tip = wrap.querySelector(".nps-tip");
+      const show = r => {
+        const svg = r.ownerSVGElement;
+        const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+        tip.textContent = r.getAttribute("aria-label");
+        const half = tip.offsetWidth / 2, wW = wrap.clientWidth;
+        tip.style.left = Math.min(Math.max(r.dataset.x * k, half), wW - half) + "px";
+        tip.style.top = (r.dataset.y * k) + "px";
+        tip.classList.add("on");
+      };
+      const hide = () => tip.classList.remove("on");
+      wrap.querySelectorAll(".nps-hit").forEach(r => {
+        r.addEventListener("mouseenter", () => show(r)); r.addEventListener("focus", () => show(r)); r.addEventListener("click", () => show(r));
+        r.addEventListener("mouseleave", hide); r.addEventListener("blur", hide);
+      });
+    });
   </script>
 </body>
 </html>
