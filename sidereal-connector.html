@@ -10,7 +10,7 @@
   <meta property="og:description" content="An interactive wallet and app for Meow Wolf's Convergence Station. An 8-week product and UX case study.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://audwalk.github.io/sidereal-connector.html">
-  <meta property="og:image" content="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d728cc03d7374b58be2a3_DCA7DD4E-A91A-4C00-9529-DEF5E106F101.png">
+  <meta property="og:image" content="https://audwalk.github.io/images/home/sharing-is-caring.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 96 94H4z' fill='%23E98A67'/%3E%3C/svg%3E">
@@ -18,14 +18,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-
-  <script>
-    // If an image isn't in your repo's images folder yet, load it from your old site instead
-    addEventListener("error", e => {
-      const img = e.target;
-      if (img.tagName === "IMG" && img.dataset.cdn && img.src !== img.dataset.cdn) img.src = img.dataset.cdn;
-    }, true);
-  </script>
 
   <style>
     /* =========================================================
@@ -131,6 +123,7 @@
     /* =========================================================
        Body layout: sticky contents on the left, story on the right
        ========================================================= */
+    .layout > * { min-width: 0; }
     .layout {
       display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 64px;
       margin-top: 96px;
@@ -306,7 +299,7 @@
        Tablet and mobile
        ========================================================= */
     @media (max-width: 1000px) {
-      .layout { grid-template-columns: 1fr; margin-top: 64px; }
+      .layout { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
       .toc { display: none; }
     }
     @media (max-width: 768px) {
@@ -342,8 +335,7 @@
   <header class="site">
     <div class="container">
       <a href="index.html" class="logo" aria-label="Audra Walker, home">
-        <img src="images/logo.png" alt="" width="500" height="135"
-             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png">
+        <img src="images/logo.png" alt="" width="500" height="135">
       </a>
       <nav aria-label="Main">
         <a href="index.html#work">Work</a>
@@ -363,10 +355,8 @@
 
         <div class="hero-pair">
           <img src="images/sidereal/hero-app.gif"
-               data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d4bec498aceed12fe4ded_sidereal-connector.gif"
                alt="Animated phone screen of the Sidereal Connector app guiding visitors to find AR creatures in the exhibit">
-          <img src="images/sidereal-connector.png"
-               data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d728cc03d7374b58be2a3_DCA7DD4E-A91A-4C00-9529-DEF5E106F101.png"
+          <img src="images/sidereal/wallet.png"
                alt="The Sidereal Connector wallet: a bright pink wallet decorated with colorful sculpted pieces, including a hand and a planet">
         </div>
 
@@ -435,18 +425,15 @@
             <h3>Meet the stakeholders</h3>
             <div class="people">
               <div class="person">
-                <img loading="lazy" src="images/sidereal/patrick-marsden.jpg" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d5afcee112e05f8db430b_22_Patrick.jpg">
+                <img loading="lazy" src="images/sidereal/patrick-marsden.jpg" alt="">
                 <strong>Patrick Marsden</strong><span>Growth &amp; Strategy, MaCher</span>
               </div>
               <div class="person">
-                <img loading="lazy" src="images/sidereal/luciano-mor.jpg" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d5b019b1e85c47b2094f3_1586476092642.jpg">
+                <img loading="lazy" src="images/sidereal/luciano-mor.jpg" alt="">
                 <strong>Luciano Mor</strong><span>EVP Merchandise, Meow Wolf</span>
               </div>
               <div class="person">
-                <img loading="lazy" src="images/sidereal/ben-denzinger.jpg" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637d5a59e27369e6e05a0e3f_6_Ben.jpg">
+                <img loading="lazy" src="images/sidereal/ben-denzinger.jpg" alt="">
                 <strong>Ben Denzinger</strong><span>Strategic Innovation &amp; Design, MaCher</span>
               </div>
             </div>
@@ -461,7 +448,6 @@
             <p class="prose">The first step was learning about the Meow Wolf community, and Reddit was the best place to do so with its 7.1k Meow Wolf members.</p>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/reddit-research.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62ba5982fda03c0f96d95991_d44efeac-5830-4cdb-92ad-ce8b6522a264.png"
                    alt="Posts from the Meow Wolf Reddit community discussing the Convergence Station story and the QPASS">
             </figure>
             <p class="prose">We found that the mysterious story of Convergence Station is fans' greatest love and also their greatest frustration. Our team directed our focus to the QPASS, a $3 card users can purchase to tap at Memports in the exhibit to collect memories, which help solve the story.</p>
@@ -476,7 +462,6 @@
             <p class="prose">We researched how museums use technology to create a better experience for their visitors.</p>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/museum-ar.jpg"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62ba6c81e08029ba081a52e4_79dc9208-48d0-41be-9a8f-477c0831241a.jpeg"
                    alt="Examples of museums using augmented reality in their exhibits">
             </figure>
             <p class="prose">Augmented reality is becoming a popular way for museums to bring their exhibits to life. The Smithsonian is taking advantage of social media by making AR experiences through Instagram filters. The French National History Museum launched an AR installation in 2021, where visitors wear AR goggles and see the exhibit come to life.</p>
@@ -494,7 +479,6 @@
             <p class="prose">Our team took our research to a concept generation matrix, where we wrote down all of the insights we found. Using those insights, we brainstormed possible products.</p>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/concept-matrix.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62bf696a5adcd1df4b81290c_53e43c18-f697-4017-8a47-20c2fd424cd8_rw_1920.png"
                    alt="Concept generation matrix of research insights and product ideas">
             
               <figcaption class="credit"><strong>Generation Matrix</strong> | Team Effort</figcaption>
@@ -510,7 +494,6 @@
             <p class="prose">A personalized Meow Wolf passport. The passport connects to a phone app where users can watch the memories they collected during the experience.</p>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/passport-sketch.jpg"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62bf6ac70babd51b7ab605d4_99a63b51-2f34-4600-a556-5425d2ea813d_rw_1920.jpg"
                    alt="Early sketches of the Meow Wolf passport concept">
             
               <figcaption class="credit"><strong>Product Sketch</strong> | Audra Walker</figcaption>
@@ -519,7 +502,6 @@
             <h3>User journey</h3>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/user-journey.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e971f4b590d182a2d96a04_b55fd884-ce33-4491-8a43-086db8395949_rw_3840.png"
                    alt="User journey map for a visitor using the passport before, during and after Convergence Station">
             
               <figcaption class="credit"><strong>User Journey Map</strong> | Audra Walker</figcaption>
@@ -528,7 +510,6 @@
             <h3>Flowchart</h3>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/feature-flow.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63af489d5808d302f82da9b8_feature-flow.png"
                    alt="Flowchart of the app's features">
             
               <figcaption class="credit"><strong>Flowchart</strong> | Dave Giammarco &amp; Natsumi Takagi</figcaption>
@@ -538,7 +519,6 @@
             <p class="prose">Our team developed our passport sketches to send to the stakeholders for our initial concept proposal. To involve users' love for puzzles, we created a puzzle box that users must solve to obtain their passport.</p>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/updated-sketches.jpg"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e9ab6dba10f52ebfee0432_11a7b17c-4b29-48d3-a475-6f2009115d5c_rw_3840.jpg"
                    alt="Refined sketches of the passport and the puzzle box it comes in">
             
               <figcaption class="credit"><strong>Product Sketches</strong> | Audra Walker</figcaption>
@@ -548,7 +528,6 @@
             <p class="prose">We sent our initial concept to the stakeholders for feedback and learned that our concept was not reusable, and would easily be shoved in a drawer or thrown away. We needed to rethink our idea and make it reusable long term.</p>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/feedback.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e98952eeb86e1d77dbfe64_40466fbb-7cac-4c8f-86bf-6c8e5749199e_rw_1920.png"
                    alt="Stakeholder feedback on the passport concept">
             </figure>
 
@@ -556,7 +535,6 @@
             <p class="prose">Looking into ways travel companies create reusable products for clients, we came to the idea of a travel wallet, with a notebook inside for users to write down clues during their Convergence Station visit.</p>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/travel-wallet.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e991eba8be3d0cbb54cbd7_15a5364f-b77f-4126-8572-53908d78e794_rw_1920.png"
                    alt="Travel wallet concept sketches with a notebook inside">
             
               <figcaption class="credit"><strong>Product Sketches</strong> | Dave Giammarco</figcaption>
@@ -572,7 +550,6 @@
             <p class="prose">By putting a circuit board inside the wallet, placing magnets on pieces that users can decorate their wallet with, and using a Bluetooth transmitter, the wallet could be easily connected to a phone. This idea led us to explore how moving the pieces around could create an interactive experience in the app. We wanted to re-establish the puzzle aspect we found so important in our research. Users could solve puzzles and unlock features and clues by decoding messages in the app on how to move their wallet pieces correctly.</p>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/physical-digital.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e9a95ef3950364432226f3_2e6e0392-6d52-4262-a101-748638d4f0b1_rw_1920.png"
                    alt="Diagram of the wallet's circuit board, magnetic pieces and Bluetooth connection to the app">
             
               <figcaption class="credit"><strong>Interactive Pieces Sketch</strong> | Audra Walker</figcaption>
@@ -581,7 +558,6 @@
             <h3>Wireframes</h3>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/wireframes.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/636c300b15b5225e418a36e6_meowwolffeatures.png"
                    alt="Wireframes of the app's main features">
             
               <figcaption class="credit"><strong>Wireframes</strong> | Team Effort</figcaption>
@@ -601,7 +577,6 @@
             <h3>Physical prototype</h3>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/physical-prototype.jpg"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62e9a873007d1a514da647e8_prototype-put-together-01.jpg"
                    alt="The finished wallet prototype shown front, back and open with a Field Notes notebook and card slots">
             
               <figcaption class="credit"><strong>Physical Prototype</strong> | Audra Walker, Julia Wetterdal &amp; Natsumi Takagi</figcaption>
@@ -610,7 +585,6 @@
             <h3>Exploded view</h3>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/exploded-view.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63af571d2c152d7058f166cb_exploded-view-labeled.png"
                    alt="Labeled exploded view of the wallet's layers and components">
             
               <figcaption class="credit"><strong>Exploded View</strong> | Dave Giammarco</figcaption>
@@ -619,7 +593,6 @@
             <h3>Digital prototype</h3>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/digital-prototype.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62fd2be894bd4efccb46e41a_c8548202-2323-4f59-8ab0-13e39f7ff93f_rw_3840.png"
                    alt="Six app screens: home, interactive pieces notification, memory vault, a memory, AR controls and explore QDot">
             
               <figcaption class="credit"><strong>Digital Prototype</strong> | Team Effort</figcaption>
@@ -631,7 +604,6 @@
             <h3>3D rendering</h3>
             <figure class="shot">
               <img loading="lazy" src="images/sidereal/3d-rendering.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/62fd2d0c1a4c455f0c2be078_9fe91772-45d8-43b0-bc3d-3244bab0e6d9_rw_3840.png"
                    alt="3D rendering of the Sidereal Connector wallet">
             
               <figcaption class="credit"><strong>3D Rendering</strong> | Natsumi Takagi</figcaption>

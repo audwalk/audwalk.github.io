@@ -10,7 +10,7 @@
   <meta property="og:description" content="Helping CicLAvia participants explore their city. A 16-week UX case study.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://audwalk.github.io/ciclavia-map.html">
-  <meta property="og:image" content="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b88b5e201936dc1c6cb273_map_hero_image.jpg">
+  <meta property="og:image" content="https://audwalk.github.io/images/home/sharing-is-caring.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 96 94H4z' fill='%23E98A67'/%3E%3C/svg%3E">
@@ -18,14 +18,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-
-  <script>
-    // If an image isn't in your repo's images folder yet, load it from your old site instead
-    addEventListener("error", e => {
-      const img = e.target;
-      if (img.tagName === "IMG" && img.dataset.cdn && img.src !== img.dataset.cdn) img.src = img.dataset.cdn;
-    }, true);
-  </script>
 
   <style>
     /* =========================================================
@@ -127,6 +119,7 @@
     /* =========================================================
        Body layout: sticky contents on the left, story on the right
        ========================================================= */
+    .layout > * { min-width: 0; }
     .layout {
       display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 64px;
       margin-top: 96px;
@@ -324,7 +317,7 @@
        Tablet and mobile
        ========================================================= */
     @media (max-width: 1000px) {
-      .layout { grid-template-columns: 1fr; margin-top: 64px; }
+      .layout { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
       .toc { display: none; }
     }
     @media (max-width: 768px) {
@@ -361,8 +354,7 @@
   <header class="site">
     <div class="container">
       <a href="index.html" class="logo" aria-label="Audra Walker, home">
-        <img src="images/logo.png" alt="" width="500" height="135"
-             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png">
+        <img src="images/logo.png" alt="" width="500" height="135">
       </a>
       <nav aria-label="Main">
         <a href="index.html#work">Work</a>
@@ -382,7 +374,6 @@
 
         <img class="hero-img" width="1600" height="900"
              src="images/ciclavia/hero.jpg"
-             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b88b5e201936dc1c6cb273_map_hero_image.jpg"
              alt="A CicLAvia participant at the event next to a phone showing the Explore South LA interactive map">
 
         <dl class="facts">
@@ -449,18 +440,15 @@
             <h3>Meet the stakeholders</h3>
             <div class="people">
               <div class="person">
-                <img loading="lazy" src="images/ciclavia/rachel-burke.png" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8911644dabaf69f7a2fa7_staff_rachel.png">
+                <img loading="lazy" src="images/ciclavia/rachel-burke.png" alt="">
                 <strong>Rachel Burke</strong><span>Chief Program Officer</span>
               </div>
               <div class="person">
-                <img loading="lazy" src="images/ciclavia/alissandra-valdez.png" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8913b75b8e53bf36f2e3c_alisonara.png">
+                <img loading="lazy" src="images/ciclavia/alissandra-valdez.png" alt="">
                 <strong>Alissandra Valdez</strong><span>Event Producer</span>
               </div>
               <div class="person">
-                <img loading="lazy" src="images/ciclavia/sandra-kulli.png" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b891a4aa6fc1330674e516_sandra.png">
+                <img loading="lazy" src="images/ciclavia/sandra-kulli.png" alt="">
                 <strong>Sandra Kulli</strong><span>Board Member &amp; Marketing Strategist</span>
               </div>
             </div>
@@ -475,7 +463,6 @@
             <p class="prose">CicLAvia currently uses Google Maps to create their interactive map. After evaluating various mapping software options, we determined that Proxi was the best choice for CicLAvia's interactive map. Proxi offered a cleaner and more user-friendly UI.</p>
             <figure class="shot">
               <img loading="lazy" src="images/ciclavia/competitive-analysis.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a1f5c268352b07519eed_Screen%20Shot%202023-01-06%20at%202.34.09%20PM.png"
                    alt="Comparison of mapping tools evaluated for CicLAvia, including Google Maps and Proxi">
             
               <figcaption class="credit"><strong>Competitive Analysis</strong> | Audra Walker</figcaption>
@@ -491,7 +478,6 @@
             <p class="prose">Our team compiled all of our research insights and categorized them to see where the majority of our findings were.</p>
             <figure class="shot">
               <img loading="lazy" src="images/ciclavia/team-insights.jpg"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8ba3b4f9964f64946c0c3_interactive-map_detail_image_1.jpeg"
                    alt="Affinity map of the team's research insights grouped into categories">
             
               <figcaption class="credit"><strong>Research Insights</strong> | Team Effort</figcaption>
@@ -507,14 +493,14 @@
             <p class="prose">Annotated pages from our evaluation of CicLAvia's current website. Use the arrows to flip through, or click a page to see it larger.</p>
             <div class="carousel" aria-roledescription="carousel" aria-label="Heuristic evaluation pages">
               <div class="track" tabindex="0">
-                <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 8"><img src="images/ciclavia/heuristic-1.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a89e93c6ffd6eb0a7f11_heursitic-evaluation-1-01.png" alt="Heuristic evaluation, page 1: annotated CicLAvia homepage"></div>
-                <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 8"><img loading="lazy" src="images/ciclavia/heuristic-2.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a93493c6ff37d40a8ba6_heursitic-evaluation-2-01.png" alt="Heuristic evaluation, page 2"></div>
-                <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 8"><img loading="lazy" src="images/ciclavia/heuristic-3.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a99acfc08462cb4d9e6a_heursitic-evaluation-3-01.png" alt="Heuristic evaluation, page 3"></div>
-                <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 8"><img loading="lazy" src="images/ciclavia/heuristic-4.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8a9ef49ee629d175c7170_heursitic-evaluation-4-01.png" alt="Heuristic evaluation, page 4"></div>
-                <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 8"><img loading="lazy" src="images/ciclavia/heuristic-5.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8aadc0f5b783ee9451692_heursitic-evaluation-5-01.png" alt="Heuristic evaluation, page 5"></div>
-                <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 8"><img loading="lazy" src="images/ciclavia/heuristic-6.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8ab429d6c2c411f15109c_heursitic-evaluation-6-01.png" alt="Heuristic evaluation, page 6"></div>
-                <div class="slide" role="group" aria-roledescription="slide" aria-label="7 of 8"><img loading="lazy" src="images/ciclavia/heuristic-7.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8abeaa4b3929c9f0bf948_heursitic-evaluation-7-01.png" alt="Heuristic evaluation, page 7"></div>
-                <div class="slide" role="group" aria-roledescription="slide" aria-label="8 of 8"><img loading="lazy" src="images/ciclavia/heuristic-8.png" data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8ac5c0f5b78bdef454317_heuristic-evaultion-8-01.png" alt="Heuristic evaluation, page 8"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 8"><img src="images/ciclavia/heuristic-1.png" alt="Heuristic evaluation, page 1: annotated CicLAvia homepage"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 8"><img loading="lazy" src="images/ciclavia/heuristic-2.png" alt="Heuristic evaluation, page 2"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 8"><img loading="lazy" src="images/ciclavia/heuristic-3.png" alt="Heuristic evaluation, page 3"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 8"><img loading="lazy" src="images/ciclavia/heuristic-4.png" alt="Heuristic evaluation, page 4"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 8"><img loading="lazy" src="images/ciclavia/heuristic-5.png" alt="Heuristic evaluation, page 5"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 8"><img loading="lazy" src="images/ciclavia/heuristic-6.png" alt="Heuristic evaluation, page 6"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="7 of 8"><img loading="lazy" src="images/ciclavia/heuristic-7.png" alt="Heuristic evaluation, page 7"></div>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="8 of 8"><img loading="lazy" src="images/ciclavia/heuristic-8.png" alt="Heuristic evaluation, page 8"></div>
               </div>
               <button type="button" class="arrow arrow-prev" aria-label="Previous page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
@@ -546,8 +532,7 @@
 
             <div class="interview">
               <div class="person">
-                <img loading="lazy" src="images/ciclavia/julie-lacouture.png" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8bf867ee4c7540dda7779_Julie-Lacouture-1.png">
+                <img loading="lazy" src="images/ciclavia/julie-lacouture.png" alt="">
                 <strong>Julie Lacouture</strong><span>Consultant for Non-profits, Good Ways Inc</span>
               </div>
               <div>
@@ -564,8 +549,7 @@
 
             <div class="interview">
               <div class="person">
-                <img loading="lazy" src="images/ciclavia/mario-rini.jpg" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bdd0aa29093d3fa0f10d4a_Mario.jpg">
+                <img loading="lazy" src="images/ciclavia/mario-rini.jpg" alt="">
                 <strong>Mario Rini</strong><span>Digital Design Director, Strada Made</span>
               </div>
               <div>
@@ -582,8 +566,7 @@
 
             <div class="interview">
               <div class="person">
-                <img loading="lazy" src="images/ciclavia/meisha-rainman.png" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bdd3c9a3bab83e848c35b0_meisha.png">
+                <img loading="lazy" src="images/ciclavia/meisha-rainman.png" alt="">
                 <strong>Meisha Rainman</strong><span>Chief Impact Officer, CicLAvia</span>
               </div>
               <div>
@@ -600,8 +583,7 @@
 
             <div class="interview">
               <div class="person">
-                <img loading="lazy" src="images/ciclavia/rachel-burke.png" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63b8911644dabaf69f7a2fa7_staff_rachel.png">
+                <img loading="lazy" src="images/ciclavia/rachel-burke.png" alt="">
                 <strong>Rachel Burke</strong><span>Chief Program Officer, CicLAvia</span>
               </div>
               <div>
@@ -628,19 +610,16 @@
             <div class="itinerary">
               <figure class="shot">
                 <img loading="lazy" src="images/ciclavia/itinerary-booth.jpg"
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bddf5dc35f30977ab08dd7_PXL_20221009_184045937.MP%20(1).jpg"
                      alt="Participants at our booth during CicLAvia building their own itineraries from boards of shops, food and cool spots">
               </figure>
               <div>
                 <figure class="shot">
                   <img loading="lazy" src="images/ciclavia/itinerary-front.png"
-                       data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bde00d4849d2ef71ee2ed4_Screen%20Shot%202023-01-10%20at%201.53.17%20PM.png"
                        alt="Front of the itinerary card with a polaroid photo and picks for food, shop and cool spot">
                   <figcaption>Itinerary front</figcaption>
                 </figure>
                 <figure class="shot">
                   <img loading="lazy" src="images/ciclavia/itinerary-back.png"
-                       data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63bddf9d6ca321447a9acb76_Screen%20Shot%202023-01-10%20at%201.53.22%20PM.png"
                        alt="Back of the itinerary card showing the Heart of LA route map">
                   <figcaption>Itinerary back</figcaption>
                 </figure>
@@ -694,14 +673,11 @@
           <section class="chapter" id="solution" aria-labelledby="solution-h">
             <h2 id="solution-h">Solution</h2>
             <div class="phones">
-              <img loading="lazy" src="images/ciclavia-map.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c1de38f449c606e990ee43_Screen%20Shot%202023-01-13%20at%2011.40.41%20AM.png"
+              <img loading="lazy" src="images/home/ciclavia-map.png"
                    alt="The map view with category filters for points of interest, food and drink, shops, hubs and restrooms">
               <img loading="lazy" src="images/ciclavia/solution-2.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c1de57f449c6920d90f1c0_Screen%20Shot%202023-01-13%20at%2011.56.50%20AM.png"
                    alt="A location detail for Hayes Motel with a photo, address, description and directions button">
               <img loading="lazy" src="images/ciclavia/solution-3.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/63c1df7a6a006218cd0203e1_Screen%20Shot%202023-01-13%20at%2011.57.15%20AM.png"
                    alt="The Watts Hub detail listing what's happening at the hub">
             </div>
             <p class="credit"><strong>Prototype UI</strong> | Team Effort</p>

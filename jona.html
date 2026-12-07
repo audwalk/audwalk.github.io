@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jona Health | Audra Walker</title>
-  <meta name="description" content="Lead Product Designer at Jona Health: a full web app redesign, consumer and provider portals, a design system, a white-label version for partners, an internal tool, and a Claude skill for the design system.">
+  <meta name="description" content="Lead Product Designer at Jona Health: a full web app redesign, consumer and provider portals, a design system, an internal tool, and a Claude skill for the design system.">
 
   <meta property="og:title" content="Jona Health | Audra Walker">
   <meta property="og:description" content="2 years, 10 months as Jona Health's Lead Product Designer.">
@@ -18,14 +18,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-
-  <script>
-    // If an image isn't in your repo's images folder yet, load it from your old site instead
-    addEventListener("error", e => {
-      const img = e.target;
-      if (img.tagName === "IMG" && img.dataset.cdn && img.src !== img.dataset.cdn) img.src = img.dataset.cdn;
-    }, true);
-  </script>
 
   <style>
     /* =========================================================
@@ -232,6 +224,7 @@
     /* =========================================================
        Body layout: sticky contents on the left, story on the right
        ========================================================= */
+    .layout > * { min-width: 0; }
     .layout {
       display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 64px;
       margin-top: 96px;
@@ -267,6 +260,7 @@
     figure.shot { margin: 40px 0; }
     figure.shot img { margin: 0 auto; border-radius: 6px; cursor: zoom-in; }
     figure.shot figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); max-width: var(--read); }
+    figure.shot.shadowed figcaption { margin-top: -3.4%; }
     figure.shot.narrow img { max-width: 420px; width: 100%; }
 
     /* Legend for the blue dot in the participants image */
@@ -427,6 +421,7 @@
       background: var(--text); color: #fff; font-size: 13px; line-height: 1.4; padding: 6px 10px; border-radius: 6px; white-space: nowrap; transition: opacity .12s; }
     .nps-tip.on { opacity: 1; }
     .nps figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+    table.visually-hidden { display: block; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -435,7 +430,7 @@
        Tablet and mobile
        ========================================================= */
     @media (max-width: 1000px) {
-      .layout { grid-template-columns: 1fr; margin-top: 64px; }
+      .layout { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
       .toc { display: none; }
     }
     @media (max-width: 768px) {
@@ -471,8 +466,7 @@
   <header class="site">
     <div class="container">
       <a href="index.html" class="logo" aria-label="Audra Walker, home">
-        <img src="images/logo.png" alt="" width="500" height="135"
-             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png">
+        <img src="images/logo.png" alt="" width="500" height="135">
       </a>
       <nav aria-label="Main">
         <a href="index.html#work">Work</a>
@@ -513,7 +507,7 @@
         <div class="glance">
           <div>
             <h2>The system</h2>
-            <p>A design system built for the rehaul and maintained since, and a Claude skill that applies its rules.</p>
+            <p>A design system built for the overhaul and maintained since, and a Claude skill that applies its rules.</p>
           </div>
           <div>
             <h2>The work</h2>
@@ -548,11 +542,11 @@
           <section class="chapter" id="overview" aria-labelledby="overview-h">
             <h2 id="overview-h">Overview</h2>
             <div class="prose">
-              <p>Jona offers AI-powered microbiome analysis. People take a test kit, and Jona turns their results into health insights and a personalized action plan. Practitioners use Jona to order kits for their clients and follow their results.</p>
+              <p>Jona is a healthtech startup offering at-home gut microbiome testing, with AI-powered reports and personalized action plans based on the latest peer-reviewed research.</p>
               <p>I joined Jona as a UX design contractor. Three months in, I was brought on full time, and after my first year I became the company's sole designer, owning all of design and working closely with an incredible product manager and our engineers.</p>
 
               <h3>My role</h3>
-              <p>For my first year, I worked with another designer to build the design system, redesign the web app (starting from a heuristic evaluation I ran) and split it into consumer and provider portals. After that, as Jona's sole designer, I maintained the design system and the web app, and built the Education Center, the internal tool and the Claude skill.</p>
+              <p>For my first year, I worked with another designer to build the design system, redesign the web app and split it into consumer and provider portals. After that, as Jona's sole designer, I maintained the design system and the web app, and built the Education Center, the internal tool and the Claude skill.</p>
 
               <h3>Where it started</h3>
               <p>When I joined, the web app had grown screen by screen without a shared system. Patterns were inconsistent, the navigation didn't reflect how people actually used the product, and consumers and providers were squeezed into the same experience even though they came to Jona for very different reasons.</p>
@@ -563,8 +557,8 @@
           <section class="chapter" id="design-system" aria-labelledby="ds-h">
             <h2 id="ds-h">Design system</h2>
             <div class="prose">
-              <p>Everything in this project runs on one design system. We built it for the complete rehaul of the web app, and I maintained and updated it from then on. It's a dark-mode system with its own tokens for color, type, spacing and icons.</p>
-              <p>To build and develop it faster, we started from shadcn/ui and customized it to fit our brand, a call we made together with our front-end developers. The tradeoff is that shadcn/ui looks like many other products out of the box, so Jona's identity had to come from our own tokens and components.</p>
+              <p>Everything in this project runs on one design system. We built it for the complete overhaul of the web app, and I maintained and updated it from then on. It's a dark-mode system with its own tokens for color, type, spacing and icons.</p>
+              <p>To build and develop it faster, we started from shadcn/ui and customized it to fit our brand, a call we made together with our front-end developers.</p>
               <p>Keeping it healthy was ongoing work: adding components as the product grew and updating tokens as the brand evolved.</p>
             </div>
             <figure class="eng-quote">
@@ -574,7 +568,7 @@
             <figure class="shot">
               <img loading="lazy" width="2880" height="2484" src="images/jona/design-system.png"
                    alt="Jona design system overview: Sora typography, accent, neutral and error color scales, legacy hues, buttons in every size and style, kit status and education type badges, association and heatmap scales, and input states">
-              <figcaption>An overview of the system: type, color, buttons, badges, scales and inputs, built from the real tokens.</figcaption>
+              <figcaption>An overview of some elements of the system: type, color, buttons, badges, scales and inputs, built from the real tokens.</figcaption>
             </figure>
           </section>
 
@@ -681,12 +675,12 @@
               <p>Consumers and providers use Jona for very different reasons, so we redesigned the web app into two portals. Each has its own navigation and its own primary colors, so people always know which side they're in, while both are built from the same design system.</p>
               <p>Providers work across many people at once: their home is a client table where they can search clients and kits, see each kit's status at a glance, and jump to intake or results. Consumers focus on themselves: their results walk them through their analysis and an action plan built around their own goals.</p>
             </div>
-            <figure class="shot">
+            <figure class="shot shadowed">
               <img loading="lazy" width="1800" height="1330" src="images/jona/provider-clients.png"
                    alt="Provider portal: a Clients table with kit IDs, sample dates, kit statuses like Report Ready and Awaiting Sample, and actions for results and intake">
               <figcaption>Provider portal: the client table, with kit status filters and quick actions for each client.</figcaption>
             </figure>
-            <figure class="shot">
+            <figure class="shot shadowed">
               <img loading="lazy" width="1800" height="1408" src="images/jona/consumer-action-plan.png"
                    alt="Consumer portal: the Action Plan tab of Your Results, with goals, a current and future digital twin, and recommended actions like soluble fiber and inulin">
               <figcaption>Consumer portal: the action plan, with the person's goals, their digital twin and recommended actions.</figcaption>
@@ -710,7 +704,7 @@
             <h2 id="it-h">Internal tool</h2>
             <div class="prose">
               <p>I designed an internal tool for the Jona team. It gives the team a view of everything on the backend: every user, client, provider, institution, order and kit, from where a kit is in the process to who owns it and which practitioners it's connected to. The team can control things on the backend and even link Linear tickets to a record, so developers can work on the issues tied to it.</p>
-              <p>It has its own specs file and its own design system: a copy of the web app system with additions like account and kit status badges. Keeping it separate keeps internal needs out of the customer product, at the cost of two systems to keep in sync by hand.</p>
+              <p>It has its own specs file and its own design system: a copy of the web app system with additions like account and kit status badges. Keeping it separate keeps internal needs out of the customer product, at the cost of two systems to keep in sync.</p>
             </div>
             <figure class="shot narrow-shot">
               <img loading="lazy" width="1200" height="1653" src="images/jona/internal-tool-kit.png"

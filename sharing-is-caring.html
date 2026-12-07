@@ -10,7 +10,7 @@
   <meta property="og:description" content="Storytelling through measurement-based care. A 16-week UX case study with Blueprint.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://audwalk.github.io/sharing-is-caring.html">
-  <meta property="og:image" content="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e3e360e6f09d7c6a2539e_blueprint_hero.jpg">
+  <meta property="og:image" content="https://audwalk.github.io/images/sharing-is-caring/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 96 94H4z' fill='%23E98A67'/%3E%3C/svg%3E">
@@ -18,14 +18,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-
-  <script>
-    // If an image isn't in your repo's images folder yet, load it from your old site instead
-    addEventListener("error", e => {
-      const img = e.target;
-      if (img.tagName === "IMG" && img.dataset.cdn && img.src !== img.dataset.cdn) img.src = img.dataset.cdn;
-    }, true);
-  </script>
 
   <style>
     /* =========================================================
@@ -127,6 +119,7 @@
     /* =========================================================
        Body layout: sticky contents on the left, story on the right
        ========================================================= */
+    .layout > * { min-width: 0; }
     .layout {
       display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 64px;
       margin-top: 96px;
@@ -262,7 +255,7 @@
        Tablet and mobile
        ========================================================= */
     @media (max-width: 1000px) {
-      .layout { grid-template-columns: 1fr; margin-top: 64px; }
+      .layout { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
       .toc { display: none; }
     }
     @media (max-width: 768px) {
@@ -291,8 +284,7 @@
   <header class="site">
     <div class="container">
       <a href="index.html" class="logo" aria-label="Audra Walker, home">
-        <img src="images/logo.png" alt="" width="500" height="135"
-             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/637594fd8cab8b6fc3a8de4a_audra-logo-cmyk.png">
+        <img src="images/logo.png" alt="" width="500" height="135">
       </a>
       <nav aria-label="Main">
         <a href="index.html#work">Work</a>
@@ -312,7 +304,6 @@
 
         <img class="hero-img" width="1600" height="900"
              src="images/sharing-is-caring/hero.jpg"
-             data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e3e360e6f09d7c6a2539e_blueprint_hero.jpg"
              alt="Three phone screens from the redesigned Blueprint app: an illustrated lifestyle check-in, an encouraging pop-up, and client analytics">
 
         <dl class="facts">
@@ -381,13 +372,11 @@
             <h3>Meet the stakeholders</h3>
             <div class="people">
               <div class="person">
-                <img loading="lazy" src="images/sharing-is-caring/danny-freed.jpg" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647cf169bf9c1d6f9d1256e9_thumb_Danny-Freed.jpg">
+                <img loading="lazy" src="images/sharing-is-caring/danny-freed.jpg" alt="">
                 <strong>Danny Freed</strong><span>Founder and CEO</span>
               </div>
               <div class="person">
-                <img loading="lazy" src="images/sharing-is-caring/eric-troyer.jpg" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647cf12ff187c518208cfd9a_iVdDfort_400x400.jpg">
+                <img loading="lazy" src="images/sharing-is-caring/eric-troyer.jpg" alt="">
                 <strong>Eric Troyer</strong><span>Head of Product Design</span>
               </div>
             </div>
@@ -402,7 +391,6 @@
             <p class="prose">Blueprint's direct competitors require invites from clinicians to access their platform. I shifted my focus to self-help apps, which were equally insightful in a different way. Because there are no clinicians reporting to clients, these apps must report data that is easy to understand and encouraging for users to continue their progress.</p>
             <figure class="shot">
               <img loading="lazy" src="images/sharing-is-caring/competitive-analysis.jpg"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647cf679d6223532425435cd_CA_blueprint_overview_apps2.jpg"
                    alt="Screens from four self-help apps: Headspace, Bloom, How We Feel and Timefully">
               <figcaption>Headspace, Bloom, How We Feel and Timefully all lean on color, illustration and playful check-ins.</figcaption>
             </figure>
@@ -417,13 +405,11 @@
             <p class="prose">To learn more about how clinicians feel about clients having access to their own progress, I met with Mona and Russell, who are licensed therapists and run Blueprint's clinical team.</p>
             <div class="people">
               <div class="person">
-                <img loading="lazy" src="images/sharing-is-caring/mona-barman.jpg" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647cf90b20dd96af7c2da93b_1569531578236.jpg">
+                <img loading="lazy" src="images/sharing-is-caring/mona-barman.jpg" alt="">
                 <strong>Mona Barman</strong><span>MBC Clinical Psychologist</span>
               </div>
               <div class="person">
-                <img loading="lazy" src="images/sharing-is-caring/russell-dubois.jpg" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647cf916df963a10c465ae4e_1661269503968.jpg">
+                <img loading="lazy" src="images/sharing-is-caring/russell-dubois.jpg" alt="">
                 <strong>Russell Dubois</strong><span>MBC Clinical Psychologist</span>
               </div>
             </div>
@@ -458,7 +444,6 @@
             <p class="legend"><span class="dot" aria-hidden="true"></span>Blue dot = has experience with measurement-based care</p>
             <figure class="shot">
               <img loading="lazy" src="images/sharing-is-caring/client-interviews.jpg"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e3f2dbdc2e48a7a47cf57_client_interviews2.jpg"
                    alt="Photos of the 10 interview participants with how long each has been in therapy. Five have a blue dot, marking experience with measurement-based care.">
               <figcaption>The 10 interview participants and how long each has been in therapy.</figcaption>
             </figure>
@@ -467,37 +452,31 @@
 
             <div class="finding">
               <img loading="lazy" src="images/sharing-is-caring/insight-illustrations.jpg"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e40ed402624705b82bab6_illustations_insight.jpg"
                    alt="Illustrated check-in figures expressing different moods">
               <div>
                 <p class="point">Everyone appreciates illustrations, especially when they can help users visualize their emotions.</p>
                 <blockquote>“There is something about having the negative illustrations feel positive, kind of hyperbolic, and in a fun way, that helps the process not be as negative.”</blockquote>
-                <p class="who"><img loading="lazy" src="images/sharing-is-caring/corrine.png" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/64e52f04d19fb362660bc943_corinee_thumbnail.png">Corrine, participant</p>
+                <p class="who"><img loading="lazy" src="images/sharing-is-caring/corrine.png" alt="">Corrine, participant</p>
               </div>
             </div>
 
             <div class="finding">
               <img loading="lazy" src="images/sharing-is-caring/check-in-preference.jpg"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e3ed1bed6105f3c7aec99_client_check-in_prefrence2.jpg"
                    alt="Participants grouped by their preferred check-in method: typed notes, voice note, photo or video">
               <div>
                 <p class="point">There was no majority way people preferred to check in.</p>
                 <blockquote>“When I've had a bad day, I want to talk about it, so I would definitely record a voice note. I have a hard time keeping up with daily journaling because I never feel up to writing.”</blockquote>
-                <p class="who"><img loading="lazy" src="images/sharing-is-caring/andi.png" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/64e53045d781cb33a1647414_andi_thumbnail.png">Andi, participant</p>
+                <p class="who"><img loading="lazy" src="images/sharing-is-caring/andi.png" alt="">Andi, participant</p>
               </div>
             </div>
 
             <div class="finding">
               <img loading="lazy" src="images/sharing-is-caring/clinician-response.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647d2071c78e3460594555b3_Frame%2015.png"
                    alt="Sketched check-in analysis screen showing a video message from the client's clinician">
               <div>
                 <p class="point">Steff has used a measurement-based care app before, and she really appreciated the feature where clinicians could respond to their clients' check-ins.</p>
                 <blockquote>“I'd say my biggest issue with my last app was that it was something my therapist was tracking but there wasn't a direct way for us to communicate through the app. I like this, I think it makes the therapist equally as accountable.”</blockquote>
-                <p class="who"><img loading="lazy" src="images/sharing-is-caring/steff.png" alt=""
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/64e530b6b27f0dc4c53a85e5_steff_thumbnail.png">Steff, participant</p>
+                <p class="who"><img loading="lazy" src="images/sharing-is-caring/steff.png" alt="">Steff, participant</p>
               </div>
             </div>
 
@@ -507,25 +486,21 @@
               <figure class="shot">
                 <h4>1. Illustrated check-in experience</h4>
                 <img loading="lazy" src="images/sharing-is-caring/solution-1.jpg"
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e2dacbb0d2631b83a978d_solution1.jpg"
                      alt="Illustrated figures for the 'How are you feeling?' check-in slider, from low to high mood">
               </figure>
               <figure class="shot">
                 <h4>2. Encouraging pop-ups</h4>
                 <img loading="lazy" src="images/sharing-is-caring/solution-2.jpg"
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e2e3ec749d97fee26d158_SOLUTION2.jpg"
                      alt="Weekly pop-ups celebrating mood improvements with illustrations">
               </figure>
               <figure class="shot narrow">
                 <h4>3. Check-in streak</h4>
                 <img loading="lazy" src="images/sharing-is-caring/solution-3.png"
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e2e9b1ae396ab1c2df836_SOLUTION3.png"
                      alt="Check-in streak tracker showing checked days of the week and a View all button">
               </figure>
               <figure class="shot">
                 <h4>4. Progress graphs &amp; disclaimers</h4>
                 <img loading="lazy" src="images/sharing-is-caring/solution-4.jpg"
-                     data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e2fe8eaa59e753d9236a6_SOLUTION4.jpg"
                      alt="Progress graph screens with a disclaimer that scores are not a diagnosis">
               </figure>
             </div>
@@ -540,7 +515,6 @@
             </div>
             <figure class="shot">
               <img loading="lazy" src="images/sharing-is-caring/final-solution.png"
-                   data-cdn="https://cdn.prod.website-files.com/62ab8994c21cdbbde3b63d90/647e339ef467bae647c429d5_solution.png"
                    alt="Final high-fidelity screens of the Blueprint client experience">
               <figcaption>Final screens: illustrated check-in, encouraging pop-up, streak and progress graphs.</figcaption>
             </figure>
