@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audra for Haus | Audra Walker</title>
+<meta name="description" content="Why Audra Walker would love to be Haus's Senior Designer for design systems.">
+<!-- Keeps this page out of Google. Only people with the link will find it. -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Audra for Haus">
+<meta property="og:description" content="I'd love to be your Senior Designer for design systems, so I made you this page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://audrawalker.com/haus.html">
+<meta property="og:image" content="https://audrawalker.com/images/jona/design-system.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 96 94H4z' fill='%23E98A67'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#333333}a:hover{opacity:.65}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #333333;outline-offset:4px}
+.sticker{transition:transform .2s ease}.sticker:hover{transform:rotate(0deg) scale(1.05)!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:20;background:#fff;padding:12px 18px}
+
+/* Logo puzzle */
+.piece{position:absolute;padding:0;border:0;background:none;cursor:grab;touch-action:none;z-index:2;transition:left .7s cubic-bezier(.3,1.3,.5,1),top .7s cubic-bezier(.3,1.3,.5,1),transform .7s cubic-bezier(.3,1.3,.5,1)}
+.piece.drag{transition:none;cursor:grabbing;z-index:9}
+.piece[data-shape=R]{z-index:5}
+.piece svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+
+/* Product module controls */
+.control{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.control div{display:flex;flex-wrap:wrap;gap:8px}
+.control button{min-height:44px;padding:9px 18px;border:1.5px solid #E68961;border-radius:999px;background:#333;color:#fff;font-size:15px;font-weight:500;cursor:pointer}
+.control button[aria-pressed=true]{background:#E68961;color:#1f1f1f}
+.control button:focus-visible{outline-color:#fff}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div style="width: 100%; background: #FFFFFF; color: #333333; font-family: Montserrat, 'Avenir Next', sans-serif; font-size: 18px; line-height: 1.7; overflow-x: clip">
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 28px clamp(24px, 3.2vw, 40px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: center">
+<a href="index.html" aria-label="Audra Walker, home" style="display: block"><img src="images/logo.png" alt="" style="display: block; width: 180px; height: auto"></a>
+<nav aria-label="Main" style="display: flex; gap: 32px; font-size: 16px; text-transform: uppercase">
+<a href="index.html#work" style="color: #222222; text-decoration: none; padding: 10px 0">Work</a>
+<a href="me.html" style="color: #222222; text-decoration: none; padding: 10px 0">About Me</a>
+</nav>
+</header>
+
+<main id="main">
+<section style="background: #E68961; color: #1F1F1F">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(40px, 5vw, 64px) clamp(24px, 3.2vw, 40px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 40px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+<h1 style="margin: 0; font-size: clamp(48px, 7vw, 88px); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em">Audra <br>for Haus</h1>
+<p style="margin: 0; font-size: clamp(20px, 2vw, 25px); font-weight: 400; line-height: 1.45; max-width: 21em">Hi, I'm Audra Walker, a product designer in LA. I'd love to be your Senior Designer for design systems, so I made you this page.</p>
+<p id="hint" aria-live="polite" style="margin: 0; max-width: 27em; font-size: 17px; line-height: 1.6">These are the letters from my logo. Drag them into place, or tap one, to turn the same five pieces into something new.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" id="toggle" style="min-height: 48px; padding: 12px 26px; border: 1.5px solid #1F1F1F; border-radius: 999px; background: #1F1F1F; color: #FFFFFF; font-size: 16px; font-weight: 500; cursor: pointer">Build it for me</button>
+<a href="#system" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 12px 26px; border: 1.5px solid #1F1F1F; border-radius: 999px; color: #1F1F1F; font-size: 16px; font-weight: 500; text-decoration: none">See my design system</a>
+</div>
+</div>
+<div id="stage" style="position: relative; width: 100%; max-width: 680px; justify-self: center; aspect-ratio: 680 / 560; min-width: 0">
+<svg viewBox="0 0 680 560" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<path d="M0 531H680" stroke="#1F1F1F" stroke-width="2"></path>
+<rect x="60" y="300" width="412" height="230" fill="#1F1F1F" id="wall" style="opacity: 0; transition: opacity .6s"></rect>
+<g fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-dasharray="5 7" id="guide" style="transition: opacity .3s">
+<path d="M60 300 163 88 266 300 369 88 472 300V530H60Z"></path>
+<path d="M76 530C76 440 90 318 156 318C222 318 236 440 236 530Z"></path>
+<path d="M248 459C268 400 305 360 355 360C405 360 440 400 460 459Z"></path>
+</g>
+</svg>
+<button type="button" class="piece" data-shape="A" aria-label="First letter A, a roof" style="left: 1.029%; top: 3.571%; width: 30.294%; height: 37.857%; transform: rotate(-16deg)"><svg viewBox="0 0 412 423" aria-hidden="true"><path d="M206 0 412 423H0Z" fill="#FDF1EB"></path></svg></button>
+<button type="button" class="piece" data-shape="U" aria-label="Letter U, the door" style="left: 32.353%; top: 7.857%; width: 23.529%; height: 37.857%; transform: rotate(12deg)"><svg viewBox="0 0 319 423" aria-hidden="true"><path d="M0 0H319C318 170 292 423 160 423C28 423 1 170 0 0Z" fill="#FDF1EB"></path></svg></button>
+<button type="button" class="piece" data-shape="D" aria-label="Letter D, the window" style="left: 57.426%; top: 51.071%; width: 14.559%; height: 37.857%; transform: rotate(24deg)"><svg viewBox="0 0 197 423" aria-hidden="true"><path d="M0 0C112 38 197 118 197 214C197 310 112 388 0 423Z" fill="#FDF1EB"></path></svg></button>
+<button type="button" class="piece" data-shape="R" aria-label="Letter R, the visitor" style="left: 82.574%; top: 56.786%; width: 14.265%; height: 37.857%; transform: rotate(0deg)"><svg viewBox="0 0 193 423" aria-hidden="true"><path d="M0 0H50C112 0 152 48 152 106C152 165 112 212 8 212L193 423H0Z" fill="#1F1F1F"></path><circle cx="86" cy="96" r="13" fill="#FDF1EB"></circle></svg></button>
+<button type="button" class="piece" data-shape="A" aria-label="Last letter A, a roof" style="left: 66.618%; top: 3.571%; width: 30.294%; height: 37.857%; transform: rotate(14deg)"><svg viewBox="0 0 412 423" aria-hidden="true"><path d="M206 0 412 423H0Z" fill="#FDF1EB"></path></svg></button>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(24px, 3.2vw, 40px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px 64px">
+<h2 style="margin: 0; font-size: clamp(34px, 4.5vw, 56px); font-weight: 300; line-height: 1.15">Why I want to work at <strong style="font-weight: 700">Haus</strong></h2>
+<div style="display: flex; flex-direction: column; gap: 24px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.65">
+<p style="margin: 0">Your Netflix House work is what got me. A billboard, an email and a screen inside the venue all have to feel like the same world, even while the attractions keep changing. That only works if there's a good system underneath, and that's the part I love making.</p>
+<p style="margin: 0">I also read that you take pride in not taking yourselves too seriously. Same here, unless we're playing Rummikub.</p>
+</div>
+</section>
+
+<section id="system" style="background: #FDF1EB">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 8vw, 110px) clamp(24px, 3.2vw, 40px); box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px 64px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 18px; font-weight: 500; color: #A34522">You need a system you can build with</p>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.15">I co-built one at Jona, then kept it going as the product grew</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<p style="margin: 0">I co-built the Jona Health design system with one other designer, then ran it as the company's sole designer. It has tokens for color, type, spacing and icons, and components with their variants, sizes and states. It started from shadcn/ui, a call we made with our front-end developers.</p>
+<p style="margin: 0">One system runs the consumer portal, the provider portal and a white-label version for partners. After we launched the redesign built on it, NPS promoters went from 20% to 58% of responses.</p>
+<a href="jona.html" style="text-underline-offset: 6px; text-decoration-thickness: 1px">Read the Jona case study</a>
+</div>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><img loading="lazy" src="images/jona/design-system.png" alt="Overview of the Jona design system: type, color scales, buttons in seven styles and three sizes, badges, scales and input states" style="display: block; width: 100%; height: auto; border-radius: 14px"><figcaption style="font-size: 16px">Part of the system: type, color, buttons, badges, scales and input states</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start">
+<svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="M2 1h20v10a10 10 0 0 1-20 0z" fill="#E68961"></path></svg>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<blockquote style="margin: 0; font-size: clamp(21px, 2.5vw, 31px); font-weight: 300; line-height: 1.4; max-width: 30em">“The design system Audra established […] kept Figma aligned with our codebase for seamless design-to-development integration.”</blockquote>
+<figcaption style="font-size: 16px">James Kim, Frontend Engineer at Jona</figcaption>
+</div>
+</figure>
+</div>
+</section>
+
+<section style="background: #333333; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 8vw, 110px) clamp(24px, 3.2vw, 40px); box-sizing: border-box; display: flex; flex-direction: column; gap: 44px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px 64px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 18px; font-weight: 500; color: #F0A585">You test patterns on real pages</p>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.15">So I made a product module for you to break</h2>
+</div>
+<p style="margin: 0">Switch it to German, squeeze it to a phone, take the photo away or sell it out. It's one pattern the whole time. The product is the puzzle wallet I helped design for Meow Wolf, a little further down.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 36px">
+<div role="group" aria-label="Language" class="control"><span>Language</span><div><button type="button" data-key="lang" data-value="en" aria-pressed="true">English</button><button type="button" data-key="lang" data-value="de" aria-pressed="false">Deutsch</button></div></div>
+<div role="group" aria-label="Screen" class="control"><span>Screen</span><div><button type="button" data-key="size" data-value="desktop" aria-pressed="true">Desktop</button><button type="button" data-key="size" data-value="phone" aria-pressed="false">Phone</button></div></div>
+<div role="group" aria-label="Photo" class="control"><span>Photo</span><div><button type="button" data-key="photo" data-value="wide" aria-pressed="true">Wide</button><button type="button" data-key="photo" data-value="tall" aria-pressed="false">Tall</button><button type="button" data-key="photo" data-value="none" aria-pressed="false">Missing</button></div></div>
+<div role="group" aria-label="Stock" class="control"><span>Stock</span><div><button type="button" data-key="stock" data-value="in" aria-pressed="true">In stock</button><button type="button" data-key="stock" data-value="out" aria-pressed="false">Sold out</button></div></div>
+</div>
+<div style="width: 100%; max-width: 1160px; margin: 0 auto; transition: max-width .5s cubic-bezier(.3,1,.4,1); background: #FFFFFF; color: #333333; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap" id="module" lang="en">
+<div style="flex: 1 1 340px; min-width: 0; min-height: 300px; background: #FDF1EB; display: flex; align-items: center; justify-content: center; padding: 32px; box-sizing: border-box">
+<img data-photo="wide" loading="lazy" src="images/sidereal/wallet.png" alt="Bright pink puzzle wallet covered in sculpted pieces" style="display: block; width: 100%; height: 300px; object-fit: contain">
+<img data-photo="tall" hidden loading="lazy" src="images/sidereal/hero-app.gif" alt="The wallet's companion app on a phone" style="display: block; width: 100%; height: 300px; object-fit: contain; mix-blend-mode: multiply">
+<svg data-photo="none" hidden width="180" height="150" viewBox="0 0 180 150" role="img" aria-label="Placeholder shown when there is no photo"><path d="M50 10 92 92H8z" fill="#E68961"></path><path d="M96 10h72v36a36 36 0 0 1-72 0z" fill="#F3C4B0"></path><path d="M8 140H168" stroke="#333333" stroke-width="2"></path></svg>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; padding: clamp(28px, 4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 18px">
+<p style="margin: 0; font-size: 16px; font-weight: 500; color: #A34522">Sidereal Connector</p>
+<h3 id="m-title" style="margin: 0; font-size: 32px; font-weight: 700; line-height: 1.2; hyphens: auto; overflow-wrap: break-word">The travel wallet that's also a puzzle</h3>
+<p id="m-body" style="margin: 0; font-size: 17px; line-height: 1.6">Move the magnetic pieces to solve puzzles and unlock creatures in the app.</p>
+<ul id="m-tags" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; line-height: 1.35">
+<li style="padding: 8px 14px; border: 1.5px solid #E68961; border-radius: 999px">Pairs with the app</li><li style="padding: 8px 14px; border: 1.5px solid #E68961; border-radius: 999px">Fits a notebook</li><li style="padding: 8px 14px; border: 1.5px solid #E68961; border-radius: 999px">RFID shield</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px">
+<button type="button" id="m-cta" style="flex: 1 1 auto; min-height: 48px; padding: 12px 24px; border: 1.5px solid #1F1F1F; border-radius: 24px; background: #1F1F1F; color: #FFFFFF; font-size: 16px; font-weight: 500; line-height: 1.3">Add to cart</button>
+<button type="button" id="m-second" style="flex: 1 1 auto; min-height: 48px; padding: 12px 24px; border: 1.5px solid #1F1F1F; border-radius: 24px; background: #FFFFFF; color: #1F1F1F; font-size: 16px; font-weight: 500; line-height: 1.3">See how it works</button>
+</div>
+</div>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 40px; font-size: 17px; line-height: 1.55">
+<li>Longer copy wraps. The type size never shrinks to make it fit.</li>
+<li>Buttons sit side by side until their labels need the room, then they stack.</li>
+<li>The photo area keeps its height, so a tall image or a missing one won't move the page.</li>
+</ul>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 8vw, 110px) clamp(24px, 3.2vw, 40px); box-sizing: border-box; display: flex; flex-direction: column; gap: 52px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<p style="margin: 0; font-size: 18px; font-weight: 500; color: #A34522">You need good judgment about patterns</p>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.15">I know when to reuse, extend or leave it alone</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 44px 48px">
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 23H1z" fill="#E68961"></path></svg><h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2">Reuse</h3><p style="margin: 0; font-size: 17px; line-height: 1.65">Consumers and providers needed very different portals. We gave each one its own navigation and primary colors, and built both from the same components.</p></div>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 1h7a11 11 0 0 1 0 22H3z" fill="#F3C4B0"></path></svg><h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2">Extend</h3><p style="margin: 0; font-size: 17px; line-height: 1.65">Jona's internal tool needed statuses customers would never see. I copied the system and added to it there, which kept the product clean but meant keeping two systems in sync.</p></div>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 1h20v10a10 10 0 0 1-20 0z" fill="#333333"></path></svg><h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2">Leave it alone</h3><p style="margin: 0; font-size: 17px; line-height: 1.65">Some shipped screens broke the rules, but fixing them wasn't worth the risk. I wrote them down in a debt register so nobody “fixed” them by accident.</p></div>
+</div>
+<div style="background: #FDF1EB; border-radius: 14px; padding: clamp(28px, 4vw, 48px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px 64px; align-items: center">
+<h3 style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 300; line-height: 1.3">I documented it all in a way both people and AI can use</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.65">I turned the rules into a Claude skill, with one file for each foundation and component. Then I checked it against the code with our front-end engineer, so new designs came out buildable. It sped up specs and development.</p>
+</div>
+</section>
+
+<section id="sidereal" style="border-top: 1px solid #E68961">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 8vw, 110px) clamp(24px, 3.2vw, 40px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 40px 64px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.15">And yes, we really built a puzzle wallet</h2>
+<p style="margin: 0">I led a team on this sponsored concept for Meow Wolf and the agency MaCher, and we made a prototype by hand. You move the wallet's pieces to solve puzzles, and the app unlocks AR creatures. It's modular too, so I guess I have a type.</p>
+<a href="sidereal-connector.html" style="text-underline-offset: 6px; text-decoration-thickness: 1px">Read the Sidereal Connector case study</a>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C5856">Made in 2022 with Julia Wetterdal, Andres Munoz, Dave Giammarco and Natsumi Takagi. Exploded view by Dave Giammarco.</p>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: center">
+<img id="whole" loading="lazy" src="images/sidereal/wallet.png" alt="Bright pink wallet covered in sculpted pieces, including a hand, a planet and a teal squiggle" style="display: block; width: 100%; aspect-ratio: 1400 / 1000; object-fit: contain">
+<img id="apart" hidden loading="lazy" src="images/sidereal/exploded-view.png" alt="Exploded view of the wallet: notebook, inner liner, RFID shield, circuit board and interactive pieces" style="display: block; width: 100%; aspect-ratio: 1400 / 1000; object-fit: contain">
+<button type="button" id="flip" style="min-height: 48px; padding: 12px 26px; border: 1.5px solid #E68961; border-radius: 999px; background: #FFFFFF; color: #333333; font-size: 16px; font-weight: 500; cursor: pointer">Take it apart</button>
+</div>
+</div>
+</section>
+
+<section style="background: #FDF1EB">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 8vw, 110px) clamp(24px, 3.2vw, 40px); box-sizing: border-box; display: flex; flex-direction: column; gap: 36px">
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 300; line-height: 1.15">A few other things about me</h2>
+<ul style="margin: 0; padding: 8px 0; list-style: none; display: flex; flex-wrap: wrap; gap: 22px 18px; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.35">
+<li class="sticker" style="display: flex; align-items: center; gap: 14px; padding: 20px 26px; border-radius: 14px; background: #E68961; color: #1F1F1F; transform: rotate(-2deg)"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="M12 1 23 23H1z" fill="#FDF1EB"></path></svg>I speak B1 German, so I do know what Haus means</li>
+<li class="sticker" style="display: flex; align-items: center; gap: 14px; padding: 20px 26px; border-radius: 14px; background: #FFFFFF; color: #333333; transform: rotate(1.6deg)"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="M1 23V1a22 22 0 0 1 22 22z" fill="#E68961"></path></svg>I once skated 16 miles in a day</li>
+<li class="sticker" style="display: flex; align-items: center; gap: 14px; padding: 20px 26px; border-radius: 14px; background: #333333; color: #FFFFFF; transform: rotate(-1deg)"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="M3 1h7a11 11 0 0 1 0 22H3z" fill="#E68961"></path></svg>I started out as a graphic designer and illustrator</li>
+<li class="sticker" style="display: flex; align-items: center; gap: 14px; padding: 20px 26px; border-radius: 14px; background: #E68961; color: #1F1F1F; transform: rotate(1.4deg)"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="M2 1h20v10a10 10 0 0 1-20 0z" fill="#FDF1EB"></path></svg>I read a lot of fantasy and sci-fi</li>
+<li class="sticker" style="display: flex; align-items: center; gap: 14px; padding: 20px 26px; border-radius: 14px; background: #FFFFFF; color: #333333; transform: rotate(-1.6deg)"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="11" fill="#E68961"></circle></svg>I already live in LA</li>
+</ul>
+</div>
+</section>
+
+<section style="background: #E68961; color: #1F1F1F">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 8vw, 110px) clamp(24px, 3.2vw, 40px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center">
+<img loading="lazy" src="images/about/audra.jpg" alt="Audra smiling in a black top" style="display: block; width: 260px; height: 260px; border-radius: 50%; object-fit: cover">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: clamp(38px, 5.4vw, 68px); font-weight: 300; line-height: 1.1">I'd love to talk</h2>
+<p style="margin: 0; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.55; max-width: 28em">I can walk you through any of this work, or we can open a Figma file and look around.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="mailto:audramwalker@gmail.com?subject=Senior%20Designer%2C%20Design%20Systems" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 12px 26px; border: 1.5px solid #1F1F1F; border-radius: 999px; background: #1F1F1F; color: #FFFFFF; font-size: 16px; font-weight: 500; text-decoration: none">Email me</a>
+<a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1Q5YrulQJXyxgC44s2J22iyd9BA_KpLmi/view?usp=sharing" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 12px 26px; border: 1.5px solid #1F1F1F; border-radius: 999px; color: #1F1F1F; font-size: 16px; font-weight: 500; text-decoration: none">Resume</a>
+<a href="index.html" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 12px 26px; border: 1.5px solid #1F1F1F; border-radius: 999px; color: #1F1F1F; font-size: 16px; font-weight: 500; text-decoration: none">Full portfolio</a>
+<a target="_blank" rel="noopener" href="https://www.linkedin.com/in/audra-walker/" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 12px 26px; border: 1.5px solid #1F1F1F; border-radius: 999px; color: #1F1F1F; font-size: 16px; font-weight: 500; text-decoration: none">LinkedIn</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+/* ---------- Logo puzzle ---------- */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), pieces = [...stage.querySelectorAll('.piece')];
+  const SIZE = { A: [206, 212], U: [160, 212], D: [99, 212], R: [97, 212] };
+  // Where each piece starts and where it belongs: centre x, centre y, rotation (stage is 680 x 560)
+  const START = [[110, 126, -16], [300, 150, 12], [440, 392, 24], [610, 424, 0], [556, 126, 14]];
+  const HOME = [[163, 194, 0], [156, 424, 180], [354, 409.5, -90], [558, 424, 0], [369, 194, 0]];
+  let pos, timers = [], drag = null, moved = false, inside = false;
+
+  function place(i, x, y, r, slot) { pos[i] = { x, y, r, slot }; draw(i); check(); }
+  function draw(i) {
+    const el = pieces[i], [w, h] = SIZE[el.dataset.shape];
+    let { x, y, r } = pos[i], scale = 1;
+    const me = inside && el.dataset.shape === 'R';
+    if (me) { x = 168; y = 473; scale = 0.54; }
+    el.style.left = (x - w / 2) / 6.8 + '%';
+    el.style.top = (y - h / 2) / 5.6 + '%';
+    el.style.transform = `rotate(${r}deg) scale(${scale})`;
+    if (el.dataset.shape === 'R') el.querySelector('path').style.fill = me ? '#E68961' : '';
+  }
+  const done = () => pos.every((p) => p.slot != null);
+  function check() {
+    const d = done();
+    $('wall').style.opacity = d ? 1 : 0;
+    $('guide').style.opacity = d ? 0 : 1;
+    $('toggle').textContent = d ? 'Take it apart' : 'Build it for me';
+    if (d && !inside) timers.push(setTimeout(() => {
+      if (!done()) return;
+      inside = true; draw(3);
+      $('hint').textContent = "That's me, moving in.";
+    }, 700));
+  }
+  function nearest(i) { // the two A's can go on either side of the roof
+    const slots = (i === 0 || i === 4 ? [i, 4 - i] : [i]).filter((s) => !pos.some((p, j) => j !== i && p.slot === s));
+    return slots.map((s) => ({ s, d: Math.hypot(HOME[s][0] - pos[i].x, HOME[s][1] - pos[i].y) })).sort((a, b) => a.d - b.d)[0];
+  }
+  const snap = (i) => { const t = nearest(i); if (t) place(i, ...HOME[t.s], t.s); };
+  function reset() {
+    timers.forEach(clearTimeout); timers = []; inside = false;
+    pos = START.map(([x, y, r]) => ({ x, y, r, slot: null }));
+    pieces.forEach((_, i) => draw(i)); check();
+    $('hint').textContent = "These are the letters from my logo. Drag them into place, or tap one, to turn the same five pieces into something new.";
+  }
+  pieces.forEach((el, i) => {
+    el.addEventListener('pointerdown', (e) => {
+      if (inside) return;
+      el.setPointerCapture(e.pointerId);
+      drag = { i, sx: e.clientX, sy: e.clientY, x: pos[i].x, y: pos[i].y, k: 680 / stage.getBoundingClientRect().width };
+      moved = false;
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!drag || drag.i !== i) return;
+      const dx = (e.clientX - drag.sx) * drag.k, dy = (e.clientY - drag.sy) * drag.k;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      moved = true; el.classList.add('drag');
+      place(i, Math.max(30, Math.min(650, drag.x + dx)), Math.max(40, Math.min(520, drag.y + dy)), pos[i].r, null);
+    });
+    const drop = () => {
+      if (!drag || drag.i !== i) return;
+      drag = null; el.classList.remove('drag');
+      if (moved) { const t = nearest(i); if (t && t.d < 90) snap(i); }
+    };
+    el.addEventListener('pointerup', drop);
+    el.addEventListener('pointercancel', drop);
+    el.addEventListener('click', () => { // tap, Enter or Space
+      if (moved) { moved = false; return; }
+      if (pos[i].slot == null) snap(i);
+    });
+  });
+  $('toggle').addEventListener('click', () => {
+    if (done()) return reset();
+    timers.forEach(clearTimeout);
+    timers = [0, 4, 1, 2, 3].map((i, n) => setTimeout(() => { if (pos[i].slot == null) snap(i); }, n * 220));
+  });
+  reset();
+})();
+
+/* ---------- Product module ---------- */
+(() => {
+  const COPY = {
+  en: { title: "The travel wallet that's also a puzzle", body: 'Move the magnetic pieces to solve puzzles and unlock creatures in the app.', tags: ['Pairs with the app', 'Fits a notebook', 'RFID shield'], add: 'Add to cart', notify: "Email me when it's back", second: 'See how it works' },
+  de: { title: 'Die Reisebrieftasche, die gleichzeitig ein Rätsel ist', body: 'Verschiebe die magnetischen Teile, löse Rätsel und schalte Kreaturen in der App frei.', tags: ['Lässt sich mit der App verbinden', 'Platz für ein Notizbuch', 'RFID-Abschirmung'], add: 'In den Warenkorb', notify: 'Per E-Mail benachrichtigen, sobald sie wieder verfügbar ist', second: 'So funktioniert es' }
+};
+  const state = { lang: 'en', size: 'desktop', photo: 'wide', stock: 'in' };
+  const $ = (id) => document.getElementById(id), box = $('module');
+  function render() {
+    const c = COPY[state.lang];
+    box.lang = state.lang;
+    box.style.maxWidth = state.size === 'phone' ? '360px' : '1160px';
+    $('m-title').textContent = c.title;
+    $('m-body').textContent = c.body;
+    [...$('m-tags').children].forEach((li, i) => { li.textContent = c.tags[i]; });
+    $('m-cta').textContent = state.stock === 'out' ? c.notify : c.add;
+    $('m-second').textContent = c.second;
+    box.querySelectorAll('[data-photo]').forEach((el) => el.toggleAttribute('hidden', el.dataset.photo !== state.photo));
+    document.querySelectorAll('[data-key]').forEach((b) => b.setAttribute('aria-pressed', state[b.dataset.key] === b.dataset.value));
+  }
+  document.querySelectorAll('[data-key]').forEach((b) => b.addEventListener('click', () => { state[b.dataset.key] = b.dataset.value; render(); }));
+})();
+
+/* ---------- Wallet: take it apart ---------- */
+(() => {
+  const btn = document.getElementById('flip'), whole = document.getElementById('whole'), apart = document.getElementById('apart');
+  btn.addEventListener('click', () => {
+    whole.hidden = !whole.hidden; apart.hidden = !whole.hidden;
+    btn.textContent = whole.hidden ? 'Put it back together' : 'Take it apart';
+  });
+})();
+</script>
+</body>
+</html>
