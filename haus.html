@@ -28,6 +28,7 @@ button{font-family:inherit}
 .mcol{container-type:inline-size}.mcol h3{font-size:clamp(22px,9.4cqw,32px)}
 .text-link{font-size:16px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;padding:12px 0}
 .hero h1{font-size:clamp(36px,10.6vw,60px)}@media(min-width:960px){.hero h1{font-size:clamp(54px,5.5vw,72px)}}
+@media(max-width:959px){.hero .intro{padding-top:52px!important}}
 .opt+.opt{margin-left:-1px}
 .sticker{transition:transform .2s ease}.sticker:hover{transform:rotate(0deg) scale(1.05)!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -67,11 +68,11 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 </nav>
 </header>
 <section aria-label="Introduction" style="flex: 1; display: flex; align-items: center">
-<div style="width: 100%; max-width: 1240px; margin: 0 auto; padding: 24px clamp(24px, 3.2vw, 40px) 32px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px 40px; align-items: center">
+<div class="intro" style="width: 100%; max-width: 1240px; margin: 0 auto; padding: 24px clamp(24px, 3.2vw, 40px) 32px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px 40px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
 <h1 style="margin: 0; font-weight: 300; line-height: 1.1; white-space: nowrap">Audra for Haus</h1>
 <p style="margin: 0; font-size: clamp(18px, 2vw, 25px); font-weight: 400; line-height: 1.45; max-width: 21em">Hi, I'm Audra Walker, a product designer in LA. I'd love to be your Senior Designer for design systems.</p>
-<p style="margin: 0; max-width: 27em; font-size: clamp(16px, 1.4vw, 17px); line-height: 1.55">These are the letters from my logo. Drag them into place, or tap one, to turn the same five pieces into something new.</p>
+<p style="margin: 0; max-width: 27em; font-size: clamp(16px, 1.4vw, 17px); line-height: 1.55">Drag the letters into place, or tap them to turn my name into something new.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
 <button type="button" id="toggle" class="btn fill"><span class="swap"><span id="t-build">Build it for me</span><span id="t-undo" style="visibility: hidden">Take it apart</span></span></button>
 <a href="#system" class="text-link">See my design system</a>
@@ -103,8 +104,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 <section style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(24px, 3.2vw, 40px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px 64px">
 <h2 style="margin: 0; font-size: clamp(34px, 4.5vw, 56px); font-weight: 300; line-height: 1.15">Why I want to work at <strong style="font-weight: 700">Haus</strong></h2>
 <div style="display: flex; flex-direction: column; gap: 24px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.65">
-<p style="margin: 0">I love finding the play and the story in a design, and I love that Haus encourages both. You can see it in work like Netflix House, where a billboard, an email and a screen inside the venue all feel like the same world.</p>
-<p style="margin: 0">I also love systems, patterns and consistency. They're what let a playful idea hold up everywhere it goes, on every page and every screen.</p>
+<p style="margin: 0">My brain feels ambidextrous. Finding the play and the story in a design is what motivates me, and working with systems, patterns and consistency is what brings me peace.</p>
+<p style="margin: 0">I love that Haus encourages both. The originality in your projects, and how far outside the box they go, is so inspiring to me.</p>
 </div>
 </section>
 
@@ -138,7 +139,6 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 <h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.15">Test my product module</h2>
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
-<p style="margin: 0">Switch it to German, shrink it to a phone or lose the photo. It's one pattern the whole time.</p>
 <p style="margin: 0">The product is a wallet that's also a puzzle, a sponsored concept I led a team on for Meow Wolf and the agency MaCher. You move its pieces to solve puzzles, and the app unlocks AR creatures. <a href="sidereal-connector.html" style="text-underline-offset: 6px; text-decoration-thickness: 1px">Read the case study</a></p>
 </div>
 </div>
@@ -180,7 +180,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 44px 48px">
 <div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 23H1z" fill="#E68961"></path></svg><h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2">Reuse</h3><p style="margin: 0; font-size: 17px; line-height: 1.65">Consumers and providers needed very different portals. We gave each one its own navigation and primary colors, and built both from the same components.</p></div>
 <div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 1h7a11 11 0 0 1 0 22H3z" fill="#F3C4B0"></path></svg><h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2">Extend</h3><p style="margin: 0; font-size: 17px; line-height: 1.65">Jona's internal tool needed statuses customers would never see. I copied the system and added to it there, which kept the product clean but meant keeping two systems in sync.</p></div>
-<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 1h20v10a10 10 0 0 1-20 0z" fill="#333333"></path></svg><h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2">Leave it alone</h3><p style="margin: 0; font-size: 17px; line-height: 1.65">Some shipped screens broke the rules, but fixing them wasn't worth the risk. I wrote them down in a debt register so nobody “fixed” them by accident.</p></div>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 1h20v10a10 10 0 0 1-20 0z" fill="#333333"></path></svg><h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2">Leave it alone</h3><p style="margin: 0; font-size: 17px; line-height: 1.65">Some shipped screens broke the rules, but fixing them wasn't feasible. I wrote them down in a debt register and added them to the product roadmap.</p></div>
 </div>
 <div style="background: #FDF1EB; border-radius: 14px; padding: clamp(28px, 4vw, 48px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px 64px; align-items: center">
 <h3 style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 300; line-height: 1.3">I documented it all in a way both people and AI can use</h3>
@@ -207,7 +207,6 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 <img loading="lazy" src="images/about/audra.jpg" alt="Audra smiling in a black top" style="display: block; width: 260px; height: 260px; border-radius: 50%; object-fit: cover">
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <h2 style="margin: 0; font-size: clamp(38px, 5.4vw, 68px); font-weight: 300; line-height: 1.1">I'd love to talk</h2>
-<p style="margin: 0; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.55; max-width: 28em">I can walk you through any of this work, or we can open a Figma file and look around.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="mailto:audramwalker@gmail.com?subject=Senior%20Designer%2C%20Design%20Systems" class="btn fill">Email me</a>
 <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1Q5YrulQJXyxgC44s2J22iyd9BA_KpLmi/view?usp=sharing" class="btn">Resume</a>
